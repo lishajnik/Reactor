@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Тестовая страница оплаты</title>
+    <style>
+        body {
+            background: #edf0f5;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        main {
+            max-width: 400px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+        }
+        input, button {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <small>Учебная заглушка. Данные не принимаются.</small>
+        <h1>Оплата доставки</h1>
+        <p>Золотое Яблоко — доставка подарка</p>
+        <p>Сумма: 99 ₽</p>
+
+        <label>Номер банковской карты</label>
+        <input placeholder="0000 0000 0000 0000" disabled>
+
+        <label>Срок действия</label>
+        <input placeholder="ММ/ГГ" disabled>
+
+        <label>CVV</label>
+        <input placeholder="000" disabled>
+
+        <button disabled>Оплатить</button>
+    </main>
+</body>
+</html>

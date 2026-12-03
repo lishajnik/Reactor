@@ -64,40 +64,38 @@ details summary{cursor:pointer;color:var(--dim);font-size:12px;margin-bottom:8px
 
 <header>
   <h1>reactor</h1>
-  <span class="sub">one URL in, every abuse desk notified</span>
+  <span class="sub">Один URL — уведомление всех служб реагирования</span>
   <span class="sub" id="freshness" style="margin-left:auto"></span>
 </header>
 <nav>
-  <button class="on" data-tab="report">Report</button>
-  <button data-tab="settings">Settings</button>
-  <button data-tab="history">History</button>
+  <button class="on" data-tab="report">Подать жалобу</button>
+  <button data-tab="settings">Настройки</button>
+  <button data-tab="history">История</button>
 </nav>
 
 <main>
 <div class="banner">
-  This tool never opens the phishing site. Neither should you. The browser it drives
-  runs in a throwaway profile with none of your logins. Nothing is submitted until you press Submit all,
-  and forms guarded by a CAPTCHA can only ever be submitted by you, by hand.
+  Инструмент не открывает фишинговый сайт. Не открывайте его самостоятельно. Браузер работает во временном профиле без ваших учётных данных. Жалобы не отправляются до нажатия кнопки «Отправить все». Формы с CAPTCHA необходимо отправлять вручную.
 </div>
 
 <!-- ------------------------------------------------------------- REPORT -->
 <section id="tab-report">
   <div class="card" id="livecard">
-    <h2>Live status</h2>
-    <div id="livebox" class="note">loading…</div>
+    <h2>Текущий статус</h2>
+    <div id="livebox" class="note">Загрузка…</div>
     <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
       <label style="display:flex;gap:6px;align-items:center;margin:0">
-        <input type="checkbox" id="mon_on" onchange="saveMonitor()"> keep checking automatically</label>
-      <label style="display:flex;gap:6px;align-items:center;margin:0">every
-        <input type="text" id="mon_min" value="15" style="width:52px" onchange="saveMonitor()"> min</label>
+        <input type="checkbox" id="mon_on" onchange="saveMonitor()"> Проверять автоматически</label>
+      <label style="display:flex;gap:6px;align-items:center;margin:0">каждые
+        <input type="text" id="mon_min" value="15" style="width:52px" onchange="saveMonitor()"> мин.</label>
       <label style="display:flex;gap:6px;align-items:center;margin:0" title="Fetches the page from your IP">
-        <input type="checkbox" id="mon_touch" onchange="saveMonitor()"> include a page fetch</label>
+        <input type="checkbox" id="mon_touch" onchange="saveMonitor()"> Включить получение страницы</label>
       <span id="mon_note" class="note"></span>
     </div>
   </div>
 
   <div class="card">
-    <h2>Reporting as</h2>
+    <h2>Данные отправителя</h2>
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
       <select id="who" style="max-width:360px" onchange="switchIdentity(this.value)"></select>
       <span id="whonote" class="note"></span>
@@ -108,83 +106,80 @@ details summary{cursor:pointer;color:var(--dim);font-size:12px;margin-bottom:8px
   <div id="ctchip"></div>
 
   <div class="card">
-    <h2>Watch for the next one</h2>
-    <p class="note">Every TLS certificate is published to public logs minutes after it is
-      issued. A lookalike domain shows up there while it is still being set up — before
-      the SMS reaches you. Nothing here contacts those domains.</p>
+    <h2>Мониторинг подозрительных доменов</h2>
+    <p class="note">TLS-сертификаты публикуются в открытых журналах вскоре после выпуска. Подозрительный домен можно обнаружить ещё до распространения мошеннических сообщений. Подключение к этим доменам не выполняется.</p>
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
       <label style="display:flex;gap:6px;align-items:center;margin:0">
-        <input type="checkbox" id="ct_on" onchange="saveCT()"> watch certificate logs</label>
-      <label style="display:flex;gap:6px;align-items:center;margin:0">every
-        <input type="text" id="ct_min" value="60" style="width:52px" onchange="saveCT()"> min</label>
-      <label style="display:flex;gap:6px;align-items:center;margin:0">brands
+        <input type="checkbox" id="ct_on" onchange="saveCT()"> Отслеживать журналы сертификатов</label>
+      <label style="display:flex;gap:6px;align-items:center;margin:0">каждые
+        <input type="text" id="ct_min" value="60" style="width:52px" onchange="saveCT()"> мин.</label>
+      <label style="display:flex;gap:6px;align-items:center;margin:0">Бренды
         <input type="text" id="ct_kw" style="width:230px" onchange="saveCT()"
           placeholder="telegram, whatsapp"></label>
-      <button class="ghost" onclick="scanCT()">Scan now</button>
+      <button class="ghost" onclick="scanCT()">Проверить сейчас</button>
       <span id="ct_note" class="note"></span>
     </div>
     <div id="ct_hits" style="margin-top:12px"></div>
   </div>
 
-  <div class="step">Step 1 — paste the scam message</div>
+  <div class="step">Шаг 1 — вставьте мошенническое сообщение</div>
   <div class="card">
-    <h2>Paste what you received</h2>
-    <p class="note">Whole SMS or chat message. It pulls out the links — including
-      <code>hxxps</code>, <code>[.]</code> and <code>(dot)</code> tricks — works out which brand is
-      being spoofed from the wording, and skips anything you already reported.
-      <kbd>⌘</kbd>+<kbd>Enter</kbd> to scan.</p>
+    <h2>Полученное сообщение</h2>
+    <p class="note">Вставьте SMS или сообщение из чата. Инструмент извлечёт ссылки, включая
+      <code>hxxps</code>, <code>[.]</code> and <code>(dot)</code> — определяет имитируемый бренд и пропускает ранее обработанные ссылки.
+      <kbd>⌘</kbd>+<kbd>Enter</kbd> для запуска проверки.</p>
     <textarea id="msg" class="paste" placeholder="Telegram Security Alert: a new device logged into your account. Verify within 24 hours or your account will be suspended: hxxps://tg-verify[.]icu/auth"></textarea>
     <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-      <button class="go" id="btn-scan">Find the links</button>
+      <button class="go" id="btn-scan">Найти ссылки</button>
       <label style="display:flex;gap:6px;align-items:center;margin:0" title="Only known shorteners are ever fetched">
-        <input type="checkbox" id="expand" checked> expand shortened links</label>
+        <input type="checkbox" id="expand" checked> Раскрывать сокращённые ссылки</label>
       <label style="display:flex;gap:6px;align-items:center;margin:0"
         title="Reads your clipboard while on. Only URLs are kept.">
-        <input type="checkbox" id="clipon" onchange="setClipboard(this.checked)"> watch my clipboard</label>
+        <input type="checkbox" id="clipon" onchange="setClipboard(this.checked)"> Отслеживать буфер обмена</label>
       <label style="display:flex;gap:6px;align-items:center;margin:0">
-        <input type="checkbox" id="notify_on" onchange="saveCT()"> desktop notifications</label>
-      <button class="ghost" onclick="fetch('/api/notify-test',{method:'POST',body:'{}'})">Test</button>
+        <input type="checkbox" id="notify_on" onchange="saveCT()"> Уведомления на рабочем столе</label>
+      <button class="ghost" onclick="fetch('/api/notify-test',{method:'POST',body:'{}'})">Проверить</button>
       <span id="scanmsg" class="note"></span>
     </div>
     <div id="targets" style="margin-top:14px"></div>
   </div>
 
-  <div class="step">Step 2 — or just paste one URL</div>
+  <div class="step">Шаг 2 — укажите адрес ресурса</div>
   <div class="card">
-    <h2>Single target</h2>
-    <label>Phishing URL</label>
+    <h2>Исследуемый ресурс</h2>
+    <label>URL подозрительного ресурса</label>
     <input id="url" type="text" placeholder="https://www.example.top/" autocomplete="off" spellcheck="false">
     <div class="row">
       <div>
-        <label>Impersonated brand (optional — CCs their abuse desk)</label>
-        <select id="brand"><option value="">— none / unknown —</option></select>
+        <label>Имитируемый бренд (необязательно)</label>
+        <select id="brand"><option value="">— не указан / неизвестен —</option></select>
       </div>
       <div>
-        <label>Extra detail for the report forms (optional)</label>
-        <input id="comment" type="text" placeholder="auto-generated from recon if blank">
+        <label>Дополнительное описание для жалоб (необязательно)</label>
+        <input id="comment" type="text" placeholder="Формируется автоматически, если поле пустое">
       </div>
     </div>
   </div>
 
-  <div class="step">Step 3 — where it goes</div>
+  <div class="step">Шаг 3 — каналы реагирования</div>
   <div class="card">
-    <h2>Where to send it</h2>
-    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="do_apis" checked> Blocklist APIs (Netcraft, urlscan, VirusTotal, PhishStats)</label>
-    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="do_emails" checked> Email complaints (registrar, host, brand, APWG)</label>
-    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="do_browser" checked> Open the vendor report forms in tabs</label>
+    <h2>Куда отправить жалобу</h2>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="do_apis" checked> API сервисов блокировки (Netcraft, urlscan, VirusTotal, PhishStats)</label>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="do_emails" checked> Жалобы по электронной почте (регистратор, хостинг, бренд, APWG)</label>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="do_browser" checked> Открыть формы подачи жалоб во вкладках</label>
     <details style="margin-top:12px">
-      <summary>Choose vendor sites (<span id="sitecount">16</span> selected)</summary>
+      <summary>Выбрать сервисы (<span id="sitecount">16</span>  выбрано)</summary>
       <div style="margin-bottom:8px">
-        <button class="ghost" onclick="allSites(true)">All</button>
-        <button class="ghost" onclick="allSites(false)">None</button>
+        <button class="ghost" onclick="allSites(true)">Все</button>
+        <button class="ghost" onclick="allSites(false)">Ни одного</button>
       </div>
       <div class="sites" id="sites"></div>
     </details>
   </div>
 
   <div style="display:flex;gap:10px;align-items:center;margin-bottom:22px">
-    <button class="ghost" id="btn-preview">Preview — recon only, send nothing</button>
-    <button class="go" id="btn-go">Report everywhere</button>
+    <button class="ghost" id="btn-preview">Предпросмотр — только сбор информации</button>
+    <button class="go" id="btn-go">Отправить жалобы</button>
     <span id="status" class="note"></span>
   </div>
 
@@ -194,91 +189,117 @@ details summary{cursor:pointer;color:var(--dim);font-size:12px;margin-bottom:8px
 <!-- ----------------------------------------------------------- SETTINGS -->
 <section id="tab-settings" class="hide">
   <div class="card">
-    <h2>What is wired up</h2>
-    <div id="wiring">loading…</div>
+    <h2>Состояние интеграций</h2>
+    <div id="wiring">Загрузка…</div>
   </div>
 
   <div class="card">
-    <h2>Where you are</h2>
-    <p class="note">Adds your country's CERT, regulator and police channels. The CERT can
-      lean on a host and registrar in ways an individual reporter cannot.</p>
-    <label>Country</label>
+    <h2>Регион реагирования</h2>
+    <p class="note">Добавляет национальные каналы CERT, регулятора и правоохранительных органов. CERT может взаимодействовать с хостинг-провайдерами и регистраторами от имени заявителей.</p>
+    <label>Страна</label>
     <select id="c_country" onchange="saveCountry()" style="max-width:280px"></select>
     <div id="chanlist" style="margin-top:12px"></div>
   </div>
 
   <div class="card">
-    <h2>Your reporting accounts</h2>
-    <p class="note">Add every address you report from and switch between them on the Report
-      tab. The chosen one is used for the vendor forms, the <code>From:</code> on the
-      complaint drafts, and the Gmail compose link.</p>
-    <p class="note">The Gmail link picks the account by <b>address</b>
+    <h2>Учётные записи отправителя</h2>
+    <p class="note">Добавьте адреса отправителей. Переключаться между ними можно на вкладке подачи жалоб. Выбранный адрес используется в формах и поле <code>From:</code> черновиков жалоб и при создании писем в Gmail.</p>
+    <p class="note">Ссылка Gmail выбирает учётную запись по <b>адресу</b>
       (<code>authuser=</code>), so it works without you knowing any slot number. Leave
-      <b>Gmail slot</b> blank unless you have a reason to pin the <code>/u/N/</code> path —
-      a slot that does not exist in your browser makes Gmail fall back to
-      <code>/u/0/</code> and send from the wrong account.</p>
+      <b>Профиль Gmail</b> пустым, если нет необходимости закреплять путь <code>/u/N/</code> — если указанный профиль отсутствует, Gmail переключится на
+      <code>/u/0/</code> и может отправить письмо с другого адреса.</p>
     <div style="margin:6px 0 12px">
-      <button class="ghost" onclick="detectSlots()">Detect slots from Gmail</button>
+      <button class="ghost" onclick="detectSlots()">Определить профили Gmail</button>
       <span id="detmsg" class="note"></span>
     </div>
     <div id="idlist"></div>
     <div class="row" style="margin-top:12px">
-      <div><label>Add address</label><input id="new_email" type="email" placeholder="you+abuse@gmail.com"></div>
-      <div><label>Display name</label><input id="new_name" type="text" placeholder="A concerned internet user"></div>
-      <div><label>Gmail slot (optional)</label><input id="new_gi" type="text" placeholder="auto"></div>
-      <div style="display:flex;align-items:flex-end"><button class="ghost" onclick="addIdentity()">Add account</button></div>
+      <div><label>Добавить адрес</label><input id="new_email" type="email" placeholder="you+abuse@gmail.com"></div>
+      <div><label>Отображаемое имя</label><input id="new_name" type="text" placeholder="A concerned internet user"></div>
+      <div><label>Профиль Gmail (необязательно)</label><input id="new_gi" type="text" placeholder="auto"></div>
+      <div style="display:flex;align-items:flex-end"><button class="ghost" onclick="addIdentity()">Добавить учётную запись</button></div>
     </div>
   </div>
   <div class="card">
-    <h2>API keys — optional, both free</h2>
+    <h2>Ключи API — необязательно</h2>
     <div class="row">
-      <div><label>urlscan.io key</label><input id="c_urlscan_key" type="password" autocomplete="off"></div>
-      <div><label>VirusTotal key</label><input id="c_vt_key" type="password" autocomplete="off"></div>
-      <div><label>Google Safe Browsing key</label><input id="c_gsb_key" type="password" autocomplete="off"></div>
+      <div><label>Ключ urlscan.io</label><input id="c_urlscan_key" type="password" autocomplete="off"></div>
+      <div><label>Ключ VirusTotal</label><input id="c_vt_key" type="password" autocomplete="off"></div>
+      <div><label>Ключ Google Safe Browsing</label><input id="c_gsb_key" type="password" autocomplete="off"></div>
     </div>
-    <p class="note">Blank just means those two get skipped. Stored in config.json, chmod 600.</p>
+    <p class="note">Если ключ не указан, соответствующая интеграция пропускается. Ключи хранятся в config.json.</p>
   </div>
   <div class="card">
-    <h2>SMTP — optional, sends the complaint emails for real</h2>
-    <p class="note">Leave blank and you get .eml files instead; open them in Mail and hit send.
-      Gmail needs an app password, not your account password.</p>
+    <h2>SMTP — отправка жалоб по электронной почте</h2>
+    <p class="note">Если настройки не заполнены, создаются файлы .eml для ручной отправки. Для Gmail требуется пароль приложения, а не пароль учётной записи.</p>
     <div class="row">
-      <div><label>Host</label><input id="c_smtp_host" type="text" placeholder="smtp.gmail.com"></div>
-      <div><label>Port</label><input id="c_smtp_port" type="text" placeholder="587"></div>
-      <div><label>User</label><input id="c_smtp_user" type="text" autocomplete="off"></div>
-      <div><label>App password</label><input id="c_smtp_pass" type="password" autocomplete="off"></div>
+      <div><label>Сервер</label><input id="c_smtp_host" type="text" placeholder="smtp.gmail.com"></div>
+      <div><label>Порт</label><input id="c_smtp_port" type="text" placeholder="587"></div>
+      <div><label>Пользователь</label><input id="c_smtp_user" type="text" autocomplete="off"></div>
+      <div><label>Пароль приложения</label><input id="c_smtp_pass" type="password" autocomplete="off"></div>
     </div>
   </div>
-  <button class="ghost" id="btn-save">Save settings</button>
+  <button class="ghost" id="btn-save">Сохранить настройки</button>
   <span id="savemsg" class="note"></span>
 </section>
 
 <!-- ------------------------------------------------------------ HISTORY -->
 <section id="tab-history" class="hide">
   <div class="card">
-    <h2>Pages you have reported</h2>
-    <p class="note">One case file per target, kept in <code>reports/&lt;host&gt;/case.json</code>.
+    <h2>Ресурсы, на которые поданы жалобы</h2>
+    <p class="note">Для каждого ресурса создаётся отдельная карточка дела: <code>reports/&lt;host&gt;/case.json</code>.
       Timestamped proof of what went where — this is what ICANN wants 24h after the
       registrar ignores you.</p>
-    <div id="runs">loading…</div>
+    <div id="runs">Загрузка…</div>
   </div>
   <div class="card">
-    <h2>Campaigns</h2>
-    <p class="note">Pages that look like the same operator. Shared Cloudflare is ignored —
-      almost every phishing site is behind it, so it proves nothing.</p>
-    <div id="campaigns">loading…</div>
+    <h2>Мошеннические кампании</h2>
+    <p class="note">Ресурсы, предположительно принадлежащие одному оператору. Использование общей инфраструктуры Cloudflare не считается достаточным доказательством связи.</p>
+    <div id="campaigns">Загрузка…</div>
   </div>
 
   <div class="card">
-    <h2>What it has learned</h2>
-    <p class="note">Clicks and menu choices recorded from your own sessions, replayed on the
-      next run. Your typed text is stored as tokens, never raw. Passwords are never recorded.</p>
-    <div id="recipes">loading…</div>
+    <h2>Сохранённые сценарии автоматизации</h2>
+    <p class="note">Действия и выбор элементов меню сохраняются для повторного выполнения. Введённый текст хранится в виде токенов. Пароли не записываются.</p>
+    <div id="recipes">Загрузка…</div>
   </div>
 </section>
 </main>
 
 <script>
+// REACTOR_RU_WIRING
+const RU_WIRING = {
+  "Reporting address": "Адрес отправителя",
+  "vendor forms, complaint From:, Gmail compose": "Формы жалоб, адрес отправителя, Gmail",
+  "Settings → accounts": "Настройки → учётные записи",
+  "automatic blocklist submission": "Автоматическая отправка в сервис блокировки",
+  "no key needed, already working": "Ключ не требуется, интеграция работает",
+  "urlscan.io key": "Ключ urlscan.io",
+  "VirusTotal key": "Ключ VirusTotal",
+  "Google Safe Browsing key": "Ключ Google Safe Browsing",
+  "auto-submits a public scan, and community verdicts in status checks": "Публичное сканирование и проверка оценок сообщества",
+  "submits the URL, and engine counts in status checks": "Отправка URL и получение результатов проверок",
+  "tells you whether Chrome is warning victims yet": "Проверка предупреждений Google Chrome",
+  "sends the complaint emails automatically": "Автоматическая отправка жалоб по почте",
+  "Live monitor": "Мониторинг состояния",
+  "Local reporting channels": "Национальные каналы жалоб",
+  "Desktop notifications": "Уведомления рабочего стола",
+  "CT watch": "Мониторинг TLS-сертификатов",
+  "Clipboard watch": "Мониторинг буфера обмена",
+  "re-checks every open case on a timer": "Периодически проверяет открытые дела",
+  "adds your country's CERT, regulator and police channels": "Добавляет CERT, регулятора и правоохранительные органы",
+  "tells you when a site is blocked, taken down, or ICANN-ready": "Уведомляет о блокировке ресурса и возможности эскалации",
+  "spots lookalike domains from public certificate logs, before the SMS arrives": "Обнаруживает похожие домены по журналам сертификатов",
+  "spots a phishing link the moment you copy it": "Обнаруживает скопированные фишинговые ссылки",
+  "toggle it on below": "Включите ниже",
+  "pick your country in Settings": "Выберите страну в настройках",
+  "macOS only; toggle on the Report tab": "Только macOS; включается на вкладке жалоб",
+  "toggle on the Report tab and set the brands you get spoofed": "Включите на вкладке жалоб и укажите бренды",
+  "toggle on the Report tab; reads your clipboard, keeps only URLs": "Включите на вкладке жалоб; сохраняются только URL",
+  "optional — the Gmail/mail-app compose links do this by hand": "Необязательно — письма можно отправлять вручную"
+};
+const ruWiring = value => Object.prototype.hasOwnProperty.call(RU_WIRING, value) ? RU_WIRING[value] : value;
+
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CFG_KEYS = ['urlscan_key','vt_key','gsb_key','smtp_host','smtp_port','smtp_user','smtp_pass'];
@@ -314,10 +335,10 @@ async function boot() {
                   'amazon','google','netflix','facebook','instagram','meta'];
   $('#brand').innerHTML += brands.map(b => `<option value="${b}">${b}</option>`).join('');
 }
-const STATE_LABEL = {suspended:['ok','SUSPENDED by registrar'],
-  offline:['warn','offline — still registered'], down:['ok','taken down'],
-  blocked:['ok','blocked / warned'], 'live-flagged':['warn','live, flagged'],
-  live:['bad','live, unflagged'], unknown:['note','unknown']};
+const STATE_LABEL = {suspended:['ok','Заблокирован регистратором'],
+  offline:['warn','Недоступен, но зарегистрирован'], down:['ok','Работа прекращена'],
+  blocked:['ok','Заблокирован / предупреждение'], 'live-flagged':['warn','Доступен, отмечен как опасный'],
+  live:['bad','Доступен, без предупреждений'], unknown:['note','unknown']};
 
 async function liveTick() {
   try {
@@ -328,12 +349,12 @@ async function liveTick() {
     const age = d.cases.length && d.cases[0].takedown && d.cases[0].takedown.checked
       ? Math.round((Date.now() - new Date(d.cases[0].takedown.checked)) / 1000) : null;
     $('#freshness').innerHTML = age === null ? ''
-      : `live · data ${age < 90 ? 'just now' : Math.round(age/60) + ' min old'}`;
+      : `live · data ${age < 90 ? 'Только что' : Math.round(age/60) + ' мин. назад'}`;
     $('#mon_note').textContent = d.checking ? `checking ${d.checking}…`
       : d.last_sweep ? `last sweep ${new Date(d.last_sweep).toLocaleTimeString()}`
-      : (d.on ? 'first sweep due' : 'off — press Check status in History for a one-off');
+      : (d.on ? 'Ожидается первая проверка' : 'Отключено — для разовой проверки откройте историю.');
     $('#livebox').innerHTML = d.cases.length ? `<table>
-      <tr><th>Page</th><th>State</th><th>Why</th><th>Last checked</th></tr>` +
+      <tr><th>Ресурс</th><th>Состояние</th><th>Причина</th><th>Последняя проверка</th></tr>` +
       d.cases.map(c => {
         const t = c.takedown || {};
         const lab = STATE_LABEL[t.state] || STATE_LABEL.unknown;
@@ -341,8 +362,8 @@ async function liveTick() {
           <td class="${lab[0]}">${lab[1]}</td>
           <td class="note">${esc(t.why || t.note || '—')}</td>
           <td class="note">${t.checked ? esc(new Date(t.checked).toLocaleTimeString()) : 'never'}</td></tr>`;
-      }).join('') + `</table>` : '<span class="note">Nothing reported yet.</span>';
-  } catch (e) { $('#livebox').innerHTML = '<span class="note">server not reachable</span>'; }
+      }).join('') + `</table>` : '<span class="note">Жалоб пока нет.</span>';
+  } catch (e) { $('#livebox').innerHTML = '<span class="note">Сервер недоступен</span>'; }
   setTimeout(liveTick, 10000);
 }
 
@@ -357,11 +378,11 @@ async function saveMonitor() {
 
 async function loadWiring() {
   const d = await (await fetch('/api/wiring', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'})).json();
-  $('#wiring').innerHTML = `<table><tr><th></th><th>Piece</th><th>Unlocks</th><th>How to get it</th></tr>` +
+  $('#wiring').innerHTML = `<table><tr><th></th><th>Компонент</th><th>Возможности</th><th>Как подключить</th></tr>` +
     d.items.map(i => `<tr>
-      <td class="${i.ok?'ok':'warn'}">${i.ok ? 'ready' : 'missing'}</td>
-      <td>${esc(i.name)}</td><td class="note">${esc(i.unlocks)}</td>
-      <td class="note">${esc(i.how)}</td></tr>`).join('') + `</table>`;
+      <td class="${i.ok?'ok':'warn'}">${i.ok ? 'Готово' : 'Не настроено'}</td>
+      <td>${esc(ruWiring(i.name))}</td><td class="note">${esc(ruWiring(i.unlocks))}</td>
+      <td class="note">${esc(ruWiring(i.how))}</td></tr>`).join('') + `</table>`;
 }
 
 let COUNTRIES = [];
@@ -369,13 +390,13 @@ let COUNTRIES = [];
 function renderCountry(d) {
   COUNTRIES = d.countries || [];
   const cur = (d.config && d.config.country) || '';
-  $('#c_country').innerHTML = `<option value="">— not set —</option>` +
+  $('#c_country').innerHTML = `<option value="">— не выбрано —</option>` +
     COUNTRIES.map(([code, name]) =>
       `<option value="${esc(code)}" ${code === cur ? 'selected' : ''}>${esc(name)}</option>`).join('');
   const KIND = {email: 'emailed automatically', form: 'web form — you fill it',
                 hotline: 'phone — you call'};
   $('#chanlist').innerHTML = (d.channels && d.channels.length)
-    ? `<table><tr><th>Channel</th><th>How</th><th>When</th><th>Why</th></tr>` +
+    ? `<table><tr><th>Канал</th><th>Способ</th><th>Когда</th><th>Причина</th></tr>` +
       d.channels.map(c => `<tr>
         <td><b>${esc(c.org)}</b><br>${c.kind === 'form'
           ? `<a href="${esc(c.target)}" target="_blank" rel="noopener noreferrer">${esc(c.target)}</a>`
@@ -384,7 +405,7 @@ function renderCountry(d) {
         <td class="note">${esc(KIND[c.kind] || c.kind)}</td>
         <td class="${c.when.startsWith('ONLY') ? 'warn' : 'note'}">${esc(c.when)}</td>
         <td class="note">${esc(c.note)}</td></tr>`).join('') + `</table>`
-    : '<p class="note">No country selected, so no local channels are added.</p>';
+    : '<p class="note">Страна не выбрана. Национальные каналы не добавлены.</p>';
 }
 
 async function saveCountry() {
@@ -401,17 +422,17 @@ function renderIdentities(cfg) {
   const smtpUser = cfg.smtp_user || '';
   $('#whonote').innerHTML = (smtpUser && smtpUser !== cfg.reporter_email)
     ? `<span class="warn">SMTP is configured as ${esc(smtpUser)} — it will not match this From address. Use the compose links instead.</span>`
-    : 'Used for the vendor forms, the draft From: line, and the Gmail compose link.';
+    : 'Используется в формах жалоб, поле отправителя и черновиках Gmail.';
   const list = $('#idlist');
-  if (list) list.innerHTML = `<table><tr><th>Address</th><th>Name</th><th>Gmail slot</th><th>Active</th><th></th></tr>` +
+  if (list) list.innerHTML = `<table><tr><th>Адрес</th><th>Имя</th><th>Профиль Gmail</th><th>Активность</th><th></th></tr>` +
     IDS.map((i, n) => `<tr>
-      <td><code>${esc(i.email)}</code></td><td class="note">${esc(i.name)}</td>
+      <td><code>${esc(i.email)}</code></td><td class="note">${esc(ruWiring(i.name))}</td>
       <td><input type="text" value="${i.gmail_index === '' ? '' : i.gmail_index}" placeholder="auto"
             style="width:66px" onchange="setSlot(${n}, this.value)">
           ${i.gmail_index === '' ? '<span class="ok note"> by address</span>'
                                  : '<span class="warn note"> pinned</span>'}</td>
-      <td>${n === ACTIVE ? '<span class="ok">in use</span>' : `<button class="ghost" onclick="switchIdentity(${n})">Use</button>`}</td>
-      <td>${IDS.length > 1 ? `<button class="ghost" onclick="removeIdentity(${n})">Remove</button>` : ''}</td>
+      <td>${n === ACTIVE ? '<span class="ok">Используется</span>' : `<button class="ghost" onclick="switchIdentity(${n})">Использовать</button>`}</td>
+      <td>${IDS.length > 1 ? `<button class="ghost" onclick="removeIdentity(${n})">Удалить</button>` : ''}</td>
     </tr>`).join('') + `</table>`;
 }
 
@@ -452,7 +473,7 @@ async function removeIdentity(n) {
 }
 async function addIdentity() {
   const email = $('#new_email').value.trim();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { alert('Enter a valid email address'); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { alert('Введите корректный адрес электронной почты'); return; }
   IDS.push({email, name: $('#new_name').value.trim() || 'A concerned internet user',
             gmail_index: /^\d+$/.test($('#new_gi').value.trim()) ? parseInt($('#new_gi').value, 10) : ''});
   $('#new_email').value = $('#new_name').value = $('#new_gi').value = '';
@@ -482,8 +503,8 @@ $('#msg').addEventListener('keydown', e => {
 
 async function scanMessage() {
   const text = $('#msg').value.trim();
-  if (!text) { alert('Paste the message first'); return; }
-  $('#scanmsg').textContent = 'reading…';
+  if (!text) { alert('Сначала вставьте сообщение'); return; }
+  $('#scanmsg').textContent = 'Обработка…';
   const d = await (await fetch('/api/intake', {method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify({text, expand: $('#expand').checked})})).json();
   TARGETS = d.targets;
@@ -633,7 +654,7 @@ async function pollBrowser() {
       <p class="note">Glance down the list. <b>Submit all</b> presses Submit on every
         CAPTCHA-free tab. The CAPTCHA ones are yours — solve and submit them in the browser,
         and whatever you click there is learned for next time.</p>
-      <table><tr><th>Site</th><th>Gate</th><th>State</th><th>Choices made</th>
+      <table><tr><th>Сервис</th><th>Gate</th><th>Состояние</th><th>Choices made</th>
         <th>Learned</th><th>Check these</th><th>What you still do</th></tr>${rows}</table>
       ${d.open ? `<br><button class="go" onclick="submitAll()">Submit all (${d.ready} ready)</button>
         <button class="ghost" onclick="closeBrowser()">Done — close browser</button>` : ''}
@@ -681,7 +702,7 @@ function renderCT(hits, meta) {
       not a clean result.</div>` : ''
   ].join('');
   $('#ct_hits').innerHTML = head + (hits && hits.length ? `<table style="margin-top:8px">
-    <tr><th>Score</th><th>Lookalike</th><th>Brand</th><th>Why</th><th></th></tr>` +
+    <tr><th>Score</th><th>Lookalike</th><th>Brand</th><th>Причина</th><th></th></tr>` +
     hits.map(h => `<tr>
       <td class="${h.score >= 6 ? 'bad' : 'warn'}">${h.score}</td>
       <td><code>${esc(h.domain)}</code></td>
@@ -690,7 +711,7 @@ function renderCT(hits, meta) {
       <td><button class="ghost" onclick="useCT('${esc(h.url)}','${esc(h.brand)}')">Report</button>
           <button class="ghost" onclick="dropCT('${esc(h.domain)}')">Not phishing</button></td>
     </tr>`).join('') + `</table>`
-    : '<p class="note" style="margin-top:8px">Nothing above the bar. Scoring is strict on purpose — a bare brand keyword scores zero, because thousands of legitimate names contain one.</p>');
+    : '<p class="note" style="margin-top:8px">Подозрительные домены не обнаружены. Одного упоминания бренда недостаточно для признания ресурса подозрительным.</p>');
 }
 
 function useCT(url, brand) {
@@ -776,9 +797,9 @@ function showComplaint(i) {
 
 async function loadRecipes() {
   const d = await (await fetch('/api/recipes', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'})).json();
-  $('#recipes').innerHTML = `<table><tr><th>Site</th><th>Steps learned</th><th>Last updated</th><th></th></tr>` +
+  $('#recipes').innerHTML = `<table><tr><th>Сервис</th><th>Сохранённые действия</th><th>Последнее обновление</th><th></th></tr>` +
     d.recipes.map(r => `<tr><td>${esc(r.name)}</td>
-      <td class="${r.steps?'ok':'note'}">${r.steps || 'nothing yet'}</td>
+      <td class="${r.steps?'ok':'note'}">${r.steps || 'Пока нет данных'}</td>
       <td class="note">${r.updated ? esc(new Date(r.updated).toLocaleString()) : '—'}</td>
       <td>${r.steps ? `<button class="ghost" onclick="forget('${r.id}')">Forget</button>` : ''}</td></tr>`).join('')
     + `</table>`;
@@ -790,13 +811,13 @@ async function forget(id) {
 
 async function loadRuns() {
   const d = await (await fetch('/api/history', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'})).json();
-  if (!d.cases.length) { $('#runs').innerHTML = '<p class="note">Nothing reported yet.</p>'; return; }
+  if (!d.cases.length) { $('#runs').innerHTML = '<p class="note">Жалоб пока нет.</p>'; return; }
   $('#runs').innerHTML = d.cases.map(c => {
     const td = c.takedown || {};
-    const LABEL = {suspended:['ok','SUSPENDED by registrar'],
-                   offline:['warn','offline — still registered'],
-                   down:['ok','taken down'], blocked:['ok','blocked / warned'],
-                   'live-flagged':['warn','live, but flagged'], live:['bad','live, unflagged'],
+    const LABEL = {suspended:['ok','Заблокирован регистратором'],
+                   offline:['warn','Недоступен, но зарегистрирован'],
+                   down:['ok','Работа прекращена'], blocked:['ok','Заблокирован / предупреждение'],
+                   'live-flagged':['warn','live, but flagged'], live:['bad','Доступен, без предупреждений'],
                    unknown:['note','not enough evidence']};
     const lab = LABEL[td.state] || (td.checked ? LABEL.unknown : null);
     const state = lab ? `<span class="${lab[0]}">${lab[1]}</span>` +
@@ -909,13 +930,13 @@ async function openCase(host) {
   box.innerHTML = `<div style="margin-top:14px">
     ${evidence}
     ${timeline ? `<h2 style="margin-top:16px">Status over time</h2>
-      <table><tr><th>Checked</th><th>State</th><th>Why</th></tr>${timeline}</table>` : ''}
+      <table><tr><th>Checked</th><th>Состояние</th><th>Причина</th></tr>${timeline}</table>` : ''}
     <h2 style="margin-top:16px">Vendor forms</h2>
-    <table><tr><th>Site</th><th>Result</th><th>Detail</th><th>Choices</th><th>When</th></tr>${vendors || '<tr><td class="note">none</td></tr>'}</table>
+    <table><tr><th>Сервис</th><th>Result</th><th>Detail</th><th>Choices</th><th>Когда</th></tr>${vendors || '<tr><td class="note">none</td></tr>'}</table>
     <h2 style="margin-top:16px">Email complaints</h2>
     <p class="note">Tick what you actually sent — the tool cannot know, and the ICANN
       follow-up needs the date.</p>
-    <table><tr><th>To</th><th>Who</th><th>Sent</th><th>Compose</th><th>When</th></tr>${emails || '<tr><td class="note">none</td></tr>'}</table>
+    <table><tr><th>To</th><th>Who</th><th>Sent</th><th>Compose</th><th>Когда</th></tr>${emails || '<tr><td class="note">none</td></tr>'}</table>
   </div>`;
 }
 

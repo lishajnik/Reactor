@@ -1,0 +1,5 @@
+﻿id;organization;kind;target;http_status;form_available;captcha;gosuslugi;prefill;checked_at;verification_method;decision;comment
+rkn;Роскомнадзор;form;https://rkn.gov.ru/;200;;;;;2026-12-03T08:47:17.116148+00:00;HTTP GET;pending;https://rkn.gov.ru/
+mvd;МВД России;form;https://мвд.рф/;ERROR;;;;;2026-12-03T08:47:17.116508+00:00;HTTP GET;pending;'latin-1' codec can't encode characters in position 0-2: ordinal not in range(256)
+prosecutor;Генеральная прокуратура;form;https://epp.genproc.gov.ru/;200;;;;;2026-12-03T08:47:28.751506+00:00;HTTP GET;pending;https://epp.genproc.gov.ru/ru/gprf/
+cbr;Банк России;form;https://cbr.ru/Reception/;200;;;;;2026-12-03T08:47:35.357869+00:00;HTTP GET;pending;https://cbr.ru/Reception/

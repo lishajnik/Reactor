@@ -1,0 +1,1779 @@
+﻿file;line;category;original;translation;status
+channels.py;1;python_string;"National reporting channels. Country-specific, because who you tell about a phishing site depends on where you are. Each entry records how it was checked, so a dead link is visible rather than silently useless - government portals move often. kind: email - added to the complaint drafts automatically form - a web form you fill in; shown as a link with the URL to hand it hotline - a phone number; shown, never dialled";;review
+channels.py;13;python_string;MY;;review
+channels.py;14;python_string;name;;review
+channels.py;14;python_string;Malaysia;;review
+channels.py;15;python_string;entries;;review
+channels.py;16;python_string;mycert;;review
+channels.py;16;python_string;form;;review
+channels.py;16;python_string;MyCERT Cyber999 (CyberSecurity Malaysia);;review
+channels.py;18;python_string;always — this is the national CERT and it coordinates takedowns;;review
+channels.py;19;python_string;The technical channel. They contact the host and registrar on your behalf and have standing with them that an individual does not.;;review
+channels.py;21;python_string;HTTP 200;;review
+channels.py;22;python_string;mycert_mail;;review
+channels.py;22;python_string;email;;review
+channels.py;22;python_string;MyCERT Cyber999;;review
+channels.py;22;python_string;cyber999@cybersecurity.my;;review
+channels.py;23;python_string;always — same team as the form, by email;;review
+channels.py;24;python_string;"Mail domain confirmed to accept mail; the mailbox name itself is Cyber999's long-published address but was not readable on their page. If it bounces, use the form instead.";;review
+channels.py;27;python_string;MX present for cybersecurity.my;;review
+channels.py;28;python_string;mcmc;;review
+channels.py;28;python_string;form;;review
+channels.py;28;python_string;MCMC (Malaysian Communications and Multimedia Commission);;review
+channels.py;30;python_string;always for a phishing site, and for the spoofed SMS itself;;review
+channels.py;31;python_string;The regulator. They handle site blocking within Malaysia and are the right channel for the SMS spoofing, which no registrar will act on.;;review
+channels.py;33;python_string;HTTP 200 (aduan.skmm.gov.my redirects here);;review
+channels.py;34;python_string;semakmule;;review
+channels.py;34;python_string;form;;review
+channels.py;34;python_string;PDRM Semak Mule;;review
+channels.py;36;python_string;when the scam gave you a bank account or phone number;;review
+channels.py;37;python_string;Police database of mule accounts and numbers. Check the account or number, and report it if it is not already listed.;;review
+channels.py;39;python_string;HTTP 200;;review
+channels.py;40;python_string;nsrc;;review
+channels.py;40;python_string;hotline;;review
+channels.py;40;python_string;National Scam Response Centre;;review
+channels.py;42;python_string;ONLY if money has actually been transferred — call immediately;;review
+channels.py;43;python_string;Funds can sometimes be frozen if you call within the first hours. Nothing else in this tool is urgent in that way.;;review
+channels.py;45;python_string;hotline, not checkable from here;;review
+channels.py;46;python_string;cyber999_phone;;review
+channels.py;46;python_string;hotline;;review
+channels.py;46;python_string;Cyber999 hotline;;review
+channels.py;48;python_string;if you want to talk it through rather than fill a form;;review
+channels.py;49;python_string;Published on the Cyber999 page.;;review
+channels.py;50;python_string;read from mycert.org.my/cyber999;;review
+channels.py;61;python_string;name;;review
+channels.py;65;python_string;(address, label) pairs to add to the complaint drafts.;;review
+channels.py;69;python_string;target;;review
+channels.py;69;python_string;org;;review
+channels.py;69;python_string;name;;review
+channels.py;70;python_string;entries;;review
+channels.py;70;python_string;email;;review
+channels.py;70;python_string;kind;;review
+channels.py;74;python_string;(label, url) pairs for the manual-forms list.;;review
+channels.py;78;python_string;target;;review
+channels.py;78;python_string;org;;review
+channels.py;78;python_string;when;;review
+channels.py;79;python_string;entries;;review
+channels.py;79;python_string;form;;review
+channels.py;79;python_string;kind;;review
+channels.py;84;python_string;entries;;review
+channels.py;88;python_string;Malaysia;;review
+channels.py;88;python_string;name;;review
+channels.py;88;python_string;my;;review
+channels.py;89;python_string;country code must be case-insensitive;;review
+channels.py;89;python_string;MY;;review
+channels.py;89;python_string;my;;review
+channels.py;90;python_string;ZZ;;review
+channels.py;92;python_string;MY;;review
+channels.py;93;python_string;cyber999@cybersecurity.my;;review
+channels.py;96;python_string;http;;review
+channels.py;98;python_string;MY;;review
+channels.py;102;python_string;MY;;review
+channels.py;102;python_string;nsrc;;review
+channels.py;102;python_string;id;;review
+channels.py;103;python_string;hotline;;review
+channels.py;103;python_string;ONLY if money;;review
+channels.py;103;python_string;kind;;review
+channels.py;103;python_string;when;;review
+channels.py;105;python_string;verified;;review
+channels.py;105;python_string;MY;;review
+channels.py;106;python_string;MY;;review
+channels.py;106;python_string;Malaysia;;review
+channels.py;107;python_string;channels selftest OK;;review
+channels.py;110;python_string;__main__;;review
+notify.py;1;python_string;Desktop notifications, so the monitor is useful while you are not looking at it. macOS only (osascript). Silently does nothing anywhere else - a missing notifier must never break a report run.;;review
+notify.py;13;python_string;reports;;review
+notify.py;13;python_string;.notified.json;;review
+notify.py;17;python_string;is now blocked — visitors get a warning;;review
+notify.py;17;python_string;live;;review
+notify.py;17;python_string;blocked;;review
+notify.py;18;python_string;is now blocked — visitors get a warning;;review
+notify.py;18;python_string;live-flagged;;review
+notify.py;18;python_string;blocked;;review
+notify.py;19;python_string;is now blocked — visitors get a warning;;review
+notify.py;19;python_string;unknown;;review
+notify.py;19;python_string;blocked;;review
+notify.py;20;python_string;has been picked up by blocklists;;review
+notify.py;20;python_string;live;;review
+notify.py;20;python_string;live-flagged;;review
+notify.py;21;python_string;has been picked up by blocklists;;review
+notify.py;21;python_string;unknown;;review
+notify.py;21;python_string;live-flagged;;review
+notify.py;22;python_string;has been SUSPENDED by the registrar;;review
+notify.py;22;python_string;live;;review
+notify.py;22;python_string;suspended;;review
+notify.py;23;python_string;has been SUSPENDED by the registrar;;review
+notify.py;23;python_string;live-flagged;;review
+notify.py;23;python_string;suspended;;review
+notify.py;24;python_string;has been SUSPENDED by the registrar;;review
+notify.py;24;python_string;blocked;;review
+notify.py;24;python_string;suspended;;review
+notify.py;25;python_string;has been SUSPENDED by the registrar;;review
+notify.py;25;python_string;offline;;review
+notify.py;25;python_string;suspended;;review
+notify.py;26;python_string;has been SUSPENDED by the registrar;;review
+notify.py;26;python_string;unknown;;review
+notify.py;26;python_string;suspended;;review
+notify.py;27;python_string;stopped resolving — still registered, could return;;review
+notify.py;27;python_string;live;;review
+notify.py;27;python_string;offline;;review
+notify.py;28;python_string;stopped resolving — still registered, could return;;review
+notify.py;28;python_string;live-flagged;;review
+notify.py;28;python_string;offline;;review
+notify.py;29;python_string;stopped resolving — still registered, could return;;review
+notify.py;29;python_string;blocked;;review
+notify.py;29;python_string;offline;;review
+notify.py;30;python_string;stopped resolving — still registered, could return;;review
+notify.py;30;python_string;unknown;;review
+notify.py;30;python_string;offline;;review
+notify.py;31;python_string;is resolving again — they moved it to a new host;;review
+notify.py;31;python_string;offline;;review
+notify.py;31;python_string;live;;review
+notify.py;32;python_string;is back, and blocked again;;review
+notify.py;32;python_string;offline;;review
+notify.py;32;python_string;blocked;;review
+notify.py;33;python_string;is live again — the warning is gone;;review
+notify.py;33;python_string;blocked;;review
+notify.py;33;python_string;live;;review
+notify.py;34;python_string;is back up — the suspension was lifted;;review
+notify.py;34;python_string;suspended;;review
+notify.py;34;python_string;live;;review
+notify.py;44;python_string;Darwin;;review
+notify.py;46;python_string;"display notification """;;review
+notify.py;46;python_string;""" with title """;;review
+notify.py;48;python_string;"subtitle """;;review
+notify.py;50;python_string;osascript;;review
+notify.py;70;python_string;Message for a state change, or None if it is not worth a popup.;;review
+notify.py;73;python_string;unknown;;review
+notify.py;80;python_string;reactor;;review
+notify.py;85;python_string;Fire a notification at most once ever for this key.;;review
+notify.py;95;python_string;is now blocked;;review
+notify.py;95;python_string;live;;review
+notify.py;95;python_string;blocked;;review
+notify.py;96;python_string;no popup when nothing changed;;review
+notify.py;96;python_string;blocked;;review
+notify.py;97;python_string;going backwards is not news;;review
+notify.py;97;python_string;blocked;;review
+notify.py;97;python_string;live-flagged;;review
+notify.py;98;python_string;SUSPENDED;;review
+notify.py;98;python_string;live;;review
+notify.py;98;python_string;suspended;;review
+notify.py;99;python_string;stopped resolving;;review
+notify.py;99;python_string;blocked;;review
+notify.py;99;python_string;offline;;review
+notify.py;100;python_string;still registered;;review
+notify.py;100;python_string;live;;review
+notify.py;100;python_string;offline;;review
+notify.py;101;python_string;going quiet must never be announced as a takedown;;review
+notify.py;102;python_string;is resolving again;;review
+notify.py;102;python_string;offline;;review
+notify.py;102;python_string;live;;review
+notify.py;103;python_string;is live again;;review
+notify.py;103;python_string;blocked;;review
+notify.py;103;python_string;live;;review
+notify.py;104;python_string;"he said ""hi"" \ there";;review
+notify.py;106;python_string;notify selftest OK;;review
+notify.py;109;python_string;__main__;;review
+server.py;2;python_string;Local GUI for reactor. Serves http://127.0.0.1:8420 - localhost only, nothing is exposed to the network. ./run.sh (or: .venv/bin/python server.py) Pipeline the GUI drives, in order: 1. recon - RDAP + DNS, finds registrar / host abuse contacts 2. APIs - Netcraft, urlscan, VirusTotal, PhishStats (no browser needed) 3. emails - writes .eml complaints, optionally sends them over SMTP 4. browser - opens the 16 vendor forms in tabs, pre-filled, parked at the CAPTCHA for you to submit;;review
+server.py;38;python_string;config.json;;review
+server.py;39;python_string;reports;;review
+server.py;40;python_string;runs.jsonl;;review
+server.py;44;python_string;reporter_email;;review
+server.py;44;python_string;you+abuse@example.com;;review
+server.py;45;python_string;reporter_name;;review
+server.py;45;python_string;A concerned internet user;;review
+server.py;46;python_string;urlscan_key;;review
+server.py;46;python_string;vt_key;;review
+server.py;47;python_string;smtp_host;;review
+server.py;47;python_string;smtp_port;;review
+server.py;47;python_string;smtp_user;;review
+server.py;47;python_string;smtp_pass;;review
+server.py;47;python_string;gsb_key;;review
+server.py;48;python_string;monitor;;review
+server.py;48;python_string;monitor_minutes;;review
+server.py;48;python_string;monitor_touch;;review
+server.py;48;python_string;clipboard;;review
+server.py;48;python_string;off;;review
+server.py;49;python_string;notify;;review
+server.py;49;python_string;ct;;review
+server.py;49;python_string;ct_minutes;;review
+server.py;49;python_string;country;;review
+server.py;49;python_string;on;;review
+server.py;49;python_string;off;;review
+server.py;50;python_string;ct_keywords;;review
+server.py;50;python_string;telegram, whatsapp;;review
+server.py;53;python_string;identities;;review
+server.py;53;python_string;active;;review
+server.py;55;python_string;identities;;review
+server.py;57;python_string;browser_thread;;review
+server.py;57;python_string;stop;;review
+server.py;57;python_string;submit;;review
+server.py;57;python_string;live;;review
+server.py;57;python_string;host;;review
+server.py;58;python_string;detect;;review
+server.py;58;python_string;running;;review
+server.py;58;python_string;status;;review
+server.py;58;python_string;result;;review
+server.py;58;python_string;error;;review
+server.py;59;python_string;monitor_stop;;review
+server.py;59;python_string;monitor_now;;review
+server.py;59;python_string;monitor_last;;review
+server.py;60;python_string;clip_stop;;review
+server.py;60;python_string;clip_hits;;review
+server.py;61;python_string;ct_stop;;review
+server.py;61;python_string;ct_running;;review
+server.py;61;python_string;ct_last;;review
+server.py;65;python_string;detect;;review
+server.py;66;python_string;starting browser…;;review
+server.py;69;python_string;result;;review
+server.py;69;python_string;status;;review
+server.py;72;python_string;identities;;review
+server.py;75;python_string;error;;review
+server.py;75;python_string;TargetClosed;;review
+server.py;76;python_string;closed;;review
+server.py;78;python_string;running;;review
+server.py;88;python_string;identities;;review
+server.py;89;python_string;identities;;review
+server.py;89;python_string;email;;review
+server.py;89;python_string;reporter_email;;review
+server.py;90;python_string;name;;review
+server.py;90;python_string;gmail_index;;review
+server.py;90;python_string;reporter_name;;review
+server.py;91;python_string;active;;review
+server.py;92;python_string;active;;review
+server.py;92;python_string;identities;;review
+server.py;93;python_string;identities;;review
+server.py;93;python_string;active;;review
+server.py;94;python_string;reporter_email;;review
+server.py;94;python_string;email;;review
+server.py;95;python_string;reporter_name;;review
+server.py;95;python_string;name;;review
+server.py;96;python_string;gmail_index;;review
+server.py;97;python_string;gmail_index;;review
+server.py;104;python_string;email;;review
+server.py;107;python_string;gmail_index;;review
+server.py;109;python_string;email;;review
+server.py;110;python_string;name;;review
+server.py;110;python_string;A concerned internet user;;review
+server.py;111;python_string;gmail_index;;review
+server.py;118;python_string;identities;;review
+server.py;119;python_string;identities;;review
+server.py;120;python_string;active;;review
+server.py;121;python_string;active;;review
+server.py;129;python_string;"The engine reads credentials from env; the GUI owns them. Bridge here.";;review
+server.py;130;python_string;REPORTER_EMAIL;;review
+server.py;130;python_string;reporter_email;;review
+server.py;131;python_string;REPORTER_NAME;;review
+server.py;131;python_string;reporter_name;;review
+server.py;132;python_string;GMAIL_INDEX;;review
+server.py;132;python_string;gmail_index;;review
+server.py;133;python_string;REPORTER_COUNTRY;;review
+server.py;133;python_string;country;;review
+server.py;134;python_string;URLSCAN_API_KEY;;review
+server.py;134;python_string;urlscan_key;;review
+server.py;134;python_string;VT_API_KEY;;review
+server.py;134;python_string;vt_key;;review
+server.py;135;python_string;GSB_API_KEY;;review
+server.py;135;python_string;gsb_key;;review
+server.py;136;python_string;SMTP_HOST;;review
+server.py;136;python_string;smtp_host;;review
+server.py;136;python_string;SMTP_PORT;;review
+server.py;136;python_string;smtp_port;;review
+server.py;137;python_string;SMTP_USER;;review
+server.py;137;python_string;smtp_user;;review
+server.py;137;python_string;SMTP_PASS;;review
+server.py;137;python_string;smtp_pass;;review
+server.py;148;python_string;brand;;review
+server.py;149;python_string;brand_guess;;review
+server.py;155;python_string;REPORTER_EMAIL;;review
+server.py;158;python_string;name;;review
+server.py;158;python_string;status;;review
+server.py;158;python_string;detail;;review
+server.py;158;python_string;not sent (preview mode);;review
+server.py;161;python_string;name;;review
+server.py;161;python_string;status;;review
+server.py;161;python_string;detail;;review
+server.py;166;python_string;target;;review
+server.py;166;python_string;host;;review
+server.py;170;python_string;host;;review
+server.py;171;python_string;emails;;review
+server.py;172;python_string;registrar;;review
+server.py;172;python_string;network;;review
+server.py;172;python_string;label;;review
+server.py;174;python_string;label;;review
+server.py;174;python_string;emails;;review
+server.py;175;python_string;registrar_abuse;;review
+server.py;175;python_string;ip_abuse;;review
+server.py;175;python_string;registrar;;review
+server.py;178;python_string;recovered_contacts;;review
+server.py;180;python_string;GMAIL_INDEX;;review
+server.py;182;python_string;to;;review
+server.py;182;python_string;label;;review
+server.py;182;python_string;file;;review
+server.py;182;python_string;status;;review
+server.py;182;python_string;draft written;;review
+server.py;184;python_string;REPORTER_EMAIL;;review
+server.py;186;python_string;SMTP_HOST;;review
+server.py;189;python_string;to;;review
+server.py;190;python_string;status;;review
+server.py;195;python_string;host;;review
+server.py;196;python_string;browser_thread;;review
+server.py;197;python_string;error;;review
+server.py;197;python_string;A browser session is already open. Close it first.;;review
+server.py;198;python_string;stop;;review
+server.py;199;python_string;submit;;review
+server.py;200;python_string;live;;review
+server.py;202;python_string;stop;;review
+server.py;203;python_string;submit;;review
+server.py;204;python_string;site;;review
+server.py;204;python_string;live;;review
+server.py;205;python_string;host;;review
+server.py;207;python_string;browser_thread;;review
+server.py;208;python_string;started;;review
+server.py;208;python_string;count;;review
+server.py;215;python_string;host;;review
+server.py;217;python_string;recon;;review
+server.py;219;python_string;url;;review
+server.py;220;python_string;domain;;review
+server.py;221;python_string;ns;;review
+server.py;227;python_string;Re-check every case that is not already down, on the configured interval. A case that has gone down stops being polled - nothing left to learn.;;review
+server.py;229;python_string;monitor_stop;;review
+server.py;231;python_string;on;;review
+server.py;231;python_string;monitor;;review
+server.py;232;python_string;on;;review
+server.py;232;python_string;monitor_touch;;review
+server.py;234;python_string;monitor_stop;;review
+server.py;236;python_string;down;;review
+server.py;236;python_string;state;;review
+server.py;236;python_string;takedown;;review
+server.py;239;python_string;monitor_now;;review
+server.py;239;python_string;host;;review
+server.py;240;python_string;state;;review
+server.py;240;python_string;takedown;;review
+server.py;241;python_string;host;;review
+server.py;243;python_string;host;;review
+server.py;243;python_string;url;;review
+server.py;243;python_string;state;;review
+server.py;244;python_string;on;;review
+server.py;244;python_string;notify;;review
+server.py;248;python_string;ready;;review
+server.py;249;python_string;reactor;;review
+server.py;249;python_string;icann:;;review
+server.py;249;python_string;host;;review
+server.py;250;python_string;: the registrar's 24h window has closed — the ICANN complaint is ready to file;;review
+server.py;250;python_string;host;;review
+server.py;252;python_string;on;;review
+server.py;252;python_string;notify;;review
+server.py;253;python_string;monitor_now;;review
+server.py;254;python_string;monitor_last;;review
+server.py;256;python_string;monitor_minutes;;review
+server.py;259;python_string;monitor_stop;;review
+server.py;263;python_string;Watch the clipboard for phishing links so you never have to paste by hand. Off by default and explicitly toggled: this reads your clipboard continuously. Only extracted URLs are kept - the clipboard text itself is never stored, never logged and never leaves the machine.;;review
+server.py;270;python_string;clip_stop;;review
+server.py;271;python_string;on;;review
+server.py;271;python_string;clipboard;;review
+server.py;273;python_string;pbpaste;;review
+server.py;279;python_string;host;;review
+server.py;281;python_string;targets;;review
+server.py;281;python_string;already_reported;;review
+server.py;283;python_string;clip_hits;;review
+server.py;283;python_string;targets;;review
+server.py;283;python_string;lures;;review
+server.py;284;python_string;seen;;review
+server.py;285;python_string;clip_stop;;review
+server.py;289;python_string;ct_keywords;;review
+server.py;293;python_string;Watch Certificate Transparency for the next domain in the campaign.;;review
+server.py;294;python_string;ct_stop;;review
+server.py;296;python_string;on;;review
+server.py;296;python_string;ct;;review
+server.py;300;python_string;ct_running;;review
+server.py;302;python_string;ct_last;;review
+server.py;303;python_string;new;;review
+server.py;303;python_string;on;;review
+server.py;303;python_string;notify;;review
+server.py;304;python_string;new;;review
+server.py;304;python_string;score;;review
+server.py;305;python_string;reactor — new lookalike certificate;;review
+server.py;306;python_string;new candidate(s), top:;;review
+server.py;306;python_string;domain;;review
+server.py;306;python_string;new;;review
+server.py;307;python_string;why;;review
+server.py;309;python_string;ct_last;;review
+server.py;309;python_string;new;;review
+server.py;309;python_string;errors;;review
+server.py;309;python_string;scan;;review
+server.py;310;python_string;searched;;review
+server.py;310;python_string;hits;;review
+server.py;312;python_string;ct_running;;review
+server.py;314;python_string;ct_minutes;;review
+server.py;317;python_string;ct_stop;;review
+server.py;338;python_string;application/json;;review
+server.py;341;python_string;Content-Type;;review
+server.py;342;python_string;Content-Length;;review
+server.py;343;python_string;X-Content-Type-Options;;review
+server.py;343;python_string;nosniff;;review
+server.py;346;python_string;Cache-Control;;review
+server.py;346;python_string;no-store, no-cache, must-revalidate, max-age=0;;review
+server.py;347;python_string;Pragma;;review
+server.py;347;python_string;no-cache;;review
+server.py;348;python_string;Expires;;review
+server.py;354;python_string;/index.html;;review
+server.py;355;python_string;rb;;review
+server.py;355;python_string;ui.html;;review
+server.py;356;python_string;ui.html;;review
+server.py;358;python_string;"text/html; charset=utf-8";;review
+server.py;359;python_string;/download/;;review
+server.py;360;python_string;/download/;;review
+server.py;364;python_string;.zip;;review
+server.py;365;python_string;error;;review
+server.py;365;python_string;not found;;review
+server.py;366;python_string;rb;;review
+server.py;368;python_string;Content-Type;;review
+server.py;368;python_string;application/zip;;review
+server.py;369;python_string;Content-Length;;review
+server.py;370;python_string;Content-Disposition;;review
+server.py;371;python_string;"attachment; filename=""";;review
+server.py;372;python_string;Cache-Control;;review
+server.py;372;python_string;no-store;;review
+server.py;377;python_string;/api/bootstrap;;review
+server.py;378;python_string;config;;review
+server.py;378;python_string;sites;;review
+server.py;379;python_string;countries;;review
+server.py;380;python_string;channels;;review
+server.py;381;python_string;country;;review
+server.py;382;python_string;build;;review
+server.py;383;python_string;ui.html;;review
+server.py;384;python_string;/api/runs;;review
+server.py;385;python_string;runs;;review
+server.py;386;python_string;/api/detect-status;;review
+server.py;387;python_string;config;;review
+server.py;387;python_string;detect;;review
+server.py;389;python_string;/api/ct-status;;review
+server.py;393;python_string;on;;review
+server.py;393;python_string;minutes;;review
+server.py;393;python_string;ct_minutes;;review
+server.py;393;python_string;ct;;review
+server.py;394;python_string;keywords;;review
+server.py;394;python_string;running;;review
+server.py;394;python_string;ct_keywords;;review
+server.py;394;python_string;ct_running;;review
+server.py;395;python_string;last_scan;;review
+server.py;395;python_string;errors;;review
+server.py;395;python_string;last_errors;;review
+server.py;396;python_string;searched;;review
+server.py;396;python_string;last_searched;;review
+server.py;397;python_string;hits;;review
+server.py;397;python_string;notify;;review
+server.py;397;python_string;on;;review
+server.py;399;python_string;/api/clipboard;;review
+server.py;400;python_string;on;;review
+server.py;400;python_string;clipboard;;review
+server.py;401;python_string;hit;;review
+server.py;401;python_string;clip_hits;;review
+server.py;403;python_string;/api/monitor-status;;review
+server.py;406;python_string;on;;review
+server.py;406;python_string;monitor;;review
+server.py;407;python_string;minutes;;review
+server.py;407;python_string;touch;;review
+server.py;407;python_string;monitor_minutes;;review
+server.py;407;python_string;on;;review
+server.py;407;python_string;monitor_touch;;review
+server.py;408;python_string;checking;;review
+server.py;408;python_string;last_sweep;;review
+server.py;408;python_string;monitor_now;;review
+server.py;408;python_string;monitor_last;;review
+server.py;409;python_string;cases;;review
+server.py;411;python_string;/api/browser-status;;review
+server.py;412;python_string;browser_thread;;review
+server.py;413;python_string;live;;review
+server.py;414;python_string;open;;review
+server.py;414;python_string;tabs;;review
+server.py;415;python_string;ready;;review
+server.py;415;python_string;can_autosubmit;;review
+server.py;416;python_string;submitted;;review
+server.py;417;python_string;error;;review
+server.py;417;python_string;not found;;review
+server.py;421;python_string;Content-Length;;review
+server.py;425;python_string;error;;review
+server.py;425;python_string;bad json;;review
+server.py;427;python_string;/api/intake;;review
+server.py;428;python_string;host;;review
+server.py;429;python_string;text;;review
+server.py;430;python_string;expand;;review
+server.py;432;python_string;/api/report-batch;;review
+server.py;436;python_string;targets;;review
+server.py;437;python_string;url;;review
+server.py;439;python_string;url;;review
+server.py;439;python_string;error;;review
+server.py;439;python_string;not a http(s) URL;;review
+server.py;442;python_string;brand;;review
+server.py;445;python_string;target;;review
+server.py;445;python_string;host;;review
+server.py;446;python_string;brand;;review
+server.py;447;python_string;url;;review
+server.py;447;python_string;host;;review
+server.py;447;python_string;brand;;review
+server.py;448;python_string;registrar;;review
+server.py;448;python_string;created;;review
+server.py;449;python_string;apis;;review
+server.py;449;python_string;emails;;review
+server.py;450;python_string;cloudflare;;review
+server.py;452;python_string;url;;review
+server.py;452;python_string;error;;review
+server.py;453;python_string;results;;review
+server.py;455;python_string;/api/clipboard-set;;review
+server.py;457;python_string;clipboard;;review
+server.py;457;python_string;on;;review
+server.py;457;python_string;off;;review
+server.py;459;python_string;on;;review
+server.py;459;python_string;clipboard;;review
+server.py;460;python_string;clip_thread;;review
+server.py;461;python_string;clip_thread;;review
+server.py;462;python_string;clip_thread;;review
+server.py;464;python_string;clip_hits;;review
+server.py;465;python_string;on;;review
+server.py;465;python_string;clipboard;;review
+server.py;467;python_string;/api/clipboard-clear;;review
+server.py;468;python_string;clip_hits;;review
+server.py;469;python_string;cleared;;review
+server.py;471;python_string;/api/ct-set;;review
+server.py;473;python_string;ct;;review
+server.py;473;python_string;ct_minutes;;review
+server.py;473;python_string;ct_keywords;;review
+server.py;473;python_string;notify;;review
+server.py;477;python_string;on;;review
+server.py;477;python_string;ct;;review
+server.py;478;python_string;ct_stop;;review
+server.py;479;python_string;ct_stop;;review
+server.py;480;python_string;ct_thread;;review
+server.py;481;python_string;ct_thread;;review
+server.py;482;python_string;ct_thread;;review
+server.py;483;python_string;config;;review
+server.py;485;python_string;/api/ct-scan;;review
+server.py;488;python_string;ct_last;;review
+server.py;491;python_string;/api/ct-dismiss;;review
+server.py;492;python_string;state;;review
+server.py;492;python_string;domain;;review
+server.py;494;python_string;/api/notify-test;;review
+server.py;495;python_string;reactor;;review
+server.py;495;python_string;Notifications are working;;review
+server.py;495;python_string;test;;review
+server.py;496;python_string;sent;;review
+server.py;498;python_string;/api/bundle;;review
+server.py;499;python_string;host;;review
+server.py;503;python_string;error;;review
+server.py;504;python_string;file;;review
+server.py;505;python_string;path;;review
+server.py;506;python_string;contents;;review
+server.py;507;python_string;download;;review
+server.py;507;python_string;/download/;;review
+server.py;510;python_string;/api/campaigns;;review
+server.py;513;python_string;host;;review
+server.py;515;python_string;complaint;;review
+server.py;516;python_string;groups;;review
+server.py;516;python_string;cases;;review
+server.py;518;python_string;/api/escalation;;review
+server.py;519;python_string;host;;review
+server.py;520;python_string;host;;review
+server.py;521;python_string;error;;review
+server.py;521;python_string;no such case;;review
+server.py;523;python_string;form;;review
+server.py;524;python_string;text;;review
+server.py;526;python_string;/api/wiring;;review
+server.py;529;python_string;name;;review
+server.py;529;python_string;ok;;review
+server.py;529;python_string;unlocks;;review
+server.py;529;python_string;how;;review
+server.py;530;python_string;items;;review
+server.py;531;python_string;Reporting address;;review
+server.py;531;python_string;reporter_email;;review
+server.py;532;python_string;vendor forms, complaint From:, Gmail compose;;review
+server.py;532;python_string;Settings → accounts;;review
+server.py;533;python_string;Netcraft;;keep
+server.py;533;python_string;automatic blocklist submission;;review
+server.py;534;python_string;no key needed, already working;;review
+server.py;535;python_string;urlscan.io key;;review
+server.py;535;python_string;urlscan_key;;review
+server.py;536;python_string;auto-submits a public scan, and community verdicts in status checks;;review
+server.py;537;python_string;free at urlscan.io/user/signup → Settings;;review
+server.py;538;python_string;VirusTotal key;;review
+server.py;538;python_string;vt_key;;review
+server.py;539;python_string;submits the URL, and engine counts in status checks;;review
+server.py;540;python_string;free at virustotal.com → your profile → API key;;review
+server.py;541;python_string;Google Safe Browsing key;;review
+server.py;541;python_string;gsb_key;;review
+server.py;542;python_string;tells you whether Chrome is warning victims yet;;review
+server.py;543;python_string;console.cloud.google.com → enable Safe Browsing API → create API key;;review
+server.py;544;python_string;SMTP;;review
+server.py;544;python_string;smtp_host;;review
+server.py;545;python_string;sends the complaint emails automatically;;review
+server.py;546;python_string;optional — the Gmail/mail-app compose links do this by hand;;review
+server.py;547;python_string;Live monitor;;review
+server.py;547;python_string;on;;review
+server.py;547;python_string;monitor;;review
+server.py;548;python_string;re-checks every open case on a timer;;review
+server.py;549;python_string;toggle it on below;;review
+server.py;550;python_string;Local reporting channels;;review
+server.py;551;python_string;country;;review
+server.py;552;python_string;adds your country's CERT, regulator and police channels;;review
+server.py;553;python_string;pick your country in Settings;;review
+server.py;554;python_string;Desktop notifications;;review
+server.py;554;python_string;on;;review
+server.py;554;python_string;notify;;review
+server.py;555;python_string;tells you when a site is blocked, taken down, or ICANN-ready;;review
+server.py;556;python_string;"macOS only; toggle on the Report tab";;review
+server.py;557;python_string;CT watch;;review
+server.py;557;python_string;on;;review
+server.py;557;python_string;ct;;review
+server.py;558;python_string;spots lookalike domains from public certificate logs, before the SMS arrives;;review
+server.py;559;python_string;toggle on the Report tab and set the brands you get spoofed;;review
+server.py;560;python_string;Clipboard watch;;review
+server.py;560;python_string;on;;review
+server.py;560;python_string;clipboard;;review
+server.py;561;python_string;spots a phishing link the moment you copy it;;review
+server.py;562;python_string;"toggle on the Report tab; reads your clipboard, keeps only URLs";;review
+server.py;565;python_string;/api/monitor;;review
+server.py;567;python_string;monitor;;review
+server.py;567;python_string;monitor_minutes;;review
+server.py;567;python_string;monitor_touch;;review
+server.py;571;python_string;on;;review
+server.py;571;python_string;monitor;;review
+server.py;572;python_string;monitor_stop;;review
+server.py;573;python_string;monitor_stop;;review
+server.py;574;python_string;monitor_thread;;review
+server.py;575;python_string;monitor_thread;;review
+server.py;576;python_string;monitor_thread;;review
+server.py;577;python_string;config;;review
+server.py;579;python_string;/api/config;;review
+server.py;581;python_string;config;;review
+server.py;583;python_string;/api/switch;;review
+server.py;585;python_string;active;;review
+server.py;587;python_string;config;;review
+server.py;589;python_string;/api/submit-all;;review
+server.py;590;python_string;browser_thread;;review
+server.py;591;python_string;error;;review
+server.py;591;python_string;no browser session open;;review
+server.py;592;python_string;submit;;review
+server.py;593;python_string;submitting;;review
+server.py;595;python_string;/api/recipes;;review
+server.py;598;python_string;id;;review
+server.py;599;python_string;id;;review
+server.py;599;python_string;name;;review
+server.py;600;python_string;steps;;review
+server.py;600;python_string;id;;review
+server.py;601;python_string;updated;;review
+server.py;603;python_string;recipes;;review
+server.py;605;python_string;/api/forget;;review
+server.py;606;python_string;id;;review
+server.py;609;python_string;forgotten;;review
+server.py;609;python_string;id;;review
+server.py;611;python_string;/api/detect-slots;;review
+server.py;612;python_string;running;;review
+server.py;612;python_string;detect;;review
+server.py;613;python_string;error;;review
+server.py;613;python_string;detection already running;;review
+server.py;614;python_string;browser_thread;;review
+server.py;615;python_string;error;;review
+server.py;615;python_string;close the vendor browser session first — detection needs the same browser profile;;review
+server.py;618;python_string;started;;review
+server.py;620;python_string;/api/history;;review
+server.py;621;python_string;cases;;review
+server.py;623;python_string;/api/case;;review
+server.py;624;python_string;case;;review
+server.py;624;python_string;host;;review
+server.py;626;python_string;/api/mark-sent;;review
+server.py;627;python_string;case;;review
+server.py;628;python_string;host;;review
+server.py;628;python_string;to;;review
+server.py;628;python_string;sent;;review
+server.py;630;python_string;/api/recheck;;review
+server.py;631;python_string;host;;review
+server.py;633;python_string;recon;;review
+server.py;635;python_string;url;;review
+server.py;636;python_string;domain;;review
+server.py;637;python_string;ns;;review
+server.py;638;python_string;touch_site;;review
+server.py;639;python_string;case;;review
+server.py;639;python_string;check;;review
+server.py;641;python_string;/api/open-mail;;review
+server.py;644;python_string;links;;review
+server.py;645;python_string;mailto:;;review
+server.py;646;python_string;open;;review
+server.py;647;python_string;opened;;review
+server.py;647;python_string;links;;review
+server.py;649;python_string;/api/close-browser;;review
+server.py;650;python_string;stop;;review
+server.py;651;python_string;stop;;review
+server.py;652;python_string;closed;;review
+server.py;654;python_string;/api/report;;review
+server.py;655;python_string;url;;review
+server.py;657;python_string;error;;review
+server.py;657;python_string;URL must start with http:// or https://;;review
+server.py;658;python_string;config;;review
+server.py;661;python_string;submit;;review
+server.py;663;python_string;brand;;review
+server.py;664;python_string;do_apis;;review
+server.py;665;python_string;do_emails;;review
+server.py;667;python_string;started;;review
+server.py;668;python_string;do_browser;;review
+server.py;669;python_string;url;;review
+server.py;669;python_string;email;;review
+server.py;669;python_string;reporter_email;;review
+server.py;670;python_string;name;;review
+server.py;670;python_string;reporter_name;;review
+server.py;671;python_string;brand;;review
+server.py;671;python_string;brand_guess;;review
+server.py;672;python_string;domain;;review
+server.py;673;python_string;comment;;review
+server.py;674;python_string;Phishing site;;review
+server.py;674;python_string;. Domain;;review
+server.py;674;python_string;brand;;review
+server.py;674;python_string;impersonating;;review
+server.py;675;python_string;registered;;review
+server.py;675;python_string;. Harvests credentials from victims. Please block/blacklist.;;review
+server.py;675;python_string;domain;;review
+server.py;675;python_string;recently;;review
+server.py;675;python_string;created;;review
+server.py;677;python_string;site_ids;;review
+server.py;678;python_string;target;;review
+server.py;678;python_string;host;;review
+server.py;680;python_string;target;;review
+server.py;680;python_string;host;;review
+server.py;681;python_string;brand;;review
+server.py;682;python_string;ts;;review
+server.py;682;python_string;url;;review
+server.py;683;python_string;submitted;;review
+server.py;683;python_string;recon;;review
+server.py;683;python_string;apis;;review
+server.py;684;python_string;emails;;review
+server.py;684;python_string;browser;;review
+server.py;685;python_string;manual;;review
+server.py;691;python_string;error;;review
+server.py;691;python_string;not found;;review
+server.py;694;python_string;__main__;;review
+server.py;696;python_string;on;;review
+server.py;696;python_string;monitor;;review
+server.py;697;python_string;monitor_thread;;review
+server.py;698;python_string;monitor_thread;;review
+server.py;699;python_string;on;;review
+server.py;699;python_string;clipboard;;review
+server.py;700;python_string;clip_thread;;review
+server.py;701;python_string;clip_thread;;review
+server.py;702;python_string;on;;review
+server.py;702;python_string;ct;;review
+server.py;703;python_string;ct_thread;;review
+server.py;704;python_string;ct_thread;;review
+server.py;706;python_string;reactor GUI -> http://127.0.0.1:;;review
+server.py;706;python_string;(localhost only, Ctrl-C to stop);;review
+sites.py;1;python_string;"The vendor blocklist / reputation sites, and how to reach their report form. kind: report - the page is an actual ""report a bad URL"" form lookup - the page is a reputation lookup; you look the URL up first, then click their dispute / request-change / feedback control prefill: template with {url}, {qurl} (percent-encoded), {domain}. Loads the page with the URL already in it - zero typing needed. note: what YOU still have to click after the tool parks the tab. Shown in the GUI.";;review
+sites.py;15;python_string;google;;review
+sites.py;15;python_string;Google Safe Browsing;;keep
+sites.py;15;python_string;report;;review
+sites.py;18;python_string;URL is pre-filled. Tick the CAPTCHA, click Submit Report.;;review
+sites.py;20;python_string;microsoft;;review
+sites.py;20;python_string;Microsoft SmartScreen;;review
+sites.py;20;python_string;report;;review
+sites.py;23;python_string;Pick threat type 'Phishing', tick CAPTCHA, Submit.;;review
+sites.py;25;python_string;fortiguard;;review
+sites.py;25;python_string;Fortiguard (Fortinet);;review
+sites.py;25;python_string;lookup;;review
+sites.py;27;python_string;After the rating loads, click the pencil / 'Request Reclassification', pick Phishing, enter your email, Submit.;;review
+sites.py;30;python_string;brightcloud;;review
+sites.py;30;python_string;BrightCloud (Webroot);;review
+sites.py;30;python_string;lookup;;review
+sites.py;32;python_string;Click 'Check URL', then 'Request a Reclassification' -> Phishing.;;review
+sites.py;34;python_string;crdf;;review
+sites.py;34;python_string;CRDF Threat Center;;review
+sites.py;34;python_string;report;;review
+sites.py;36;python_string;URL box is filled. Solve CAPTCHA, click Submit.;;review
+sites.py;38;python_string;netcraft;;review
+sites.py;38;python_string;Netcraft;;keep
+sites.py;38;python_string;report;;review
+sites.py;40;python_string;Already sent via their API by this tool - only use this tab if the API said SKIP/FAIL.;;review
+sites.py;42;python_string;paloalto;;review
+sites.py;42;python_string;Palo Alto Networks URL Filtering;;review
+sites.py;42;python_string;lookup;;review
+sites.py;44;python_string;Search the URL, then 'Request Change' -> suggest category Phishing.;;review
+sites.py;46;python_string;eset;;review
+sites.py;46;python_string;ESET;;review
+sites.py;46;python_string;report;;review
+sites.py;48;python_string;URL + your email filled. Tick CAPTCHA, Submit.;;review
+sites.py;50;python_string;trendmicro;;review
+sites.py;50;python_string;Trend Micro Site Safety;;review
+sites.py;50;python_string;lookup;;review
+sites.py;52;python_string;Click Check, then 'Give Feedback' -> request category Disease Vector / Phishing.;;review
+sites.py;54;python_string;bitdefender;;review
+sites.py;54;python_string;Bitdefender;;review
+sites.py;54;python_string;lookup;;review
+sites.py;56;python_string;This is Bitdefender's instructions page - no direct form. Follow it, or mail the URL to submit@bitdefender.com.;;review
+sites.py;59;python_string;mcafee;;review
+sites.py;59;python_string;McAfee / Trellix SiteLookup;;review
+sites.py;59;python_string;lookup;;review
+sites.py;61;python_string;Enter URL, Check URL, then 'Submit URL for review' with category Phishing.;;review
+sites.py;63;python_string;forcepoint;;review
+sites.py;63;python_string;Forcepoint CSI;;review
+sites.py;63;python_string;lookup;;review
+sites.py;65;python_string;csi.forcepoint.com currently fails to resolve (broken DNS on Forcepoint's side, verified 2026-09-05). Off by default. Re-enable here if it comes back, or mail the URL to their support.;;review
+sites.py;69;python_string;symantec;;review
+sites.py;69;python_string;Symantec / Broadcom Site Review;;review
+sites.py;69;python_string;lookup;;review
+sites.py;71;python_string;Accept their terms, look up, then 'Submit a Dispute' -> Phishing + your email.;;review
+sites.py;73;python_string;spam404;;review
+sites.py;73;python_string;Spam404;;review
+sites.py;73;python_string;report;;review
+sites.py;75;python_string;URL + email filled. Solve CAPTCHA, Submit.;;review
+sites.py;77;python_string;kaspersky;;review
+sites.py;77;python_string;Kaspersky OpenTIP;;review
+sites.py;77;python_string;lookup;;review
+sites.py;79;python_string;"Lookup is free; submitting a verdict needs a free Kaspersky account. Otherwise mail the URL to newvirus@kaspersky.com.";;review
+sites.py;82;python_string;talos;;review
+sites.py;82;python_string;Cisco Talos;;review
+sites.py;82;python_string;lookup;;review
+sites.py;85;python_string;Check the reputation, then use the 'Submit a Dispute' / support link at talosintelligence.com/reputation_center/support.;;review
+sites.py;90;python_string;skip;;review
+sites.py;92;python_string;id;;review
+status.py;1;python_string;Is the phishing site down yet? Every signal here is gathered WITHOUT visiting the site, so the scammer never sees your IP and no beacon fires. The one check that does touch it is off by default and says so. Signals, in order of how much they prove: registry - RDAP status. clientHold/serverHold IS the takedown, authoritative. dns - does the hostname still resolve, and have the nameservers moved? urlscan - has anyone scanned it, and what did the scan conclude? (no key needed) gsb - is Google Safe Browsing warning Chrome users? (needs a free Google key) vt - how many engines flag it now (needs your free VirusTotal key) http - opt-in only: fetches the page from YOUR IP.;;review
+status.py;24;python_string;client hold;;review
+status.py;24;python_string;server hold;;review
+status.py;24;python_string;clienthold;;review
+status.py;24;python_string;serverhold;;review
+status.py;25;python_string;pending delete;;review
+status.py;25;python_string;redemption;;review
+status.py;25;python_string;suspended;;review
+status.py;35;python_string;ok;;review
+status.py;35;python_string;note;;review
+status.py;35;python_string;status;;review
+status.py;35;python_string;held;;review
+status.py;35;python_string;registry lookup failed;;review
+status.py;36;python_string;status;;review
+status.py;38;python_string;ok;;review
+status.py;38;python_string;status;;review
+status.py;38;python_string;held;;review
+status.py;39;python_string;note;;review
+status.py;39;python_string;registrar has suspended the domain;;review
+status.py;40;python_string;registered and not suspended;;review
+status.py;52;python_string;&type=NS;;review
+status.py;54;python_string;Answer;;review
+status.py;54;python_string;data;;review
+status.py;55;python_string;data;;review
+status.py;57;python_string;ok;;review
+status.py;57;python_string;resolves;;review
+status.py;57;python_string;ips;;review
+status.py;57;python_string;ns;;review
+status.py;58;python_string;ns_changed;;review
+status.py;59;python_string;note;;review
+status.py;59;python_string;no longer resolves;;review
+status.py;60;python_string;nameservers changed since you first reported it;;review
+status.py;61;python_string;still resolving;;review
+status.py;65;python_string;"page.domain:""";;review
+status.py;66;python_string;&size=1;;review
+status.py;68;python_string;ok;;review
+status.py;68;python_string;note;;review
+status.py;68;python_string;urlscan lookup failed;;review
+status.py;69;python_string;results;;review
+status.py;71;python_string;ok;;review
+status.py;71;python_string;scanned;;review
+status.py;71;python_string;note;;review
+status.py;71;python_string;nobody has scanned it yet;;review
+status.py;73;python_string;_id;;review
+status.py;73;python_string;uuid;;review
+status.py;73;python_string;task;;review
+status.py;77;python_string;overall;;review
+status.py;77;python_string;verdicts;;review
+status.py;78;python_string;malicious;;review
+status.py;78;python_string;score;;review
+status.py;79;python_string;ok;;review
+status.py;79;python_string;scanned;;review
+status.py;79;python_string;when;;review
+status.py;79;python_string;time;;review
+status.py;79;python_string;task;;review
+status.py;80;python_string;malicious;;review
+status.py;80;python_string;score;;review
+status.py;81;python_string;screenshot;;review
+status.py;82;python_string;report;;review
+status.py;83;python_string;note;;review
+status.py;83;python_string;scanned and judged malicious;;review
+status.py;84;python_string;scanned, no malicious verdict;;review
+status.py;85;python_string;scanned;;review
+status.py;89;python_string;VT_API_KEY;;review
+status.py;91;python_string;ok;;review
+status.py;91;python_string;note;;review
+status.py;91;python_string;no VirusTotal key set;;review
+status.py;93;python_string;x-apikey;;review
+status.py;95;python_string;ok;;review
+status.py;95;python_string;note;;review
+status.py;95;python_string;not in VirusTotal yet — it gets submitted on your next report;;review
+status.py;97;python_string;ok;;review
+status.py;97;python_string;note;;review
+status.py;97;python_string;VirusTotal rejected the key (HTTP;;review
+status.py;103;python_string;ok;;review
+status.py;103;python_string;note;;review
+status.py;103;python_string;VirusTotal lookup failed (HTTP;;review
+status.py;104;python_string;attributes;;review
+status.py;104;python_string;data;;review
+status.py;105;python_string;last_analysis_stats;;review
+status.py;106;python_string;malicious;;review
+status.py;106;python_string;suspicious;;review
+status.py;107;python_string;ok;;review
+status.py;107;python_string;malicious;;review
+status.py;108;python_string;suspicious;;review
+status.py;108;python_string;harmless;;review
+status.py;109;python_string;flagged;;review
+status.py;109;python_string;reputation;;review
+status.py;110;python_string;note;;review
+status.py;110;python_string;no engine flags it yet;;review
+status.py;110;python_string;engines flag it;;review
+status.py;114;python_string;Is Chrome warning people yet? This is the signal that actually protects victims.;;review
+status.py;115;python_string;GSB_API_KEY;;review
+status.py;117;python_string;ok;;review
+status.py;117;python_string;note;;review
+status.py;117;python_string;no Google Safe Browsing key set;;review
+status.py;118;python_string;client;;review
+status.py;118;python_string;clientId;;review
+status.py;118;python_string;clientVersion;;review
+status.py;118;python_string;reactor;;review
+status.py;119;python_string;threatInfo;;review
+status.py;120;python_string;threatTypes;;review
+status.py;120;python_string;MALWARE;;review
+status.py;120;python_string;SOCIAL_ENGINEERING;;review
+status.py;120;python_string;UNWANTED_SOFTWARE;;review
+status.py;121;python_string;POTENTIALLY_HARMFUL_APPLICATION;;review
+status.py;122;python_string;platformTypes;;review
+status.py;122;python_string;threatEntryTypes;;review
+status.py;122;python_string;ANY_PLATFORM;;review
+status.py;122;python_string;URL;;review
+status.py;123;python_string;threatEntries;;review
+status.py;123;python_string;url;;review
+status.py;129;python_string;message;;review
+status.py;129;python_string;error;;review
+status.py;132;python_string;referer;;review
+status.py;133;python_string;"your API key is restricted to HTTP referrers; a server sends none. Google Cloud Console → Credentials → your key → Application restrictions → None (or IP addresses)";;review
+status.py;136;python_string;ok;;review
+status.py;136;python_string;note;;review
+status.py;136;python_string;Safe Browsing rejected the key (HTTP;;review
+status.py;138;python_string;matches;;review
+status.py;140;python_string;ok;;review
+status.py;140;python_string;note;;review
+status.py;140;python_string;Safe Browsing returned junk;;review
+status.py;141;python_string;threatType;;review
+status.py;142;python_string;ok;;review
+status.py;142;python_string;listed;;review
+status.py;142;python_string;threats;;review
+status.py;143;python_string;note;;review
+status.py;143;python_string;Chrome is warning visitors:;;review
+status.py;144;python_string;not on Safe Browsing yet;;review
+status.py;148;python_string;Opt-in. This one DOES reach the site from your IP.;;review
+status.py;151;python_string;suspected phishing;;review
+status.py;151;python_string;deceptive site;;review
+status.py;152;python_string;warning: suspected phishing;;review
+status.py;154;python_string;ok;;review
+status.py;154;python_string;code;;review
+status.py;154;python_string;cloudflare_warning;;review
+status.py;154;python_string;looks_dead;;review
+status.py;155;python_string;note;;review
+status.py;155;python_string;Cloudflare is showing a phishing warning;;review
+status.py;156;python_string;no response;;review
+status.py;156;python_string;served HTTP;;review
+status.py;160;python_string;Down only on positive evidence. A failed lookup is never a takedown - being told a live phishing page is gone would stop you chasing it.;;review
+status.py;162;python_string;registry;;review
+status.py;162;python_string;dns;;review
+status.py;163;python_string;held;;review
+status.py;164;python_string;suspended;;review
+status.py;164;python_string;the registrar has put the domain on hold — this is a real takedown;;review
+status.py;165;python_string;ok;;review
+status.py;165;python_string;resolves;;review
+status.py;169;python_string;and its nameservers have changed;;review
+status.py;169;python_string;ns_changed;;review
+status.py;170;python_string;offline;;review
+status.py;170;python_string;not resolving;;review
+status.py;171;python_string;, but still registered and not suspended — it can return at any time;;review
+status.py;172;python_string;http;;review
+status.py;173;python_string;cloudflare_warning;;review
+status.py;174;python_string;blocked;;review
+status.py;174;python_string;Cloudflare is warning visitors;;review
+status.py;175;python_string;ok;;review
+status.py;175;python_string;looks_dead;;review
+status.py;176;python_string;blocked;;review
+status.py;176;python_string;origin returned HTTP;;review
+status.py;176;python_string;code;;review
+status.py;177;python_string;safebrowsing;;review
+status.py;178;python_string;listed;;review
+status.py;179;python_string;blocked;;review
+status.py;179;python_string;Google Safe Browsing is warning visitors;;review
+status.py;180;python_string;vt;;review
+status.py;181;python_string;urlscan;;review
+status.py;182;python_string;flagged;;review
+status.py;182;python_string;malicious;;review
+status.py;183;python_string;live-flagged;;review
+status.py;183;python_string;still up, but blocklists have caught it;;review
+status.py;184;python_string;resolves;;review
+status.py;185;python_string;live;;review
+status.py;185;python_string;still up and not yet flagged anywhere;;review
+status.py;186;python_string;unknown;;review
+status.py;186;python_string;not enough evidence;;review
+status.py;190;python_string;registry;;review
+status.py;191;python_string;dns;;review
+status.py;192;python_string;safebrowsing;;review
+status.py;193;python_string;urlscan;;review
+status.py;194;python_string;vt;;review
+status.py;196;python_string;http;;review
+status.py;198;python_string;checked;;review
+status.py;198;python_string;state;;review
+status.py;198;python_string;why;;review
+status.py;198;python_string;signals;;review
+status.py;199;python_string;touched_site;;review
+status.py;202;python_string;had_http;;review
+status.py;202;python_string;ok;;review
+status.py;202;python_string;http;;review
+status.py;206;python_string;suspended;;review
+status.py;206;python_string;registry;;review
+status.py;206;python_string;held;;review
+status.py;208;python_string;registry;;review
+status.py;208;python_string;dns;;review
+status.py;208;python_string;held;;review
+status.py;208;python_string;ok;;review
+status.py;208;python_string;resolves;;review
+status.py;209;python_string;offline;;review
+status.py;209;python_string;still registered;;review
+status.py;210;python_string;registry;;review
+status.py;210;python_string;held;;review
+status.py;211;python_string;dns;;review
+status.py;211;python_string;ok;;review
+status.py;211;python_string;resolves;;review
+status.py;211;python_string;ns_changed;;review
+status.py;212;python_string;nameservers have changed;;review
+status.py;214;python_string;registry;;review
+status.py;214;python_string;ok;;review
+status.py;214;python_string;held;;review
+status.py;215;python_string;live;;review
+status.py;215;python_string;dns;;review
+status.py;215;python_string;ok;;review
+status.py;215;python_string;resolves;;review
+status.py;216;python_string;registry;;review
+status.py;216;python_string;dns;;review
+status.py;216;python_string;held;;review
+status.py;216;python_string;ok;;review
+status.py;216;python_string;resolves;;review
+status.py;217;python_string;live-flagged;;review
+status.py;217;python_string;vt;;review
+status.py;217;python_string;flagged;;review
+status.py;218;python_string;registry;;review
+status.py;218;python_string;dns;;review
+status.py;218;python_string;held;;review
+status.py;218;python_string;ok;;review
+status.py;218;python_string;resolves;;review
+status.py;219;python_string;blocked;;review
+status.py;219;python_string;safebrowsing;;review
+status.py;219;python_string;listed;;review
+status.py;220;python_string;registry;;review
+status.py;220;python_string;dns;;review
+status.py;220;python_string;held;;review
+status.py;220;python_string;ok;;review
+status.py;220;python_string;resolves;;review
+status.py;221;python_string;live;;review
+status.py;221;python_string;safebrowsing;;review
+status.py;221;python_string;ok;;review
+status.py;222;python_string;a missing Safe Browsing key must not read as 'not listed' evidence;;review
+status.py;223;python_string;registry;;review
+status.py;223;python_string;dns;;review
+status.py;223;python_string;held;;review
+status.py;223;python_string;ok;;review
+status.py;223;python_string;resolves;;review
+status.py;224;python_string;blocked;;review
+status.py;224;python_string;http;;review
+status.py;224;python_string;ok;;review
+status.py;224;python_string;cloudflare_warning;;review
+status.py;225;python_string;registry;;review
+status.py;225;python_string;dns;;review
+status.py;225;python_string;held;;review
+status.py;225;python_string;ok;;review
+status.py;225;python_string;resolves;;review
+status.py;226;python_string;blocked;;review
+status.py;226;python_string;http;;review
+status.py;226;python_string;ok;;review
+status.py;226;python_string;looks_dead;;review
+status.py;226;python_string;code;;review
+status.py;228;python_string;client transfer prohibited;;review
+status.py;228;python_string;add period;;review
+status.py;230;python_string;clientHold;;review
+status.py;231;python_string;status selftest OK;;review
+status.py;234;python_string;__main__;;review
+ui.html;3;html_text;reactor;;review
+ui.html;66;html_text;reactor;;review
+ui.html;67;html_text;Один URL — уведомление всех служб реагирования;;review
+ui.html;76;html_text;------------------------------------------------------------- REPORT;;review
+ui.html;76;html_text;----------------------------------------------------------- SETTINGS;;review
+ui.html;76;html_text;------------------------------------------------------------ HISTORY;;review
+ui.html;77;html_text;Инструмент не открывает фишинговый сайт. Не открывайте его самостоятельно. Браузер работает во временном профиле без ваших учётных данных. Жалобы не отправляются до нажатия кнопки «Отправить все». Формы с CAPTCHA необходимо отправлять вручную.;;review
+ui.html;91;title;Fetches the page from your IP;;review
+ui.html;110;html_text;TLS-сертификаты публикуются в открытых журналах вскоре после выпуска. Подозрительный домен можно обнаружить ещё до распространения мошеннических сообщений. Подключение к этим доменам не выполняется.;;review
+ui.html;117;placeholder;telegram, whatsapp;;review
+ui.html;128;html_text;Вставьте SMS или сообщение из чата. Инструмент извлечёт ссылки, включая;;review
+ui.html;128;html_text;and;;review
+ui.html;129;html_text;hxxps;;review
+ui.html;129;html_text;(dot);;review
+ui.html;130;html_text;Enter;;review
+ui.html;131;placeholder;Telegram Security Alert: a new device logged into your account. Verify within 24 hours or your account will be suspended: hxxps://tg-verify[.]icu/auth;;review
+ui.html;134;title;Only known shorteners are ever fetched;;review
+ui.html;136;title;Reads your clipboard while on. Only URLs are kept.;;review
+ui.html;150;html_text;URL подозрительного ресурса;;review
+ui.html;167;html_text;API сервисов блокировки (Netcraft, urlscan, VirusTotal, PhishStats);;review
+ui.html;168;html_text;Жалобы по электронной почте (регистратор, хостинг, бренд, APWG);;review
+ui.html;198;html_text;Добавляет национальные каналы CERT, регулятора и правоохранительных органов. CERT может взаимодействовать с хостинг-провайдерами и регистраторами от имени заявителей.;;review
+ui.html;206;html_text;черновиков жалоб и при создании писем в Gmail.;;review
+ui.html;206;html_text;From:;;review
+ui.html;207;html_text;Ссылка Gmail выбирает учётную запись по;;review
+ui.html;207;html_text;), so it works without you knowing any slot number. Leave;;review
+ui.html;207;html_text;— если указанный профиль отсутствует, Gmail переключится на;;review
+ui.html;208;html_text;authuser=;;review
+ui.html;209;html_text;Профиль Gmail;;review
+ui.html;212;html_text;Определить профили Gmail;;review
+ui.html;217;placeholder;you+abuse@gmail.com;;review
+ui.html;218;placeholder;A concerned internet user;;review
+ui.html;219;html_text;Профиль Gmail (необязательно);;review
+ui.html;219;placeholder;auto;;review
+ui.html;224;html_text;Ключи API — необязательно;;review
+ui.html;226;html_text;Ключ urlscan.io;;review
+ui.html;227;html_text;Ключ VirusTotal;;review
+ui.html;228;html_text;Ключ Google Safe Browsing;;review
+ui.html;230;html_text;Если ключ не указан, соответствующая интеграция пропускается. Ключи хранятся в config.json.;;review
+ui.html;233;html_text;SMTP — отправка жалоб по электронной почте;;review
+ui.html;234;html_text;Если настройки не заполнены, создаются файлы .eml для ручной отправки. Для Gmail требуется пароль приложения, а не пароль учётной записи.;;review
+ui.html;236;placeholder;smtp.gmail.com;;review
+ui.html;250;html_text;. Timestamped proof of what went where — this is what ICANN wants 24h after the registrar ignores you.;;review
+ui.html;250;html_text;reports/<host>/case.json;;review
+ui.html;257;html_text;Ресурсы, предположительно принадлежащие одному оператору. Использование общей инфраструктуры Cloudflare не считается достаточным доказательством связи.;;review
+ui.html;272;javascript_candidate;Reporting address;;review
+ui.html;273;javascript_candidate;vendor forms, complaint From:, Gmail compose;;review
+ui.html;273;javascript_candidate;Формы жалоб, адрес отправителя, Gmail;;review
+ui.html;274;javascript_candidate;Settings → accounts;;review
+ui.html;275;javascript_candidate;automatic blocklist submission;;review
+ui.html;276;javascript_candidate;no key needed, already working;;review
+ui.html;277;javascript_candidate;urlscan.io key;;review
+ui.html;277;javascript_candidate;Ключ urlscan.io;;review
+ui.html;278;javascript_candidate;VirusTotal key;;review
+ui.html;278;javascript_candidate;Ключ VirusTotal;;review
+ui.html;279;javascript_candidate;Google Safe Browsing key;;review
+ui.html;279;javascript_candidate;Ключ Google Safe Browsing;;review
+ui.html;280;javascript_candidate;auto-submits a public scan, and community verdicts in status checks;;review
+ui.html;281;javascript_candidate;submits the URL, and engine counts in status checks;;review
+ui.html;281;javascript_candidate;Отправка URL и получение результатов проверок;;review
+ui.html;282;javascript_candidate;tells you whether Chrome is warning victims yet;;review
+ui.html;282;javascript_candidate;Проверка предупреждений Google Chrome;;review
+ui.html;283;javascript_candidate;sends the complaint emails automatically;;review
+ui.html;284;javascript_candidate;Live monitor;;review
+ui.html;285;javascript_candidate;Local reporting channels;;review
+ui.html;286;javascript_candidate;Desktop notifications;;review
+ui.html;287;javascript_candidate;CT watch;;review
+ui.html;287;javascript_candidate;Мониторинг TLS-сертификатов;;review
+ui.html;288;javascript_candidate;Clipboard watch;;review
+ui.html;289;javascript_candidate;re-checks every open case on a timer;;review
+ui.html;290;javascript_candidate;adds your country's CERT, regulator and police channels;;review
+ui.html;290;javascript_candidate;Добавляет CERT, регулятора и правоохранительные органы;;review
+ui.html;291;javascript_candidate;tells you when a site is blocked, taken down, or ICANN-ready;;review
+ui.html;292;javascript_candidate;spots lookalike domains from public certificate logs, before the SMS arrives;;review
+ui.html;293;javascript_candidate;spots a phishing link the moment you copy it;;review
+ui.html;294;javascript_candidate;toggle it on below;;review
+ui.html;295;javascript_candidate;pick your country in Settings;;review
+ui.html;296;javascript_candidate;"macOS only; toggle on the Report tab";;review
+ui.html;296;javascript_candidate;"Только macOS; включается на вкладке жалоб";;review
+ui.html;297;javascript_candidate;toggle on the Report tab and set the brands you get spoofed;;review
+ui.html;298;javascript_candidate;"toggle on the Report tab; reads your clipboard, keeps only URLs";;review
+ui.html;298;javascript_candidate;"Включите на вкладке жалоб; сохраняются только URL";;review
+ui.html;299;javascript_candidate;optional — the Gmail/mail-app compose links do this by hand;;review
+ui.html;304;javascript_candidate;"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','";;review
+ui.html;305;javascript_candidate;urlscan_key;;review
+ui.html;305;javascript_candidate;vt_key;;review
+ui.html;305;javascript_candidate;gsb_key;;review
+ui.html;305;javascript_candidate;smtp_host;;review
+ui.html;305;javascript_candidate;smtp_port;;review
+ui.html;305;javascript_candidate;smtp_user;;review
+ui.html;305;javascript_candidate;smtp_pass;;review
+ui.html;309;javascript_candidate;nav button;;review
+ui.html;310;javascript_candidate;nav button;;review
+ui.html;310;javascript_candidate;on;;review
+ui.html;311;javascript_candidate;report;;review
+ui.html;311;javascript_candidate;settings;;review
+ui.html;311;javascript_candidate;history;;review
+ui.html;312;javascript_candidate;#tab-;;review
+ui.html;312;javascript_candidate;hide;;review
+ui.html;313;javascript_candidate;history;;review
+ui.html;314;javascript_candidate;settings;;review
+ui.html;317;javascript_candidate;__BUILD__;;review
+ui.html;320;javascript_candidate;/api/bootstrap;;review
+ui.html;320;javascript_candidate;no-store;;review
+ui.html;321;javascript_candidate;__BUILD__;;review
+ui.html;330;javascript_candidate;#sites;;review
+ui.html;331;javascript_candidate;checkbox;;review
+ui.html;331;javascript_candidate;site;;review
+ui.html;331;javascript_candidate;${s.id};;review
+ui.html;331;javascript_candidate;checked;;review
+ui.html;332;javascript_candidate;unavailable;;review
+ui.html;333;javascript_candidate;.site;;review
+ui.html;334;javascript_candidate;telegram;;review
+ui.html;334;javascript_candidate;whatsapp;;review
+ui.html;334;javascript_candidate;binance;;review
+ui.html;334;javascript_candidate;coinbase;;review
+ui.html;334;javascript_candidate;paypal;;review
+ui.html;334;javascript_candidate;apple;;review
+ui.html;334;javascript_candidate;microsoft;;review
+ui.html;335;javascript_candidate;amazon;;review
+ui.html;335;javascript_candidate;google;;review
+ui.html;335;javascript_candidate;netflix;;review
+ui.html;335;javascript_candidate;facebook;;review
+ui.html;335;javascript_candidate;instagram;;review
+ui.html;335;javascript_candidate;meta;;review
+ui.html;336;javascript_candidate;#brand;;review
+ui.html;336;javascript_candidate;"<option value=""${b}"">${b}</option>";;review
+ui.html;338;javascript_candidate;ok;;review
+ui.html;339;javascript_candidate;warn;;review
+ui.html;339;javascript_candidate;ok;;review
+ui.html;340;javascript_candidate;ok;;review
+ui.html;340;javascript_candidate;live-flagged;;review
+ui.html;340;javascript_candidate;warn;;review
+ui.html;341;javascript_candidate;bad;;review
+ui.html;341;javascript_candidate;note;;review
+ui.html;341;javascript_candidate;unknown;;review
+ui.html;345;javascript_candidate;/api/monitor-status;;review
+ui.html;346;javascript_candidate;#mon_on;;review
+ui.html;347;javascript_candidate;#mon_touch;;review
+ui.html;348;javascript_candidate;#mon_min;;review
+ui.html;351;javascript_candidate;#freshness;;review
+ui.html;352;javascript_candidate;live · data ${age < 90 ? 'Только что' : Math.round(age/60) + ' мин. назад'};;review
+ui.html;353;javascript_candidate;#mon_note;;review
+ui.html;353;javascript_candidate;checking ${d.checking}…;;review
+ui.html;354;javascript_candidate;last sweep ${new Date(d.last_sweep).toLocaleTimeString()};;review
+ui.html;356;javascript_candidate;#livebox;;review
+ui.html;362;javascript_candidate;${lab[0]};;review
+ui.html;363;javascript_candidate;note;;review
+ui.html;364;javascript_candidate;note;;review
+ui.html;364;javascript_candidate;never;;review
+ui.html;365;javascript_candidate;</table>;;review
+ui.html;365;javascript_candidate;"<span class=""note"">Жалоб пока нет.</span>";;review
+ui.html;366;javascript_candidate;#livebox;;review
+ui.html;366;javascript_candidate;"<span class=""note"">Сервер недоступен</span>";;review
+ui.html;371;javascript_candidate;/api/monitor;;review
+ui.html;371;javascript_candidate;POST;;review
+ui.html;371;javascript_candidate;Content-Type;;review
+ui.html;371;javascript_candidate;application/json;;review
+ui.html;372;javascript_candidate;#mon_on;;review
+ui.html;372;javascript_candidate;on;;review
+ui.html;372;javascript_candidate;off;;review
+ui.html;373;javascript_candidate;#mon_min;;review
+ui.html;374;javascript_candidate;#mon_touch;;review
+ui.html;374;javascript_candidate;on;;review
+ui.html;374;javascript_candidate;off;;review
+ui.html;376;javascript_candidate;#mon_note;;review
+ui.html;376;javascript_candidate;saved;;review
+ui.html;380;javascript_candidate;/api/wiring;;review
+ui.html;380;javascript_candidate;POST;;review
+ui.html;380;javascript_candidate;Content-Type;;review
+ui.html;380;javascript_candidate;application/json;;review
+ui.html;381;javascript_candidate;#wiring;;review
+ui.html;381;javascript_candidate;<table><tr><th></th><th>Компонент</th><th>Возможности</th><th>Как подключить</th></tr>;;review
+ui.html;383;javascript_candidate;${i.ok?'ok':'warn'};;review
+ui.html;384;javascript_candidate;note;;review
+ui.html;385;javascript_candidate;note;;review
+ui.html;385;javascript_candidate;).join('') +;;review
+ui.html;393;javascript_candidate;#c_country;;review
+ui.html;393;javascript_candidate;"<option value="""">— не выбрано —</option>";;review
+ui.html;395;javascript_candidate;"<option value=""${esc(code)}"" ${code === cur ? 'selected' : ''}>${esc(name)}</option>";;review
+ui.html;396;javascript_candidate;emailed automatically;;review
+ui.html;396;javascript_candidate;web form — you fill it;;review
+ui.html;397;javascript_candidate;phone — you call;;review
+ui.html;398;javascript_candidate;#chanlist;;review
+ui.html;399;javascript_candidate;<table><tr><th>Канал</th><th>Способ</th><th>Когда</th><th>Причина</th></tr>;;review
+ui.html;401;javascript_candidate;form;;review
+ui.html;402;javascript_candidate;"<a href=""${esc(c.target)}"" target=""_blank"" rel=""noopener noreferrer"">${esc(c.target)}</a>";;review
+ui.html;403;javascript_candidate;<code>${esc(c.target)}</code>;;review
+ui.html;404;javascript_candidate;note;;review
+ui.html;405;javascript_candidate;note;;review
+ui.html;406;javascript_candidate;${c.when.startsWith('ONLY') ? 'warn' : 'note'};;review
+ui.html;407;javascript_candidate;note;;review
+ui.html;407;javascript_candidate;).join('') +;;review
+ui.html;408;javascript_candidate;"<p class=""note"">Страна не выбрана. Национальные каналы не добавлены.</p>";;review
+ui.html;412;javascript_candidate;/api/config;;review
+ui.html;412;javascript_candidate;POST;;review
+ui.html;412;javascript_candidate;Content-Type;;review
+ui.html;412;javascript_candidate;application/json;;review
+ui.html;413;javascript_candidate;#c_country;;review
+ui.html;414;javascript_candidate;/api/bootstrap;;review
+ui.html;414;javascript_candidate;no-store;;review
+ui.html;420;javascript_candidate;#who;;review
+ui.html;421;javascript_candidate;"<option value=""${n}"" ${n === ACTIVE ? 'selected' : ''}>${esc(i.email)}${i.gmail_index === '' ? '' :";;review
+ui.html;421;javascript_candidate;}</option>;;review
+ui.html;423;javascript_candidate;#whonote;;review
+ui.html;424;javascript_candidate;"<span class=""warn"">SMTP is configured as ${esc(smtpUser)} — it will not match this From address. Use the compose links instead.</span>";;review
+ui.html;425;javascript_candidate;Используется в формах жалоб, поле отправителя и черновиках Gmail.;;review
+ui.html;426;javascript_candidate;#idlist;;review
+ui.html;427;javascript_candidate;<table><tr><th>Адрес</th><th>Имя</th><th>Профиль Gmail</th><th>Активность</th><th></th></tr>;;review
+ui.html;429;javascript_candidate;note;;review
+ui.html;430;javascript_candidate;text;;review
+ui.html;430;javascript_candidate;${i.gmail_index === '' ? '' : i.gmail_index};;review
+ui.html;430;javascript_candidate;auto;;review
+ui.html;431;javascript_candidate;width:66px;;review
+ui.html;431;javascript_candidate;setSlot(${n}, this.value);;review
+ui.html;432;javascript_candidate;"<span class=""ok note""> by address</span>";;review
+ui.html;433;javascript_candidate;"<span class=""warn note""> pinned</span>";;review
+ui.html;434;javascript_candidate;"<span class=""ok"">Используется</span>";;review
+ui.html;434;javascript_candidate;"<button class=""ghost"" onclick=""switchIdentity(${n})"">Использовать</button>";;review
+ui.html;435;javascript_candidate;"<button class=""ghost"" onclick=""removeIdentity(${n})"">Удалить</button>";;review
+ui.html;436;javascript_candidate;).join('') +;;review
+ui.html;440;javascript_candidate;#detmsg;;review
+ui.html;441;javascript_candidate;/api/detect-slots;;review
+ui.html;441;javascript_candidate;POST;;review
+ui.html;443;javascript_candidate;"<span class=""bad"">${esc(d0.error)}</span>";;review
+ui.html;444;javascript_candidate;a browser window is opening — sign in to your Google accounts there if asked;;review
+ui.html;446;javascript_candidate;/api/detect-status;;review
+ui.html;447;javascript_candidate;"<span class=""bad"">${esc(d.error)}</span>";;review
+ui.html;452;javascript_candidate;"<span class=""ok"">${d.result.map(x =>";;review
+ui.html;453;javascript_candidate;note;;review
+ui.html;454;javascript_candidate;"<span class=""warn"">${esc(d.status)}</span>";;review
+ui.html;460;javascript_candidate;/api/config;;review
+ui.html;460;javascript_candidate;POST;;review
+ui.html;460;javascript_candidate;Content-Type;;review
+ui.html;460;javascript_candidate;application/json;;review
+ui.html;470;javascript_candidate;Remove;;review
+ui.html;475;javascript_candidate;#new_email;;review
+ui.html;477;javascript_candidate;#new_name;;review
+ui.html;477;javascript_candidate;A concerned internet user;;review
+ui.html;478;javascript_candidate;#new_gi;;review
+ui.html;479;javascript_candidate;#new_email;;review
+ui.html;479;javascript_candidate;#new_name;;review
+ui.html;479;javascript_candidate;#new_gi;;review
+ui.html;483;javascript_candidate;.site;;review
+ui.html;484;javascript_candidate;#sitecount;;review
+ui.html;484;javascript_candidate;.site:checked;;review
+ui.html;488;javascript_candidate;#btn-save;;review
+ui.html;489;javascript_candidate;/api/config;;review
+ui.html;489;javascript_candidate;POST;;review
+ui.html;489;javascript_candidate;Content-Type;;review
+ui.html;489;javascript_candidate;application/json;;review
+ui.html;491;javascript_candidate;#savemsg;;review
+ui.html;491;javascript_candidate;saved;;review
+ui.html;492;javascript_candidate;/api/bootstrap;;review
+ui.html;499;javascript_candidate;#btn-scan;;review
+ui.html;500;javascript_candidate;#msg;;review
+ui.html;500;javascript_candidate;keydown;;review
+ui.html;501;javascript_candidate;Enter;;review
+ui.html;505;javascript_candidate;#msg;;review
+ui.html;507;javascript_candidate;#scanmsg;;review
+ui.html;508;javascript_candidate;/api/intake;;review
+ui.html;508;javascript_candidate;POST;;review
+ui.html;508;javascript_candidate;Content-Type;;review
+ui.html;508;javascript_candidate;application/json;;review
+ui.html;509;javascript_candidate;#expand;;review
+ui.html;511;javascript_candidate;#scanmsg;;review
+ui.html;512;javascript_candidate;"<span class=""pill w"">${esc(l)}</span>";;review
+ui.html;514;javascript_candidate;#targets;;review
+ui.html;514;javascript_candidate;note;;review
+ui.html;515;javascript_candidate;"<div class=""lures"">";;review
+ui.html;515;javascript_candidate;</div>;;review
+ui.html;518;javascript_candidate;#targets;;review
+ui.html;518;javascript_candidate;"<div class=""lures"" style=""margin-bottom:12px"">${lures}</div>";;review
+ui.html;519;javascript_candidate;target ${t.already_reported ? 'dupe' : ''};;review
+ui.html;520;javascript_candidate;checkbox;;review
+ui.html;520;javascript_candidate;tgt;;review
+ui.html;520;javascript_candidate;checked;;review
+ui.html;520;javascript_candidate;margin-top:3px;;review
+ui.html;521;javascript_candidate;flex:1;;review
+ui.html;524;javascript_candidate;"<span class=""pill b"">${esc(t.brand)}</span>";;review
+ui.html;524;javascript_candidate;"<span class=""pill"">brand unknown</span>";;review
+ui.html;525;javascript_candidate;pill;;review
+ui.html;526;javascript_candidate;"<span class=""pill w"">already reported</span>";;review
+ui.html;527;javascript_candidate;"<span class=""pill"">was ${esc(t.original)}</span>";;review
+ui.html;529;javascript_candidate;"<div class=""note"" style=""margin-top:6px"">${esc(t.note)}</div>";;review
+ui.html;531;javascript_candidate;ghost;;review
+ui.html;531;javascript_candidate;useTarget(${i});;review
+ui.html;533;javascript_candidate;"margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap";;review
+ui.html;534;javascript_candidate;go;;review
+ui.html;534;javascript_candidate;reportChecked();;review
+ui.html;535;javascript_candidate;note;;review
+ui.html;537;javascript_candidate;batchout;;review
+ui.html;542;javascript_candidate;#url;;review
+ui.html;543;javascript_candidate;#brand;;review
+ui.html;544;javascript_candidate;#url;;review
+ui.html;544;javascript_candidate;smooth;;review
+ui.html;544;javascript_candidate;center;;review
+ui.html;545;javascript_candidate;#url;;review
+ui.html;549;javascript_candidate;.tgt:checked;;review
+ui.html;550;javascript_candidate;Nothing checked;;review
+ui.html;551;javascript_candidate;Send real abuse reports about ${picks.length} link(s)?\n\n;;review
+ui.html;552;javascript_candidate;\n\nReports are permanent.;;review
+ui.html;553;javascript_candidate;#batchout;;review
+ui.html;554;javascript_candidate;"<p class=""note"">reporting…</p>";;review
+ui.html;555;javascript_candidate;/api/report-batch;;review
+ui.html;555;javascript_candidate;POST;;review
+ui.html;555;javascript_candidate;Content-Type;;review
+ui.html;555;javascript_candidate;application/json;;review
+ui.html;557;javascript_candidate;card;;review
+ui.html;557;javascript_candidate;"background:#0d1117;margin-top:12px";;review
+ui.html;561;javascript_candidate;"<tr><td><code>${esc(r.url)}</code></td><td colspan=""3"" class=""bad"">${esc(r.error)}</td></tr>";;review
+ui.html;562;javascript_candidate;"<span class=""pill w"">Cloudflare</span>";;review
+ui.html;563;javascript_candidate;note;;review
+ui.html;564;javascript_candidate;note;;review
+ui.html;564;javascript_candidate;OK;;review
+ui.html;564;javascript_candidate;none;;review
+ui.html;565;javascript_candidate;note;;review
+ui.html;566;javascript_candidate;note;;review
+ui.html;572;javascript_candidate;#url;;review
+ui.html;573;javascript_candidate;URL must start with http:// or https://;;review
+ui.html;574;javascript_candidate;This sends real abuse reports about:\n\n;;review
+ui.html;575;javascript_candidate;\n\nReports are permanent and go to third parties. Continue?;;review
+ui.html;576;javascript_candidate;#btn-go;;review
+ui.html;576;javascript_candidate;#btn-preview;;review
+ui.html;577;javascript_candidate;#status;;review
+ui.html;577;javascript_candidate;reporting…;;review
+ui.html;577;javascript_candidate;looking it up…;;review
+ui.html;579;javascript_candidate;/api/report;;review
+ui.html;579;javascript_candidate;POST;;review
+ui.html;579;javascript_candidate;Content-Type;;review
+ui.html;579;javascript_candidate;application/json;;review
+ui.html;581;javascript_candidate;#brand;;review
+ui.html;581;javascript_candidate;#comment;;review
+ui.html;582;javascript_candidate;#do_apis;;review
+ui.html;582;javascript_candidate;#do_emails;;review
+ui.html;583;javascript_candidate;#do_browser;;review
+ui.html;584;javascript_candidate;.site:checked;;review
+ui.html;586;javascript_candidate;#out;;review
+ui.html;586;javascript_candidate;"<div class=""card bad"">${esc(d.error)}</div>";;review
+ui.html;588;javascript_candidate;#status;;review
+ui.html;588;javascript_candidate;done;;review
+ui.html;588;javascript_candidate;preview only — nothing sent;;review
+ui.html;589;javascript_candidate;#status;;review
+ui.html;589;javascript_candidate;error:;;review
+ui.html;590;javascript_candidate;#btn-go;;review
+ui.html;590;javascript_candidate;#btn-preview;;review
+ui.html;592;javascript_candidate;#btn-go;;review
+ui.html;593;javascript_candidate;#btn-preview;;review
+ui.html;597;javascript_candidate;card;;review
+ui.html;597;javascript_candidate;kv;;review
+ui.html;599;javascript_candidate;unknown;;review
+ui.html;599;javascript_candidate;"<span class=""warn"">— brand new, strong phishing signal</span>";;review
+ui.html;600;javascript_candidate;unknown;;review
+ui.html;603;javascript_candidate;unknown;;review
+ui.html;603;javascript_candidate;"<span class=""warn"">(Cloudflare fronts it — report to Cloudflare first, they reach the real host)</span>";;review
+ui.html;604;javascript_candidate;none published;;review
+ui.html;607;javascript_candidate;card;;review
+ui.html;609;javascript_candidate;${a.status==='OK'?'ok':a.status==='SKIP'?'warn':'bad'};;review
+ui.html;610;javascript_candidate;note;;review
+ui.html;610;javascript_candidate;).join('') +;;review
+ui.html;612;javascript_candidate;card;;review
+ui.html;613;javascript_candidate;note;;review
+ui.html;615;javascript_candidate;ghost;;review
+ui.html;615;javascript_candidate;openAllGmail(${JSON.stringify(d.emails.map(e=>e.gmail))});;review
+ui.html;617;javascript_candidate;ghost;;review
+ui.html;617;javascript_candidate;openAllMail(${JSON.stringify(d.emails.map(e=>e.mailto))});;review
+ui.html;621;javascript_candidate;${esc(e.mailto)};;review
+ui.html;621;javascript_candidate;${esc(e.gmail)};;review
+ui.html;621;javascript_candidate;_blank;;review
+ui.html;621;javascript_candidate;noopener noreferrer;;review
+ui.html;622;javascript_candidate;note;;review
+ui.html;622;javascript_candidate;).join('') +;;review
+ui.html;624;javascript_candidate;"<div id=""browserbox""></div>";;review
+ui.html;625;javascript_candidate;"<div class=""card""><h2>Human-only forms</h2><table>";;review
+ui.html;626;javascript_candidate;"<tr><td>${esc(m[0])}</td><td><a href=""${esc(m[1])}"" target=""_blank"" rel=""noopener noreferrer"">open</a></td></tr>";;review
+ui.html;627;javascript_candidate;</table></div>;;review
+ui.html;628;javascript_candidate;#out;;review
+ui.html;632;javascript_candidate;#browserbox;;review
+ui.html;634;javascript_candidate;/api/browser-status;;review
+ui.html;636;javascript_candidate;ok;;review
+ui.html;636;javascript_candidate;FAILED;;review
+ui.html;636;javascript_candidate;bad;;review
+ui.html;637;javascript_candidate;warn;;review
+ui.html;637;javascript_candidate;ok;;review
+ui.html;638;javascript_candidate;"<span class=""ok"">confirmed</span>";;review
+ui.html;639;javascript_candidate;"<span class=""warn"">verify it</span>";;review
+ui.html;640;javascript_candidate;"<span class=""warn"">CAPTCHA — you</span>";;review
+ui.html;641;javascript_candidate;"<span class=""ok"">auto</span>";;review
+ui.html;642;javascript_candidate;"<span class=""warn"">manual</span>";;review
+ui.html;643;javascript_candidate;"<span class=""ok"">learned ${t.learned}</span>";;review
+ui.html;644;javascript_candidate;"<span class=""note"">knows ${t.recipe_steps}</span>";;review
+ui.html;646;javascript_candidate;${cls};;review
+ui.html;646;javascript_candidate;"<span class=""note"">(stage ${t.stage})</span>";;review
+ui.html;647;javascript_candidate;note;;review
+ui.html;649;javascript_candidate;${(t.flags||[]).length ? 'warn' : 'note'};;review
+ui.html;650;javascript_candidate;note;;review
+ui.html;652;javascript_candidate;card;;review
+ui.html;653;javascript_candidate;— open;;review
+ui.html;653;javascript_candidate;— closed;;review
+ui.html;654;javascript_candidate;note;;review
+ui.html;659;javascript_candidate;go;;review
+ui.html;659;javascript_candidate;submitAll();;review
+ui.html;660;javascript_candidate;ghost;;review
+ui.html;660;javascript_candidate;closeBrowser();;review
+ui.html;667;javascript_candidate;Press Submit on every CAPTCHA-free tab now?\n\nThese are real abuse reports and cannot be recalled.;;review
+ui.html;668;javascript_candidate;/api/submit-all;;review
+ui.html;668;javascript_candidate;POST;;review
+ui.html;671;javascript_candidate;_blank;;review
+ui.html;671;javascript_candidate;noopener;;review
+ui.html;674;javascript_candidate;/api/open-mail;;review
+ui.html;674;javascript_candidate;POST;;review
+ui.html;674;javascript_candidate;Content-Type;;review
+ui.html;674;javascript_candidate;application/json;;review
+ui.html;677;javascript_candidate;/api/close-browser;;review
+ui.html;677;javascript_candidate;POST;;review
+ui.html;680;javascript_candidate;/api/ct-set;;review
+ui.html;680;javascript_candidate;POST;;review
+ui.html;680;javascript_candidate;Content-Type;;review
+ui.html;680;javascript_candidate;application/json;;review
+ui.html;681;javascript_candidate;#ct_on;;review
+ui.html;681;javascript_candidate;on;;review
+ui.html;681;javascript_candidate;off;;review
+ui.html;682;javascript_candidate;#ct_min;;review
+ui.html;682;javascript_candidate;#ct_kw;;review
+ui.html;683;javascript_candidate;#notify_on;;review
+ui.html;683;javascript_candidate;on;;review
+ui.html;683;javascript_candidate;off;;review
+ui.html;688;javascript_candidate;#ct_note;;review
+ui.html;688;javascript_candidate;querying certificate logs… (crt.sh can take a minute);;review
+ui.html;689;javascript_candidate;/api/ct-scan;;review
+ui.html;689;javascript_candidate;POST;;review
+ui.html;691;javascript_candidate;#ct_note;;review
+ui.html;691;javascript_candidate;${d.new.length} new;;review
+ui.html;698;javascript_candidate;"<span class=""note"">last scan ${esc(new Date(meta.last_scan).toLocaleString())}</span>";;review
+ui.html;699;javascript_candidate;"<span class=""note""> · searched ${esc(searched)}</span>";;review
+ui.html;700;javascript_candidate;warn;;review
+ui.html;700;javascript_candidate;margin-top:6px;;review
+ui.html;701;javascript_candidate;${esc(k)} — ${esc(v)};;review
+ui.html;704;javascript_candidate;#ct_hits;;review
+ui.html;704;javascript_candidate;margin-top:8px;;review
+ui.html;707;javascript_candidate;${h.score >= 6 ? 'bad' : 'warn'};;review
+ui.html;710;javascript_candidate;note;;review
+ui.html;711;javascript_candidate;ghost;;review
+ui.html;711;javascript_candidate;useCT('${esc(h.url)}','${esc(h.brand)}');;review
+ui.html;712;javascript_candidate;ghost;;review
+ui.html;712;javascript_candidate;dropCT('${esc(h.domain)}');;review
+ui.html;713;javascript_candidate;).join('') +;;review
+ui.html;714;javascript_candidate;"<p class=""note"" style=""margin-top:8px"">Подозрительные домены не обнаружены. Одного упоминания бренда недостаточно для признания ресурса подозрительным.</p>";;review
+ui.html;718;javascript_candidate;#url;;review
+ui.html;718;javascript_candidate;#brand;;review
+ui.html;719;javascript_candidate;#url;;review
+ui.html;719;javascript_candidate;smooth;;review
+ui.html;719;javascript_candidate;center;;review
+ui.html;722;javascript_candidate;/api/ct-dismiss;;review
+ui.html;722;javascript_candidate;POST;;review
+ui.html;722;javascript_candidate;Content-Type;;review
+ui.html;722;javascript_candidate;application/json;;review
+ui.html;729;javascript_candidate;/api/ct-status;;review
+ui.html;730;javascript_candidate;#ct_on;;review
+ui.html;731;javascript_candidate;#notify_on;;review
+ui.html;732;javascript_candidate;#ct_kw;;review
+ui.html;733;javascript_candidate;#ct_min;;review
+ui.html;734;javascript_candidate;#ct_note;;review
+ui.html;734;javascript_candidate;scanning…;;review
+ui.html;741;javascript_candidate;/api/clipboard-set;;review
+ui.html;741;javascript_candidate;POST;;review
+ui.html;741;javascript_candidate;Content-Type;;review
+ui.html;741;javascript_candidate;application/json;;review
+ui.html;748;javascript_candidate;/api/clipboard;;review
+ui.html;749;javascript_candidate;#clipon;;review
+ui.html;750;javascript_candidate;#clipchip;;review
+ui.html;752;javascript_candidate;card;;review
+ui.html;752;javascript_candidate;border-color:var(--acc);;review
+ui.html;754;javascript_candidate;target;;review
+ui.html;755;javascript_candidate;flex:1;;review
+ui.html;756;javascript_candidate;"<span class=""pill b"">${esc(t.brand)}</span>";;review
+ui.html;757;javascript_candidate;pill;;review
+ui.html;758;javascript_candidate;go;;review
+ui.html;758;javascript_candidate;grabClip('${esc(t.url)}','${esc(t.brand||'')}');;review
+ui.html;760;javascript_candidate;ghost;;review
+ui.html;760;javascript_candidate;clearClip();;review
+ui.html;766;javascript_candidate;#url;;review
+ui.html;766;javascript_candidate;#brand;;review
+ui.html;768;javascript_candidate;#url;;review
+ui.html;768;javascript_candidate;smooth;;review
+ui.html;768;javascript_candidate;center;;review
+ui.html;771;javascript_candidate;/api/clipboard-clear;;review
+ui.html;771;javascript_candidate;POST;;review
+ui.html;772;javascript_candidate;#clipchip;;review
+ui.html;776;javascript_candidate;/api/campaigns;;review
+ui.html;776;javascript_candidate;POST;;review
+ui.html;776;javascript_candidate;Content-Type;;review
+ui.html;776;javascript_candidate;application/json;;review
+ui.html;777;javascript_candidate;#campaigns;;review
+ui.html;778;javascript_candidate;card;;review
+ui.html;778;javascript_candidate;background:#0d1117;;review
+ui.html;780;javascript_candidate;"<span class=""pill b"">${esc(b)}</span>";;review
+ui.html;781;javascript_candidate;"<span class=""pill"">${esc(r)}</span>";;review
+ui.html;782;javascript_candidate;note;;review
+ui.html;782;javascript_candidate;margin-top:8px;;review
+ui.html;782;javascript_candidate;<code>${esc(h)}</code>;;review
+ui.html;783;javascript_candidate;margin-top:10px;;review
+ui.html;784;javascript_candidate;note;;review
+ui.html;785;javascript_candidate;note;;review
+ui.html;786;javascript_candidate;ghost;;review
+ui.html;786;javascript_candidate;margin-top:10px;;review
+ui.html;786;javascript_candidate;showComplaint(${i});;review
+ui.html;787;javascript_candidate;camp-${i};;review
+ui.html;787;javascript_candidate;hide;;review
+ui.html;787;javascript_candidate;"white-space:pre-wrap;background:#0d1117;border:1px solid var(--line);border-radius:6px;padding:12px;font-size:12px;margin-top:10px";;review
+ui.html;789;javascript_candidate;"<p class=""note"">No campaigns yet — ${d.cases} case(s) on file, none share distinctive infrastructure.</p>";;review
+ui.html;793;javascript_candidate;camp-;;review
+ui.html;795;javascript_candidate;hide;;review
+ui.html;799;javascript_candidate;/api/recipes;;review
+ui.html;799;javascript_candidate;POST;;review
+ui.html;799;javascript_candidate;Content-Type;;review
+ui.html;799;javascript_candidate;application/json;;review
+ui.html;800;javascript_candidate;#recipes;;review
+ui.html;800;javascript_candidate;<table><tr><th>Сервис</th><th>Сохранённые действия</th><th>Последнее обновление</th><th></th></tr>;;review
+ui.html;802;javascript_candidate;${r.steps?'ok':'note'};;review
+ui.html;803;javascript_candidate;note;;review
+ui.html;804;javascript_candidate;"<button class=""ghost"" onclick=""forget('${r.id}')"">Forget</button>";;review
+ui.html;805;javascript_candidate;</table>;;review
+ui.html;808;javascript_candidate;/api/forget;;review
+ui.html;808;javascript_candidate;POST;;review
+ui.html;808;javascript_candidate;Content-Type;;review
+ui.html;808;javascript_candidate;application/json;;review
+ui.html;813;javascript_candidate;/api/history;;review
+ui.html;813;javascript_candidate;POST;;review
+ui.html;813;javascript_candidate;Content-Type;;review
+ui.html;813;javascript_candidate;application/json;;review
+ui.html;814;javascript_candidate;#runs;;review
+ui.html;814;javascript_candidate;"<p class=""note"">Жалоб пока нет.</p>";;review
+ui.html;815;javascript_candidate;#runs;;review
+ui.html;817;javascript_candidate;ok;;review
+ui.html;818;javascript_candidate;warn;;review
+ui.html;819;javascript_candidate;ok;;review
+ui.html;820;javascript_candidate;live-flagged;;review
+ui.html;820;javascript_candidate;warn;;review
+ui.html;820;javascript_candidate;live, but flagged;;review
+ui.html;820;javascript_candidate;bad;;review
+ui.html;821;javascript_candidate;note;;review
+ui.html;821;javascript_candidate;not enough evidence;;review
+ui.html;823;javascript_candidate;"<span class=""${lab[0]}"">${lab[1]}</span>";;review
+ui.html;824;javascript_candidate;"<span class=""note"">— ${esc(td.why)}</span>";;review
+ui.html;825;javascript_candidate;"<span class=""note"">not checked</span>";;review
+ui.html;828;javascript_candidate;"<span class=""warn"">ICANN complaint now allowed</span>";;review
+ui.html;829;javascript_candidate;"<span class=""note"">ICANN after ${due.toLocaleString()}</span>";;review
+ui.html;830;javascript_candidate;card;;review
+ui.html;830;javascript_candidate;background:#0d1117;;review
+ui.html;831;javascript_candidate;"display:flex;justify-content:space-between;align-items:baseline;gap:12px";;review
+ui.html;833;javascript_candidate;note;;review
+ui.html;835;javascript_candidate;kv;;review
+ui.html;835;javascript_candidate;margin-top:10px;;review
+ui.html;838;javascript_candidate;"<span class=""ok"">";;review
+ui.html;838;javascript_candidate;</span>;;review
+ui.html;838;javascript_candidate;"<span class=""note"">none confirmed</span>";;review
+ui.html;839;javascript_candidate;ok;;review
+ui.html;840;javascript_candidate;warn;;review
+ui.html;841;javascript_candidate;note;;review
+ui.html;843;javascript_candidate;"<span class=""note"">— checked";;review
+ui.html;843;javascript_candidate;</span>;;review
+ui.html;846;javascript_candidate;margin-top:12px;;review
+ui.html;847;javascript_candidate;ghost;;review
+ui.html;847;javascript_candidate;recheck('${esc(c.host)}', false);;review
+ui.html;848;javascript_candidate;ghost;;review
+ui.html;848;javascript_candidate;recheck('${esc(c.host)}', true);;review
+ui.html;849;javascript_candidate;Fetches the page from your own IP;;review
+ui.html;850;javascript_candidate;ghost;;review
+ui.html;850;javascript_candidate;openCase('${esc(c.host)}');;review
+ui.html;851;javascript_candidate;ghost;;review
+ui.html;851;javascript_candidate;escalation('${esc(c.host)}');;review
+ui.html;852;javascript_candidate;ghost;;review
+ui.html;852;javascript_candidate;makeBundle('${esc(c.host)}');;review
+ui.html;854;javascript_candidate;case-${esc(c.host)};;review
+ui.html;860;javascript_candidate;This fetches the phishing page from YOUR IP address.\n\n;;review
+ui.html;861;javascript_candidate;Every other check avoids that. Only do it if you want to see what the page serves now.;;review
+ui.html;863;javascript_candidate;case-;;review
+ui.html;864;javascript_candidate;"<p class=""note"">checking registry, DNS, urlscan, VirusTotal…</p>";;review
+ui.html;865;javascript_candidate;/api/recheck;;review
+ui.html;865;javascript_candidate;POST;;review
+ui.html;865;javascript_candidate;Content-Type;;review
+ui.html;865;javascript_candidate;application/json;;review
+ui.html;872;javascript_candidate;Registry (RDAP);;review
+ui.html;872;javascript_candidate;DNS;;review
+ui.html;872;javascript_candidate;urlscan.io;;review
+ui.html;873;javascript_candidate;VirusTotal;;review
+ui.html;873;javascript_candidate;Direct fetch;;review
+ui.html;876;javascript_candidate;case-;;review
+ui.html;880;javascript_candidate;dns;;review
+ui.html;880;javascript_candidate;"${(v.ips||[]).join(', ')}<br><span class=""note"">ns: ${esc((v.ns||[]).join(', '))}</span>";;review
+ui.html;881;javascript_candidate;"<span class=""warn"">nameservers moved</span>";;review
+ui.html;882;javascript_candidate;registry;;review
+ui.html;883;javascript_candidate;vt;;review
+ui.html;883;javascript_candidate;"<span class=""${v.flagged?'ok':'warn'}"">${v.malicious} malicious · ${v.suspicious} suspicious</span> <span class=""note"">of ${v.harmless + v.malicious + v.suspicious} engines</span>";;review
+ui.html;884;javascript_candidate;urlscan;;review
+ui.html;884;javascript_candidate;"<a href=""${esc(v.report)}"" target=""_blank"" rel=""noopener noreferrer"">scan report</a>";;review
+ui.html;885;javascript_candidate;http;;review
+ui.html;885;javascript_candidate;HTTP ${v.code};;review
+ui.html;885;javascript_candidate;"<span class=""ok"">phishing interstitial</span>";;review
+ui.html;887;javascript_candidate;${v.ok === false ? 'note' : ''};;review
+ui.html;888;javascript_candidate;note;;review
+ui.html;891;javascript_candidate;margin-top:14px;;review
+ui.html;893;javascript_candidate;note;;review
+ui.html;893;javascript_candidate;, except the direct fetch you asked for;;review
+ui.html;893;javascript_candidate;— the scammer never sees your IP;;review
+ui.html;895;javascript_candidate;note;;review
+ui.html;895;javascript_candidate;margin-top:10px;;review
+ui.html;896;javascript_candidate;ghost;;review
+ui.html;896;javascript_candidate;openCase('${esc(host)}');;review
+ui.html;901;javascript_candidate;case-;;review
+ui.html;903;javascript_candidate;/api/case;;review
+ui.html;903;javascript_candidate;POST;;review
+ui.html;903;javascript_candidate;Content-Type;;review
+ui.html;903;javascript_candidate;application/json;;review
+ui.html;908;javascript_candidate;${v.verified?'ok':v.submitted?'warn':'note'};;review
+ui.html;908;javascript_candidate;confirmed;;keep
+ui.html;908;javascript_candidate;clicked, unverified;;review
+ui.html;908;javascript_candidate;not submitted;;review
+ui.html;909;javascript_candidate;note;;review
+ui.html;910;javascript_candidate;note;;review
+ui.html;911;javascript_candidate;note;;review
+ui.html;913;javascript_candidate;note;;review
+ui.html;914;javascript_candidate;"display:flex;gap:6px;align-items:center;margin:0";;review
+ui.html;915;javascript_candidate;checkbox;;review
+ui.html;915;javascript_candidate;checked;;review
+ui.html;916;javascript_candidate;markSent('${esc(host)}','${esc(to)}',this.checked);;review
+ui.html;917;javascript_candidate;"<a href=""${esc(e.mailto)}"">Mail app</a>";;review
+ui.html;918;javascript_candidate;"· <a href=""${esc(e.gmail)}"" target=""_blank"" rel=""noopener noreferrer"">Gmail</a>";;review
+ui.html;919;javascript_candidate;note;;review
+ui.html;922;javascript_candidate;note;;review
+ui.html;923;javascript_candidate;note;;review
+ui.html;926;javascript_candidate;note;;review
+ui.html;927;javascript_candidate;${esc(ev.screenshot)};;review
+ui.html;927;javascript_candidate;page screenshot;;review
+ui.html;928;javascript_candidate;"max-width:420px;border:1px solid var(--line);border-radius:6px";;review
+ui.html;929;javascript_candidate;"<p><a href=""${esc(ev.report)}"" target=""_blank"" rel=""noopener noreferrer"">full scan report</a></p>";;review
+ui.html;930;javascript_candidate;margin-top:14px;;review
+ui.html;932;javascript_candidate;margin-top:16px;;review
+ui.html;934;javascript_candidate;margin-top:16px;;review
+ui.html;935;javascript_candidate;"<tr><td class=""note"">none</td></tr>";;review
+ui.html;936;javascript_candidate;margin-top:16px;;review
+ui.html;937;javascript_candidate;note;;review
+ui.html;939;javascript_candidate;"<tr><td class=""note"">none</td></tr>";;review
+ui.html;944;javascript_candidate;case-;;review
+ui.html;946;javascript_candidate;"<p class=""note"">building the bundle, fetching the capture…</p>";;review
+ui.html;947;javascript_candidate;/api/bundle;;review
+ui.html;947;javascript_candidate;POST;;review
+ui.html;947;javascript_candidate;Content-Type;;review
+ui.html;947;javascript_candidate;application/json;;review
+ui.html;949;javascript_candidate;"<p class=""bad"">${esc(d.error)}</p>";;review
+ui.html;950;javascript_candidate;margin-top:14px;;review
+ui.html;952;javascript_candidate;note;;review
+ui.html;954;javascript_candidate;${esc(d.download)};;review
+ui.html;955;javascript_candidate;<tr><td><code>${esc(f)}</code></td></tr>;;review
+ui.html;956;javascript_candidate;note;;review
+ui.html;958;javascript_candidate;ghost;;review
+ui.html;958;javascript_candidate;openCase('${esc(host)}');;review
+ui.html;963;javascript_candidate;/api/escalation;;review
+ui.html;963;javascript_candidate;POST;;review
+ui.html;963;javascript_candidate;Content-Type;;review
+ui.html;963;javascript_candidate;application/json;;review
+ui.html;965;javascript_candidate;case-;;review
+ui.html;967;javascript_candidate;margin-top:14px;;review
+ui.html;970;javascript_candidate;ok;;review
+ui.html;972;javascript_candidate;${esc(d.form)};;review
+ui.html;972;javascript_candidate;_blank;;review
+ui.html;972;javascript_candidate;noopener noreferrer;;review
+ui.html;974;javascript_candidate;"<p class=""warn"">Not ready yet:</p><ul class=""note"">${d.blockers.map(b =>";;review
+ui.html;974;javascript_candidate;).join('')}</ul>;;review
+ui.html;975;javascript_candidate;"white-space:pre-wrap;background:#0d1117;border:1px solid var(--line);border-radius:6px;padding:12px;font-size:12px";;review
+ui.html;976;javascript_candidate;ghost;;review
+ui.html;976;javascript_candidate;navigator.clipboard.writeText(document.querySelector('#case-${esc(host)} pre').textContent);;review
+ui.html;977;javascript_candidate;ghost;;review
+ui.html;977;javascript_candidate;openCase('${esc(host)}');;review
+ui.html;982;javascript_candidate;/api/mark-sent;;review
+ui.html;982;javascript_candidate;POST;;review
+ui.html;982;javascript_candidate;Content-Type;;review
+ui.html;982;javascript_candidate;application/json;;review

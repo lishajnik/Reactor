@@ -25,3 +25,15 @@ __MACOSX/
 # Logs / temporary files
 *.log
 *.tmp
+# Investigation artifacts
+artifacts/
+
+# Testing
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# Local configuration
+config.json
+.env
+.venv/
