@@ -1,0 +1,22 @@
+Reactor: обязательные самопроверки
+2026-12-08T23:53:52+05:00
+
+=== reactor.py ===
+selftest OK
+Exit code: 0
+
+=== automate.py ===
+automate selftest OK
+Exit code: 0
+
+=== intake.py ===
+intake selftest OK
+Exit code: 0
+
+=== channels.py ===
+channels selftest OK
+Exit code: 0
+
+=== casefile.py ===
+casefile selftest OK
+Exit code: 0

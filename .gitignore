@@ -8,32 +8,32 @@ config.json
 reports/
 recipes/
 .browser-profile/
-
 # Python
 .venv/
 venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
-
 # OS / editors
 .DS_Store
 __MACOSX/
 .idea/
 .vscode/
-
 # Logs / temporary files
 *.log
 *.tmp
 # Investigation artifacts
 artifacts/
-
 # Testing
-.pytest_cache/
-__pycache__/
 *.pyc
-
 # Local configuration
-config.json
-.env
-.venv/
+# Local development
+.playwright-driver/
+node_modules/
+# Investigation results
+# Backup files
+*.bak
+# LibreOffice temporary files
+.~lock.*#
+# Python cache
+# Private configuration
