@@ -38,21 +38,10 @@ UA = "Mozilla/5.0 (compatible; abuse-reporter/1.0)"
 TIMEOUT = 25
 
 # Brand keyword -> that brand's own abuse mailbox. Impersonated brands want to know.
-BRAND_ABUSE = {
-    "telegram": "abuse@telegram.org",
-    "whatsapp": "abuse@support.whatsapp.com",
-    "binance": "phishing@binance.com",
-    "coinbase": "security@coinbase.com",
-    "paypal": "phishing@paypal.com",
-    "apple": "reportphishing@apple.com",
-    "microsoft": "phish@office365.microsoft.com",
-    "amazon": "stop-spoofing@amazon.com",
-    "google": "phishing-report@google.com",
-    "netflix": "phishing@netflix.com",
-    "meta": "phish@fb.com",
-    "facebook": "phish@fb.com",
-    "instagram": "phish@fb.com",
-}
+from brand import BRAND_ID, BRAND_NAME, BRAND_LABEL
+
+# Отправка копии службе безопасности бренда отключена.
+BRAND_ABUSE = {}
 
 # Always-on email clearinghouses.
 CLEARINGHOUSES = [
@@ -169,7 +158,14 @@ def rdap_emails(obj):
     return out
 
 
+from domain_guard import (
+    ensure_report_allowed,
+    ProtectedDomainError,
+)
+
+
 def recon(url):
+    ensure_report_allowed(url)
     p = urllib.parse.urlparse(url)
     host = p.hostname or ""
     dom = registrable_domain(host)
@@ -216,19 +212,14 @@ def recon(url):
 
 
 def guess_brand(info):
-    forced = (info.get("brand") or "").lower()
-    if forced:
-        return forced, BRAND_ABUSE.get(forced, "")
-    hay = (info["url"] + " " + info["host"]).lower()
-    for k, mail in BRAND_ABUSE.items():
-        if k in hay:
-            return k, mail
-    return None, None
+    """Единственный целевой бренд без abuse-адреса."""
+    return BRAND_ID, ""
 
 
 # ------------------------------------------------------------------ API submits
 
 def submit_netcraft(url, reporter):
+    ensure_report_allowed(url)
     if not reporter:
         return "SKIP", "set REPORTER_EMAIL"
     payload = {"email": reporter, "urls": [{"url": url, "country": "US"}],
@@ -244,6 +235,7 @@ def submit_netcraft(url, reporter):
 
 
 def submit_urlscan(url):
+    ensure_report_allowed(url)
     key = os.getenv("URLSCAN_API_KEY")
     if not key:
         return "SKIP", "set URLSCAN_API_KEY (free at urlscan.io/user/signup)"
@@ -254,6 +246,7 @@ def submit_urlscan(url):
 
 
 def submit_virustotal(url):
+    ensure_report_allowed(url)
     key = os.getenv("VT_API_KEY")
     if not key:
         return "SKIP", "set VT_API_KEY (free at virustotal.com)"
@@ -281,7 +274,7 @@ API_TARGETS = [
 
 def complaint_body(info, recipient_label):
     b = guess_brand(info)[0]
-    brand = f" impersonating {b.title()}" if b else ""
+    brand = f" impersonating {BRAND_LABEL}"
     return f"""To whom it may concern ({recipient_label}),
 
 I am reporting an active phishing website{brand} for immediate takedown.
@@ -337,6 +330,7 @@ def compose_links(to, subject, body, reporter="", gmail_index=None):
 
 
 def build_emls(info, outdir):
+    ensure_report_allowed(info["url"])
     """Write one .eml per recipient. Returns list of (path, to_addr, label)."""
     os.makedirs(outdir, exist_ok=True)
     reporter = os.getenv("REPORTER_EMAIL", "")
@@ -345,11 +339,6 @@ def build_emls(info, outdir):
         targets.append((e, f"registrar {info['registrar'] or ''}".strip()))
     for e in info["ip_abuse"]:
         targets.append((e, f"network {info['network'] or ''}".strip()))
-    bk, bmail = guess_brand(info)
-    if bmail:
-        targets.append((bmail, f"{bk} brand protection"))
-    elif bk:
-        print(f"  (no known abuse mailbox for brand '{bk}' - add one to BRAND_ABUSE)")
     targets += [(m, lbl) for lbl, m in CLEARINGHOUSES]
     # your own country's CERT, which can lean on the host and registrar in ways
     # an individual reporter cannot
@@ -397,6 +386,7 @@ def smtp_send(emls):
 # --------------------------------------------------------------- manual forms
 
 def manual_forms(info):
+    ensure_report_allowed(info["url"])
     u = urllib.parse.quote(info["url"], safe="")
     forms = list(channels.forms(os.getenv("REPORTER_COUNTRY", "")))
     forms += [
@@ -417,9 +407,10 @@ def manual_forms(info):
 # --------------------------------------------------------------------- output
 
 def run(url, send, outdir, brand=None):
+    ensure_report_allowed(url)
     print(f"\n=== RECON  {url} ===")
     info = recon(url)
-    info["brand"] = brand
+    info["brand"] = BRAND_ID
     for k in ("domain", "ips", "registrar", "created", "ns", "network"):
         print(f"  {k:<10}: {info[k]}")
     print(f"  {'abuse':<10}: registrar={info['registrar_abuse']} network={info['ip_abuse']}")
@@ -474,17 +465,17 @@ def selftest():
     noisy = {"entities": [{"roles": ["technical"], "vcardArray": ["vcard", [["email", {}, "text", "noc@net.test"]]]},
                           {"roles": ["abuse"], "vcardArray": ["vcard", [["email", {}, "text", "abuse@net.test"]]]}]}
     assert rdap_emails(noisy) == ["abuse@net.test"], rdap_emails(noisy)
-    assert guess_brand({"url": "https://x.top/", "host": "x.top", "brand": "telegram"}) == ("telegram", "abuse@telegram.org")
+    assert guess_brand({"url": "https://x.top/", "host": "x.top", "brand": BRAND_ID}) == (BRAND_ID, "")
     os.environ["REPORTER_COUNTRY"] = "MY"
     my_forms = [u for _, u in manual_forms({"url": "https://x.top/", "cloudflare": False})]
     assert "https://aduan.mcmc.gov.my/" in my_forms, "country channels must lead the list"
     os.environ["REPORTER_COUNTRY"] = ""
     assert "https://aduan.mcmc.gov.my/" not in [
         u for _, u in manual_forms({"url": "https://x.top/", "cloudflare": False})]
-    info = {"url": "https://x.top/telegram-login", "host": "x.top", "domain": "x.top",
+    info = {"url": "https://x.top/goldapple-login", "host": "x.top", "domain": "x.top",
             "ips": [], "ns": [], "registrar": None, "created": None, "network": None,
             "registrar_abuse": [], "ip_abuse": [], "cloudflare": True, "brand": None}
-    assert guess_brand(info) == ("telegram", "abuse@telegram.org")
+    assert guess_brand(info) == (BRAND_ID, "")
     assert "abuse.cloudflare.com" in manual_forms(info)[0][1]
     assert "x.top" in complaint_body(info, "registrar")
     print("selftest OK")
@@ -495,7 +486,7 @@ if __name__ == "__main__":
     ap.add_argument("url", nargs="?", help="the phishing URL")
     ap.add_argument("--send", action="store_true", help="actually submit (default is dry run)")
     ap.add_argument("--out", default="reports", help="directory for .eml complaint drafts")
-    ap.add_argument("--brand", help="impersonated brand, e.g. telegram - CCs their abuse desk")
+    ap.add_argument("--brand", help="deprecated option; target brand is always GoldApple")
     ap.add_argument("--compose", action="store_true",
                     help="open every complaint as a prefilled draft in your own mail app "
                          "(sends nothing - you press Send yourself)")
@@ -507,10 +498,13 @@ if __name__ == "__main__":
     if not a.url:
         ap.error("give a URL, or --selftest")
     out = os.path.join(a.out, urllib.parse.urlparse(a.url).hostname or "target")
-    info = run(a.url, a.send, out, a.brand)
+    try:
+        info = run(a.url, a.send, out, a.brand)
+    except (ProtectedDomainError, ValueError) as exc:
+        ap.error(str(exc))
     if a.compose:
         import subprocess
-        info["brand"] = a.brand
+        info["brand"] = BRAND_ID
         drafts = build_emls(info, out)
         for _path, addr, _label, subj, body in drafts:
             subprocess.Popen(["open", compose_links(addr, subj, body)["mailto"]])

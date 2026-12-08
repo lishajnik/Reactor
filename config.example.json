@@ -16,7 +16,7 @@
   "ct": "off",
   "ct_minutes": "60",
   "country": "",
-  "ct_keywords": "telegram, whatsapp",
+  "ct_keywords": "goldapple, gold-apple, золотое яблоко",
   "identities": [
     {
       "email": "you+abuse@example.com",
@@ -24,5 +24,13 @@
       "gmail_index": ""
     }
   ],
-  "active": 0
+  "active": 0,
+  "legit_domains": [
+    "goldapple.ae",
+    "goldapple.by",
+    "goldapple.kz",
+    "goldapple.qa",
+    "goldapple.ru",
+    "goldapple.sa"
+  ]
 }

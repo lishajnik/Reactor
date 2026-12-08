@@ -63,7 +63,7 @@ STATE = {"browser_thread": None, "stop": None, "submit": None, "live": {}, "host
 
 def run_detection():
     d = STATE["detect"]
-    d.update(running=True, status="starting browser…", result=[], error="")
+    d.update(running=True, status='Запуск браузера…', result=[], error="")
     try:
         found, msg = gmailslots.detect(on_status=lambda m: d.update(status=m))
         d["result"], d["status"] = found, msg
@@ -76,6 +76,17 @@ def run_detection():
                       or "closed" in str(e).lower() else f"{type(e).__name__}: {e}")
     finally:
         d["running"] = False
+
+
+from domain_guard import (
+    ensure_report_allowed,
+    ProtectedDomainError,
+)
+
+from brand import OFFICIAL_DOMAINS
+
+DEFAULT_CONFIG["legit_domains"] = list(OFFICIAL_DOMAINS)
+LIST_KEYS = set(LIST_KEYS) | {"legit_domains"}
 
 
 def load_config():
@@ -115,6 +126,10 @@ def clean_identities(raw):
 def save_config(cfg):
     clean = {k: (v if k in LIST_KEYS else str(v))
              for k, v in cfg.items() if k in DEFAULT_CONFIG}
+    clean["legit_domains"] = sorted(
+        set(OFFICIAL_DOMAINS)
+        | set(load_config().get("legit_domains", []))
+    )
     if "identities" in clean:
         clean["identities"] = clean_identities(clean["identities"])
     if "active" in clean:
@@ -143,14 +158,18 @@ def apply_env(cfg):
 
 # ------------------------------------------------------------------- pipeline
 
-def do_recon(url, brand):
+from brand import BRAND_ID, BRAND_NAME, BRAND_LABEL
+
+
+def do_recon(url, brand=None):
     info = fs.recon(url)
-    info["brand"] = brand or None
-    info["brand_guess"] = fs.guess_brand(info)[0]
+    info["brand"] = BRAND_ID
+    info["brand_guess"] = BRAND_ID
     return info
 
 
 def do_apis(url, submit):
+    ensure_report_allowed(url)
     out = []
     reporter = os.getenv("REPORTER_EMAIL")
     for name, fn, needs_email in fs.API_TARGETS:
@@ -163,6 +182,7 @@ def do_apis(url, submit):
 
 
 def do_emails(info, send):
+    ensure_report_allowed(info["url"])
     outdir = os.path.join(REPORTS, info["host"] or "target")
     # RDAP is flaky. A failed network lookup silently dropped abuse@cloudflare.com -
     # the single most effective recipient - from a whole run. Contacts we have already
@@ -192,9 +212,10 @@ def do_emails(info, send):
 
 
 def start_browser(url, values, site_ids, host):
+    ensure_report_allowed(url)
     STATE["host"] = host
     if STATE["browser_thread"] and STATE["browser_thread"].is_alive():
-        return {"error": "A browser session is already open. Close it first."}
+        return {"error": 'Сеанс браузера уже открыт. Сначала закройте его.'}
     STATE["stop"] = threading.Event()
     STATE["submit"] = threading.Event()
     STATE["live"] = {}
@@ -422,7 +443,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             payload = json.loads(self.rfile.read(length) or b"{}")
         except ValueError:
-            return self._send(400, {"error": "bad json"})
+            return self._send(400, {"error": 'Некорректный JSON'})
 
         if route == "/api/intake":
             known = [c.get("host") for c in casefile.all_cases()]
@@ -492,7 +513,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, {"state": ctwatch.dismiss(payload.get("domain", ""))})
 
         if route == "/api/notify-test":
-            ok = notify.send("reactor", "Notifications are working", "test")
+            ok = notify.send("reactor", 'Уведомления работают', "test")
             return self._send(200, {"sent": ok})
 
         if route == "/api/bundle":
@@ -518,7 +539,7 @@ class Handler(BaseHTTPRequestHandler):
         if route == "/api/escalation":
             c = casefile.load(payload.get("host", ""))
             if not c.get("host"):
-                return self._send(404, {"error": "no such case"})
+                return self._send(404, {"error": 'Дело не найдено'})
             r = escalate.readiness(c)
             return self._send(200, {**r, "form": escalate.ICANN_FORM,
                                     "text": escalate.complaint_text(c)})
@@ -528,38 +549,38 @@ class Handler(BaseHTTPRequestHandler):
             def item(name, ok, unlocks, how):
                 return {"name": name, "ok": bool(ok), "unlocks": unlocks, "how": how}
             return self._send(200, {"items": [
-                item("Reporting address", cfg.get("reporter_email"),
-                     "vendor forms, complaint From:, Gmail compose", "Settings → accounts"),
-                item("Netcraft", True, "automatic blocklist submission",
-                     "no key needed, already working"),
-                item("urlscan.io key", cfg.get("urlscan_key"),
-                     "auto-submits a public scan, and community verdicts in status checks",
-                     "free at urlscan.io/user/signup → Settings"),
-                item("VirusTotal key", cfg.get("vt_key"),
-                     "submits the URL, and engine counts in status checks",
-                     "free at virustotal.com → your profile → API key"),
-                item("Google Safe Browsing key", cfg.get("gsb_key"),
-                     "tells you whether Chrome is warning victims yet",
-                     "console.cloud.google.com → enable Safe Browsing API → create API key"),
+                item('Адрес отправителя жалоб', cfg.get("reporter_email"),
+                     'Формы сервисов, адрес отправителя, черновики Gmail', "Settings → accounts"),
+                item("Netcraft", True, 'Автоматическая отправка в сервисы блокировки',
+                     'Ключ не требуется'),
+                item('Ключ urlscan.io', cfg.get("urlscan_key"),
+                     'Публичное сканирование и оценки сообщества при проверке статуса',
+                     'Бесплатно: urlscan.io/user/signup → Settings'),
+                item('Ключ VirusTotal', cfg.get("vt_key"),
+                     'Отправка URL и результаты антивирусных проверок',
+                     'Бесплатно: virustotal.com → профиль → API key'),
+                item('Ключ Google Safe Browsing', cfg.get("gsb_key"),
+                     'Проверяет наличие предупреждений Chrome',
+                     'console.cloud.google.com → включите Safe Browsing API → создайте ключ'),
                 item("SMTP", cfg.get("smtp_host"),
-                     "sends the complaint emails automatically",
-                     "optional — the Gmail/mail-app compose links do this by hand"),
-                item("Live monitor", cfg.get("monitor") == "on",
-                     "re-checks every open case on a timer",
-                     "toggle it on below"),
-                item("Local reporting channels",
+                     'Автоматическая отправка писем с жалобами',
+                     'Необязательно: можно использовать черновики Gmail или почтовой программы'),
+                item('Мониторинг ресурсов', cfg.get("monitor") == "on",
+                     'Периодически проверяет открытые дела',
+                     'Включите ниже'),
+                item('Местные каналы реагирования',
                      bool(channels.get(cfg.get("country", ""))),
-                     "adds your country's CERT, regulator and police channels",
-                     "pick your country in Settings"),
-                item("Desktop notifications", cfg.get("notify") == "on",
-                     "tells you when a site is blocked, taken down, or ICANN-ready",
-                     "macOS only; toggle on the Report tab"),
-                item("CT watch", cfg.get("ct") == "on",
-                     "spots lookalike domains from public certificate logs, before the SMS arrives",
-                     "toggle on the Report tab and set the brands you get spoofed"),
-                item("Clipboard watch", cfg.get("clipboard") == "on",
-                     "spots a phishing link the moment you copy it",
-                     "toggle on the Report tab; reads your clipboard, keeps only URLs"),
+                     'Добавляет национальные каналы CERT, регуляторов и полиции',
+                     'Выберите страну в настройках'),
+                item('Уведомления рабочего стола', cfg.get("notify") == "on",
+                     'Сообщает о блокировке, прекращении работы или возможности обращения в ICANN',
+                     'Только macOS; включите на вкладке подачи жалоб'),
+                item('Мониторинг сертификатов', cfg.get("ct") == "on",
+                     'Ищет похожие домены в публичных журналах сертификатов',
+                     'Включите на вкладке подачи жалоб и укажите ключевые слова бренда'),
+                item('Мониторинг буфера обмена', cfg.get("clipboard") == "on",
+                     'Обнаруживает подозрительную ссылку при копировании',
+                     'Включите на вкладке подачи жалоб; сохраняются только URL'),
             ]})
 
         if route == "/api/monitor":
@@ -588,7 +609,7 @@ class Handler(BaseHTTPRequestHandler):
 
         if route == "/api/submit-all":
             if not (STATE["browser_thread"] and STATE["browser_thread"].is_alive()):
-                return self._send(400, {"error": "no browser session open"})
+                return self._send(400, {"error": 'Нет открытого сеанса браузера'})
             STATE["submit"].set()
             return self._send(200, {"submitting": True})
 
@@ -610,10 +631,9 @@ class Handler(BaseHTTPRequestHandler):
 
         if route == "/api/detect-slots":
             if STATE["detect"]["running"]:
-                return self._send(400, {"error": "detection already running"})
+                return self._send(400, {"error": 'Определение профилей уже выполняется'})
             if STATE["browser_thread"] and STATE["browser_thread"].is_alive():
-                return self._send(400, {"error": "close the vendor browser session first — "
-                                                 "detection needs the same browser profile"})
+                return self._send(400, {"error": 'Сначала закройте браузер форм: для определения профилей нужен тот же профиль браузера'})
             threading.Thread(target=run_detection, daemon=True).start()
             return self._send(200, {"started": True})
 
@@ -651,10 +671,21 @@ class Handler(BaseHTTPRequestHandler):
                 STATE["stop"].set()
             return self._send(200, {"closed": True})
 
+        # Official domain protection
+        if route == "/api/report":
+            try:
+                ensure_report_allowed(
+                    (payload.get("url") or "").strip()
+                )
+            except ValueError as exc:
+                return self._send(400, {
+                    "error": str(exc)
+                })
+
         if route == "/api/report":
             url = (payload.get("url") or "").strip()
             if not url.lower().startswith(("http://", "https://")):
-                return self._send(400, {"error": "URL must start with http:// or https://"})
+                return self._send(400, {"error": 'URL должен начинаться с http:// или https://'})
             save_config({**load_config(), **payload.get("config", {})})
             cfg = load_config()      # re-read: active identity derives reporter_* + gmail slot
             apply_env(cfg)
@@ -671,7 +702,7 @@ class Handler(BaseHTTPRequestHandler):
                           "brand": info.get("brand") or info.get("brand_guess") or "",
                           "domain": info.get("domain") or "",
                           "comment": payload.get("comment") or
-                          f"Phishing site{' impersonating ' + info['brand'].title() if info.get('brand') else ''}. "
+                          f"Phishing site{' impersonating ' + BRAND_LABEL if info.get('brand') else ''}. "
                           f"Domain {info['domain']} registered {info.get('created') or 'recently'}. "
                           f"Harvests credentials from victims. Please block/blacklist."}
                 browser = start_browser(url, values, payload.get("site_ids"),

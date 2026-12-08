@@ -642,6 +642,9 @@ async def open_all(url, values, site_ids=None, headless=False,
 
 def run(url, values, site_ids=None, headless=False, stop_event=None,
         submit_event=None, on_result=None, learn=True):
+    from domain_guard import ensure_report_allowed
+    ensure_report_allowed(url)
+
     return asyncio.run(open_all(url, values, site_ids, headless, stop_event,
                                 submit_event, on_result, learn))
 
@@ -663,26 +666,26 @@ def selftest():
     assert not DONE_RE.search("Please complete the form below")
     assert not DONE_RE.search("Terms of Service. Categories submitted by users are reviewed."), \
         "boilerplate containing 'submitted' must not read as a confirmation"
-    # --- cross-brand transfer: what is learned on Telegram must not misfire on WhatsApp
-    tg = {"url": "https://www.tegexyy.top/", "domain": "tegexyy.top", "brand": "telegram",
+    # --- перенос рецепта между ресурсами одного бренда
+    tg = {"url": "https://goldapple-prize.invalid/", "domain": "goldapple-prize.invalid", "brand": "goldapple",
           "email": "me@x.com", "name": "Reporter", "comment": "Phishing site."}
-    wa = {"url": "https://fake-wa.xyz/login", "domain": "fake-wa.xyz", "brand": "whatsapp",
+    wa = {"url": "https://goldapple-sale.invalid/login", "domain": "goldapple-sale.invalid", "brand": "goldapple",
           "email": "me@x.com", "name": "Reporter", "comment": "Phishing site."}
 
-    assert tokenize("https://www.tegexyy.top/", tg) == "{{url}}"
-    got = tokenize("Fake Telegram login at tegexyy.top", tg)
+    assert tokenize("https://goldapple-prize.invalid/", tg) == "{{url}}"
+    got = tokenize("Fake GoldApple login at goldapple-prize.invalid", tg)
     assert got == "Fake {{brand}} login at {{domain}}", got
     out = detokenize(got, wa)
-    assert out == "Fake whatsapp login at fake-wa.xyz", out
-    assert "telegram" not in out.lower() and "tegexyy" not in out.lower(), \
+    assert out == "Fake goldapple login at goldapple-sale.invalid", out
+    assert "goldapple" in out.lower() and "prize.invalid" not in out.lower(), \
         "last target's brand/domain leaked into the next report"
     assert tokenize("x" * 130, tg) == "{{typed}}", "long unrecognised prose must not be stored raw"
     assert tokenize("Credential harvesting", tg) == "Credential harvesting", \
         "short generic answers stay usable"
 
     assert generalizes_as("Phishing", tg) == "threat"
-    assert generalizes_as("Telegram", tg) == "brand"
-    assert generalizes_as("tegexyy.top", tg) == "target"
+    assert generalizes_as("GoldApple", tg) == "brand"
+    assert generalizes_as("goldapple-prize.invalid", tg) == "target"
     assert generalizes_as("Financial services", tg) == "sticky"
     assert generalizes_as("This is not phishing", tg) == "sticky", "negatives are never a threat pick"
 
@@ -692,10 +695,10 @@ def selftest():
     RECIPES_DIR = tempfile.mkdtemp()
     try:
         save_recipe("t", [
-            {"act": "fill", "sel": "#u", "value": "https://www.tegexyy.top/"},
-            {"act": "fill", "sel": "#c", "value": "Fake Telegram login at tegexyy.top"},
+            {"act": "fill", "sel": "#u", "value": "https://goldapple-prize.invalid/"},
+            {"act": "fill", "sel": "#c", "value": "Fake GoldApple login at goldapple-prize.invalid"},
             {"act": "select", "sel": "#cat", "value": "ph", "text": "Phishing"},
-            {"act": "select", "sel": "#brand", "value": "tg", "text": "Telegram"},
+            {"act": "select", "sel": "#brand", "value": "ga", "text": "GoldApple"},
             {"act": "check", "sel": "#r1", "checked": True, "text": "Credential phishing"},
         ], tg)
         steps = load_recipe("t")
@@ -706,7 +709,7 @@ def selftest():
         assert by["#brand"]["gen"] == "brand", "brand dropdown must be re-picked, not replayed"
         assert by["#r1"]["gen"] == "threat"
         blob = json.dumps(steps).lower()
-        assert "telegram" not in blob and "tegexyy" not in blob, \
+        assert "goldapple" not in blob and "prize.invalid" not in blob, \
             "recipe still hard-codes the brand/domain it was learned on: " + blob
     finally:
         RECIPES_DIR = keep

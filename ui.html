@@ -88,7 +88,7 @@ details summary{cursor:pointer;color:var(--dim);font-size:12px;margin-bottom:8px
         <input type="checkbox" id="mon_on" onchange="saveMonitor()"> Проверять автоматически</label>
       <label style="display:flex;gap:6px;align-items:center;margin:0">каждые
         <input type="text" id="mon_min" value="15" style="width:52px" onchange="saveMonitor()"> мин.</label>
-      <label style="display:flex;gap:6px;align-items:center;margin:0" title="Fetches the page from your IP">
+      <label style="display:flex;gap:6px;align-items:center;margin:0" title="Открывает страницу с вашего IP-адреса">
         <input type="checkbox" id="mon_touch" onchange="saveMonitor()"> Включить получение страницы</label>
       <span id="mon_note" class="note"></span>
     </div>
@@ -126,15 +126,15 @@ details summary{cursor:pointer;color:var(--dim);font-size:12px;margin-bottom:8px
   <div class="card">
     <h2>Полученное сообщение</h2>
     <p class="note">Вставьте SMS или сообщение из чата. Инструмент извлечёт ссылки, включая
-      <code>hxxps</code>, <code>[.]</code> and <code>(dot)</code> — определяет имитируемый бренд и пропускает ранее обработанные ссылки.
+      <code>hxxps</code>, <code>[.]</code> и <code>(dot)</code> — определяет имитируемый бренд и пропускает ранее обработанные ссылки.
       <kbd>⌘</kbd>+<kbd>Enter</kbd> для запуска проверки.</p>
-    <textarea id="msg" class="paste" placeholder="Telegram Security Alert: a new device logged into your account. Verify within 24 hours or your account will be suspended: hxxps://tg-verify[.]icu/auth"></textarea>
+    <textarea id="msg" class="paste" placeholder="Золотое Яблоко: вы выиграли подарочный бьюти-бокс! Подтвердите получение подарка в течение 24 часов: hxxps://goldapple-prize[.]example/gift"></textarea>
     <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
       <button class="go" id="btn-scan">Найти ссылки</button>
-      <label style="display:flex;gap:6px;align-items:center;margin:0" title="Only known shorteners are ever fetched">
+      <label style="display:flex;gap:6px;align-items:center;margin:0" title="Открываются только известные сервисы сокращения ссылок">
         <input type="checkbox" id="expand" checked> Раскрывать сокращённые ссылки</label>
       <label style="display:flex;gap:6px;align-items:center;margin:0"
-        title="Reads your clipboard while on. Only URLs are kept.">
+        title="При включении читает буфер обмена. Сохраняются только URL.">
         <input type="checkbox" id="clipon" onchange="setClipboard(this.checked)"> Отслеживать буфер обмена</label>
       <label style="display:flex;gap:6px;align-items:center;margin:0">
         <input type="checkbox" id="notify_on" onchange="saveCT()"> Уведомления на рабочем столе</label>
@@ -205,7 +205,7 @@ details summary{cursor:pointer;color:var(--dim);font-size:12px;margin-bottom:8px
     <h2>Учётные записи отправителя</h2>
     <p class="note">Добавьте адреса отправителей. Переключаться между ними можно на вкладке подачи жалоб. Выбранный адрес используется в формах и поле <code>From:</code> черновиков жалоб и при создании писем в Gmail.</p>
     <p class="note">Ссылка Gmail выбирает учётную запись по <b>адресу</b>
-      (<code>authuser=</code>), so it works without you knowing any slot number. Leave
+      (<code>authuser=</code>), поэтому знать номер профиля необязательно. Оставьте
       <b>Профиль Gmail</b> пустым, если нет необходимости закреплять путь <code>/u/N/</code> — если указанный профиль отсутствует, Gmail переключится на
       <code>/u/0/</code> и может отправить письмо с другого адреса.</p>
     <div style="margin:6px 0 12px">
@@ -215,8 +215,8 @@ details summary{cursor:pointer;color:var(--dim);font-size:12px;margin-bottom:8px
     <div id="idlist"></div>
     <div class="row" style="margin-top:12px">
       <div><label>Добавить адрес</label><input id="new_email" type="email" placeholder="you+abuse@gmail.com"></div>
-      <div><label>Отображаемое имя</label><input id="new_name" type="text" placeholder="A concerned internet user"></div>
-      <div><label>Профиль Gmail (необязательно)</label><input id="new_gi" type="text" placeholder="auto"></div>
+      <div><label>Отображаемое имя</label><input id="new_name" type="text" placeholder="Неравнодушный пользователь Интернета"></div>
+      <div><label>Профиль Gmail (необязательно)</label><input id="new_gi" type="text" placeholder="Автоматически"></div>
       <div style="display:flex;align-items:flex-end"><button class="ghost" onclick="addIdentity()">Добавить учётную запись</button></div>
     </div>
   </div>
@@ -248,8 +248,7 @@ details summary{cursor:pointer;color:var(--dim);font-size:12px;margin-bottom:8px
   <div class="card">
     <h2>Ресурсы, на которые поданы жалобы</h2>
     <p class="note">Для каждого ресурса создаётся отдельная карточка дела: <code>reports/&lt;host&gt;/case.json</code>.
-      Timestamped proof of what went where — this is what ICANN wants 24h after the
-      registrar ignores you.</p>
+      Доказательства отправки жалоб с отметками времени используются для последующей эскалации в ICANN.</p>
     <div id="runs">Загрузка…</div>
   </div>
   <div class="card">
@@ -269,34 +268,34 @@ details summary{cursor:pointer;color:var(--dim);font-size:12px;margin-bottom:8px
 <script>
 // REACTOR_RU_WIRING
 const RU_WIRING = {
-  "Reporting address": "Адрес отправителя",
-  "vendor forms, complaint From:, Gmail compose": "Формы жалоб, адрес отправителя, Gmail",
+  "Адрес отправителя жалоб": "Адрес отправителя",
+  "Формы сервисов, адрес отправителя, черновики Gmail": "Формы жалоб, адрес отправителя, Gmail",
   "Settings → accounts": "Настройки → учётные записи",
-  "automatic blocklist submission": "Автоматическая отправка в сервис блокировки",
-  "no key needed, already working": "Ключ не требуется, интеграция работает",
-  "urlscan.io key": "Ключ urlscan.io",
-  "VirusTotal key": "Ключ VirusTotal",
-  "Google Safe Browsing key": "Ключ Google Safe Browsing",
-  "auto-submits a public scan, and community verdicts in status checks": "Публичное сканирование и проверка оценок сообщества",
-  "submits the URL, and engine counts in status checks": "Отправка URL и получение результатов проверок",
-  "tells you whether Chrome is warning victims yet": "Проверка предупреждений Google Chrome",
-  "sends the complaint emails automatically": "Автоматическая отправка жалоб по почте",
-  "Live monitor": "Мониторинг состояния",
-  "Local reporting channels": "Национальные каналы жалоб",
-  "Desktop notifications": "Уведомления рабочего стола",
-  "CT watch": "Мониторинг TLS-сертификатов",
-  "Clipboard watch": "Мониторинг буфера обмена",
-  "re-checks every open case on a timer": "Периодически проверяет открытые дела",
-  "adds your country's CERT, regulator and police channels": "Добавляет CERT, регулятора и правоохранительные органы",
-  "tells you when a site is blocked, taken down, or ICANN-ready": "Уведомляет о блокировке ресурса и возможности эскалации",
-  "spots lookalike domains from public certificate logs, before the SMS arrives": "Обнаруживает похожие домены по журналам сертификатов",
-  "spots a phishing link the moment you copy it": "Обнаруживает скопированные фишинговые ссылки",
-  "toggle it on below": "Включите ниже",
-  "pick your country in Settings": "Выберите страну в настройках",
-  "macOS only; toggle on the Report tab": "Только macOS; включается на вкладке жалоб",
-  "toggle on the Report tab and set the brands you get spoofed": "Включите на вкладке жалоб и укажите бренды",
-  "toggle on the Report tab; reads your clipboard, keeps only URLs": "Включите на вкладке жалоб; сохраняются только URL",
-  "optional — the Gmail/mail-app compose links do this by hand": "Необязательно — письма можно отправлять вручную"
+  "Автоматическая отправка в сервисы блокировки": "Автоматическая отправка в сервис блокировки",
+  "Ключ не требуется": "Ключ не требуется, интеграция работает",
+  "Ключ urlscan.io": "Ключ urlscan.io",
+  "Ключ VirusTotal": "Ключ VirusTotal",
+  "Ключ Google Safe Browsing": "Ключ Google Safe Browsing",
+  "Публичное сканирование и оценки сообщества при проверке статуса": "Публичное сканирование и проверка оценок сообщества",
+  "Отправка URL и результаты антивирусных проверок": "Отправка URL и получение результатов проверок",
+  "Проверяет наличие предупреждений Chrome": "Проверка предупреждений Google Chrome",
+  "Автоматическая отправка писем с жалобами": "Автоматическая отправка жалоб по почте",
+  "Мониторинг ресурсов": "Мониторинг состояния",
+  "Местные каналы реагирования": "Национальные каналы жалоб",
+  "Уведомления рабочего стола": "Уведомления рабочего стола",
+  "Мониторинг сертификатов": "Мониторинг TLS-сертификатов",
+  "Мониторинг буфера обмена": "Мониторинг буфера обмена",
+  "Периодически проверяет открытые дела": "Периодически проверяет открытые дела",
+  "Добавляет национальные каналы CERT, регуляторов и полиции": "Добавляет CERT, регулятора и правоохранительные органы",
+  "Сообщает о блокировке, прекращении работы или возможности обращения в ICANN": "Уведомляет о блокировке ресурса и возможности эскалации",
+  "Ищет похожие домены в публичных журналах сертификатов": "Обнаруживает похожие домены по журналам сертификатов",
+  "Обнаруживает подозрительную ссылку при копировании": "Обнаруживает скопированные фишинговые ссылки",
+  "Включите ниже": "Включите ниже",
+  "Выберите страну в настройках": "Выберите страну в настройках",
+  "Только macOS; включите на вкладке подачи жалоб": "Только macOS; включается на вкладке жалоб",
+  "Включите на вкладке подачи жалоб и укажите ключевые слова бренда": "Включите на вкладке жалоб и укажите бренды",
+  "Включите на вкладке подачи жалоб; сохраняются только URL": "Включите на вкладке жалоб; сохраняются только URL",
+  "Необязательно: можно использовать черновики Gmail или почтовой программы": "Необязательно — письма можно отправлять вручную"
 };
 const ruWiring = value => Object.prototype.hasOwnProperty.call(RU_WIRING, value) ? RU_WIRING[value] : value;
 
@@ -351,7 +350,7 @@ async function liveTick() {
     $('#freshness').innerHTML = age === null ? ''
       : `live · data ${age < 90 ? 'Только что' : Math.round(age/60) + ' мин. назад'}`;
     $('#mon_note').textContent = d.checking ? `checking ${d.checking}…`
-      : d.last_sweep ? `last sweep ${new Date(d.last_sweep).toLocaleTimeString()}`
+      : d.last_sweep ? `Последняя проверка ${new Date(d.last_sweep).toLocaleTimeString()}`
       : (d.on ? 'Ожидается первая проверка' : 'Отключено — для разовой проверки откройте историю.');
     $('#livebox').innerHTML = d.cases.length ? `<table>
       <tr><th>Ресурс</th><th>Состояние</th><th>Причина</th><th>Последняя проверка</th></tr>` +
@@ -393,8 +392,8 @@ function renderCountry(d) {
   $('#c_country').innerHTML = `<option value="">— не выбрано —</option>` +
     COUNTRIES.map(([code, name]) =>
       `<option value="${esc(code)}" ${code === cur ? 'selected' : ''}>${esc(name)}</option>`).join('');
-  const KIND = {email: 'emailed automatically', form: 'web form — you fill it',
-                hotline: 'phone — you call'};
+  const KIND = {email: 'Отправка по электронной почте', form: 'Веб-форма — заполните вручную',
+                hotline: 'Телефон — позвоните самостоятельно'};
   $('#chanlist').innerHTML = (d.channels && d.channels.length)
     ? `<table><tr><th>Канал</th><th>Способ</th><th>Когда</th><th>Причина</th></tr>` +
       d.channels.map(c => `<tr>
@@ -421,15 +420,15 @@ function renderIdentities(cfg) {
     `<option value="${n}" ${n === ACTIVE ? 'selected' : ''}>${esc(i.email)}${i.gmail_index === '' ? '' : ` — pinned /u/${i.gmail_index}/`}</option>`).join('');
   const smtpUser = cfg.smtp_user || '';
   $('#whonote').innerHTML = (smtpUser && smtpUser !== cfg.reporter_email)
-    ? `<span class="warn">SMTP is configured as ${esc(smtpUser)} — it will not match this From address. Use the compose links instead.</span>`
+    ? `<span class="warn">SMTP настроен для ${esc(smtpUser)}. Адрес отправителя не совпадает. Используйте ссылки на черновики.</span>`
     : 'Используется в формах жалоб, поле отправителя и черновиках Gmail.';
   const list = $('#idlist');
   if (list) list.innerHTML = `<table><tr><th>Адрес</th><th>Имя</th><th>Профиль Gmail</th><th>Активность</th><th></th></tr>` +
     IDS.map((i, n) => `<tr>
       <td><code>${esc(i.email)}</code></td><td class="note">${esc(ruWiring(i.name))}</td>
-      <td><input type="text" value="${i.gmail_index === '' ? '' : i.gmail_index}" placeholder="auto"
+      <td><input type="text" value="${i.gmail_index === '' ? '' : i.gmail_index}" placeholder="Автоматически"
             style="width:66px" onchange="setSlot(${n}, this.value)">
-          ${i.gmail_index === '' ? '<span class="ok note"> by address</span>'
+          ${i.gmail_index === '' ? '<span class="ok note"> по адресу</span>'
                                  : '<span class="warn note"> pinned</span>'}</td>
       <td>${n === ACTIVE ? '<span class="ok">Используется</span>' : `<button class="ghost" onclick="switchIdentity(${n})">Использовать</button>`}</td>
       <td>${IDS.length > 1 ? `<button class="ghost" onclick="removeIdentity(${n})">Удалить</button>` : ''}</td>
@@ -441,7 +440,7 @@ async function detectSlots() {
   const r = await fetch('/api/detect-slots', {method:'POST', body:'{}'});
   const d0 = await r.json();
   if (d0.error) { msg.innerHTML = `<span class="bad">${esc(d0.error)}</span>`; return; }
-  msg.innerHTML = 'a browser window is opening — sign in to your Google accounts there if asked';
+  msg.innerHTML = 'Открывается окно браузера. При необходимости войдите в аккаунты Google';
   const tick = async () => {
     const d = await (await fetch('/api/detect-status')).json();
     if (d.error) { msg.innerHTML = `<span class="bad">${esc(d.error)}</span>`; return; }
@@ -450,7 +449,7 @@ async function detectSlots() {
     renderIdentities(d.config);
     msg.innerHTML = d.result.length
       ? `<span class="ok">${d.result.map(x => `/u/${x.index}/ = ${esc(x.email)}`).join(' · ')}</span>
-         <span class="note">— wrong? just type over the number</span>`
+         <span class="note">— неверно? Введите нужный номер</span>`
       : `<span class="warn">${esc(d.status)}</span>`;
   };
   setTimeout(tick, 1500);
@@ -467,14 +466,14 @@ async function setSlot(n, v) {
   await pushIdentities();
 }
 async function removeIdentity(n) {
-  if (!confirm('Remove ' + IDS[n].email + '?')) return;
+  if (!confirm('Удалить ' + IDS[n].email + '?')) return;
   IDS.splice(n, 1);
   await pushIdentities(Math.min(ACTIVE, IDS.length - 1));
 }
 async function addIdentity() {
   const email = $('#new_email').value.trim();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { alert('Введите корректный адрес электронной почты'); return; }
-  IDS.push({email, name: $('#new_name').value.trim() || 'A concerned internet user',
+  IDS.push({email, name: $('#new_name').value.trim() || 'Неравнодушный пользователь Интернета',
             gmail_index: /^\d+$/.test($('#new_gi').value.trim()) ? parseInt($('#new_gi').value, 10) : ''});
   $('#new_email').value = $('#new_name').value = $('#new_gi').value = '';
   await pushIdentities(IDS.length - 1);
@@ -511,8 +510,7 @@ async function scanMessage() {
   $('#scanmsg').textContent = d.summary;
   const lures = (d.lures || []).map(l => `<span class="pill w">${esc(l)}</span>`).join('');
   if (!TARGETS.length) {
-    $('#targets').innerHTML = `<p class="note">No links found. Paste the raw message —
-      forwarding sometimes strips them.</p>${lures ? '<div class="lures">' + lures + '</div>' : ''}`;
+    $('#targets').innerHTML = `<p class="note">Ссылки не найдены. Вставьте исходный текст сообщения: при пересылке ссылки могут удаляться.</p>${lures ? '<div class="lures">' + lures + '</div>' : ''}`;
     return;
   }
   $('#targets').innerHTML = (lures ? `<div class="lures" style="margin-bottom:12px">${lures}</div>` : '') +
@@ -521,18 +519,18 @@ async function scanMessage() {
       <div style="flex:1">
         <h3>${esc(t.url)}</h3>
         <div>
-          ${t.brand ? `<span class="pill b">${esc(t.brand)}</span>` : '<span class="pill">brand unknown</span>'}
+          ${t.brand ? `<span class="pill b">${esc(t.brand)}</span>` : '<span class="pill">Бренд не определён</span>'}
           <span class="pill">${esc(t.domain)}</span>
-          ${t.already_reported ? '<span class="pill w">already reported</span>' : ''}
-          ${t.original ? `<span class="pill">was ${esc(t.original)}</span>` : ''}
+          ${t.already_reported ? '<span class="pill w">Жалоба уже подавалась</span>' : ''}
+          ${t.original ? `<span class="pill">Исходная ссылка: ${esc(t.original)}</span>` : ''}
         </div>
         ${t.note ? `<div class="note" style="margin-top:6px">${esc(t.note)}</div>` : ''}
       </div>
-      <button class="ghost" onclick="useTarget(${i})">Use as single target</button>
+      <button class="ghost" onclick="useTarget(${i})">Выбрать этот ресурс</button>
     </div>`).join('') +
     `<div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-      <button class="go" onclick="reportChecked()">Report all checked</button>
-      <span class="note">Blocklist APIs + complaint drafts for each. Vendor forms are one page at a time — use “Use as single target”.</span>
+      <button class="go" onclick="reportChecked()">Подать жалобы на выбранные ресурсы</button>
+      <span class="note">Для каждой ссылки используются сервисы блокировки и создаются черновики жалоб. Формы сервисов обрабатываются отдельно.</span>
     </div>
     <div id="batchout"></div>`;
 }
@@ -547,16 +545,16 @@ function useTarget(i) {
 
 async function reportChecked() {
   const picks = [...document.querySelectorAll('.tgt:checked')].map(c => TARGETS[+c.value]);
-  if (!picks.length) { alert('Nothing checked'); return; }
-  if (!confirm(`Send real abuse reports about ${picks.length} link(s)?\n\n` +
-      picks.map(p => p.url).join('\n') + '\n\nReports are permanent.')) return;
+  if (!picks.length) { alert('Не выбрано ни одной ссылки'); return; }
+  if (!confirm(`Отправить реальные жалобы на ${picks.length} ресурс(ов)?\n\n` +
+      picks.map(p => p.url).join('\n') + '\n\nОтправленные жалобы нельзя отменить из Reactor.')) return;
   const box = $('#batchout');
-  box.innerHTML = '<p class="note">reporting…</p>';
+  box.innerHTML = '<p class="note">Обработка жалоб…</p>';
   const d = await (await fetch('/api/report-batch', {method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify({targets: picks.map(p => ({url: p.url, brand: p.brand}))})})).json();
   box.innerHTML = `<div class="card" style="background:#0d1117;margin-top:12px">
-    <h2>Batch result</h2>
-    <table><tr><th>Link</th><th>Registrar</th><th>Blocklists</th><th>Drafts</th></tr>` +
+    <h2>Результаты пакетной обработки</h2>
+    <table><tr><th>Ссылка</th><th>Регистратор</th><th>Сервисы блокировки</th><th>Черновики</th></tr>` +
     d.results.map(r => r.error
       ? `<tr><td><code>${esc(r.url)}</code></td><td colspan="3" class="bad">${esc(r.error)}</td></tr>`
       : `<tr><td><code>${esc(r.host)}</code>${r.cloudflare ? ' <span class="pill w">Cloudflare</span>' : ''}</td>
@@ -570,11 +568,11 @@ async function reportChecked() {
 
 async function go(submit) {
   const url = $('#url').value.trim();
-  if (!/^https?:\/\//i.test(url)) { alert('URL must start with http:// or https://'); return; }
-  if (submit && !confirm('This sends real abuse reports about:\n\n' + url +
-      '\n\nReports are permanent and go to third parties. Continue?')) return;
+  if (!/^https?:\/\//i.test(url)) { alert('URL должен начинаться с http:// или https://'); return; }
+  if (submit && !confirm('Будут отправлены реальные жалобы на ресурс:\n\n' + url +
+      '\n\nЖалобы будут переданы сторонним организациям. Продолжить?')) return;
   $('#btn-go').disabled = $('#btn-preview').disabled = true;
-  $('#status').textContent = submit ? 'reporting…' : 'looking it up…';
+  $('#status').textContent = submit ? 'Обработка жалоб…' : 'Сбор информации…';
   try {
     const r = await fetch('/api/report', {method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({
@@ -585,7 +583,7 @@ async function go(submit) {
     const d = await r.json();
     if (d.error) { $('#out').innerHTML = `<div class="card bad">${esc(d.error)}</div>`; }
     else { render(d); if (d.browser && d.browser.started) pollBrowser(); }
-    $('#status').textContent = submit ? 'done' : 'preview only — nothing sent';
+    $('#status').textContent = submit ? 'done' : 'Предпросмотр — ничего не отправлено';
   } catch (e) { $('#status').textContent = 'error: ' + e; }
   $('#btn-go').disabled = $('#btn-preview').disabled = false;
 }
@@ -594,36 +592,35 @@ $('#btn-preview').onclick = () => go(false);
 
 function render(d) {
   const i = d.recon, fresh = i.created && i.created.slice(0,4) >= '2024';
-  let h = `<div class="card"><h2>Recon</h2><div class="kv">
-    <b>Domain</b><span><code>${esc(i.domain)}</code></span>
-    <b>Registered</b><span>${esc(i.created||'unknown')} ${fresh?'<span class="warn">— brand new, strong phishing signal</span>':''}</span>
-    <b>Registrar</b><span>${esc(i.registrar||'unknown')}</span>
-    <b>IPs</b><span>${esc((i.ips||[]).join(', '))}</span>
-    <b>Nameservers</b><span>${esc((i.ns||[]).join(', '))}</span>
-    <b>Network</b><span>${esc(i.network||'unknown')}${i.cloudflare?' <span class="warn">(Cloudflare fronts it — report to Cloudflare first, they reach the real host)</span>':''}</span>
-    <b>Abuse contacts</b><span>${esc([...(i.registrar_abuse||[]),...(i.ip_abuse||[])].join(', ')||'none published')}</span>
+  let h = `<div class="card"><h2>Сбор информации</h2><div class="kv">
+    <b>Домен</b><span><code>${esc(i.domain)}</code></span>
+    <b>Дата регистрации</b><span>${esc(i.created||'Неизвестно')} ${fresh?'<span class="warn">— недавно зарегистрированный домен, требуется проверка</span>':''}</span>
+    <b>Регистратор</b><span>${esc(i.registrar||'Неизвестно')}</span>
+    <b>IP-адреса</b><span>${esc((i.ips||[]).join(', '))}</span>
+    <b>DNS-серверы</b><span>${esc((i.ns||[]).join(', '))}</span>
+    <b>Сеть</b><span>${esc(i.network||'Неизвестно')}${i.cloudflare?' <span class="warn">(Ресурс использует Cloudflare. Жалобу можно направить в службу Cloudflare.)</span>':''}</span>
+    <b>Контакты для жалоб</b><span>${esc([...(i.registrar_abuse||[]),...(i.ip_abuse||[])].join(', ')||'Не опубликованы')}</span>
   </div></div>`;
 
-  if (d.apis.length) h += `<div class="card"><h2>Blocklist APIs</h2><table>
-    <tr><th>Service</th><th>Result</th><th>Response</th></tr>` + d.apis.map(a =>
+  if (d.apis.length) h += `<div class="card"><h2>API сервисов блокировки</h2><table>
+    <tr><th>Сервис</th><th>Результат</th><th>Ответ</th></tr>` + d.apis.map(a =>
     `<tr><td>${esc(a.name)}</td><td class="${a.status==='OK'?'ok':a.status==='SKIP'?'warn':'bad'}">${esc(a.status)}</td>
      <td class="note">${esc((a.detail||'').slice(0,180))}</td></tr>`).join('') + `</table></div>`;
 
-  if (d.emails.length) h += `<div class="card"><h2>Email complaints</h2>
-    <p class="note">This tool sends nothing. Each link opens a prefilled draft in your own
-      mail app — you read it and press Send there.</p>
+  if (d.emails.length) h += `<div class="card"><h2>Жалобы по электронной почте</h2>
+    <p class="note">Каждая ссылка открывает подготовленный черновик письма. Проверьте его и отправьте самостоятельно.</p>
     <button class="ghost" onclick='openAllGmail(${JSON.stringify(d.emails.map(e=>e.gmail))})'>
-      Open all ${d.emails.length} in Gmail</button>
+      Открыть все (${d.emails.length}) в Gmail</button>
     <button class="ghost" onclick='openAllMail(${JSON.stringify(d.emails.map(e=>e.mailto))})'>
-      Open all ${d.emails.length} in my mail app</button>
-    <table><tr><th>To</th><th>Who</th><th>Compose in</th><th>Saved copy</th></tr>` + d.emails.map(e =>
+      Открыть все (${d.emails.length}) в почтовой программе</button>
+    <table><tr><th>Получатель</th><th>Организация</th><th>Открыть в</th><th>Сохранённая копия</th></tr>` + d.emails.map(e =>
     `<tr><td><code>${esc(e.to)}</code></td><td>${esc(e.label)}</td>
-     <td><a href="${esc(e.mailto)}">Mail app</a> · <a href="${esc(e.gmail)}" target="_blank" rel="noopener noreferrer">Gmail</a></td>
+     <td><a href="${esc(e.mailto)}">Почтовая программа</a> · <a href="${esc(e.gmail)}" target="_blank" rel="noopener noreferrer">Gmail</a></td>
      <td class="note">${esc(e.file)}</td></tr>`).join('') + `</table></div>`;
 
   h += `<div id="browserbox"></div>`;
-  h += `<div class="card"><h2>Human-only forms</h2><table>` + d.manual.map(m =>
-    `<tr><td>${esc(m[0])}</td><td><a href="${esc(m[1])}" target="_blank" rel="noopener noreferrer">open</a></td></tr>`
+  h += `<div class="card"><h2>Формы для ручного заполнения</h2><table>` + d.manual.map(m =>
+    `<tr><td>${esc(m[0])}</td><td><a href="${esc(m[1])}" target="_blank" rel="noopener noreferrer">Открыть</a></td></tr>`
     ).join('') + `</table></div>`;
   $('#out').innerHTML = h;
 }
@@ -636,35 +633,33 @@ async function pollBrowser() {
       const cls = t.submitted ? 'ok' : t.status.startsWith('FAILED') ? 'bad'
                 : t.captcha ? 'warn' : 'ok';
       const gate = t.verified ? '<span class="ok">confirmed</span>'
-                 : t.submitted ? '<span class="warn">verify it</span>'
-                 : t.captcha ? '<span class="warn">CAPTCHA — you</span>'
-                 : t.can_autosubmit ? '<span class="ok">auto</span>'
-                 : '<span class="warn">manual</span>';
-      const learned = t.learned ? `<span class="ok">learned ${t.learned}</span>`
-                    : t.recipe_steps ? `<span class="note">knows ${t.recipe_steps}</span>` : '';
+                 : t.submitted ? '<span class="warn">Проверьте результат</span>'
+                 : t.captcha ? '<span class="warn">CAPTCHA — вручную</span>'
+                 : t.can_autosubmit ? '<span class="ok">Автоматически</span>'
+                 : '<span class="warn">Вручную</span>';
+      const learned = t.learned ? `<span class="ok">Сохранено действий: ${t.learned}</span>`
+                    : t.recipe_steps ? `<span class="note">Шагов в сценарии: ${t.recipe_steps}</span>` : '';
       return `<tr><td>${esc(t.name)}</td><td>${gate}</td>
-        <td class="${cls}">${esc(t.status)}${t.stage > 1 ? ` <span class="note">(stage ${t.stage})</span>` : ''}</td>
+        <td class="${cls}">${esc(t.status)}${t.stage > 1 ? ` <span class="note">(этап ${t.stage})</span>` : ''}</td>
         <td class="note">${esc((t.picked||[]).join('; ')) || '—'}</td>
         <td>${learned}</td>
         <td class="${(t.flags||[]).length ? 'warn' : 'note'}">${esc((t.flags||[]).join('; ')) || '—'}</td>
         <td class="note">${esc(t.note)}</td></tr>`;
     }).join('');
     box.innerHTML = `<div class="card">
-      <h2>Vendor tabs ${d.open ? '— open' : '— closed'}</h2>
-      <p class="note">Glance down the list. <b>Submit all</b> presses Submit on every
-        CAPTCHA-free tab. The CAPTCHA ones are yours — solve and submit them in the browser,
-        and whatever you click there is learned for next time.</p>
-      <table><tr><th>Сервис</th><th>Gate</th><th>Состояние</th><th>Choices made</th>
-        <th>Learned</th><th>Check these</th><th>What you still do</th></tr>${rows}</table>
-      ${d.open ? `<br><button class="go" onclick="submitAll()">Submit all (${d.ready} ready)</button>
-        <button class="ghost" onclick="closeBrowser()">Done — close browser</button>` : ''}
+      <h2>Формы сервисов ${d.open ? '— открыты' : '— закрыты'}</h2>
+      <p class="note">Проверьте список. Кнопка <b>Отправить все</b> отправляет формы без CAPTCHA. Формы с CAPTCHA необходимо заполнить и отправить вручную. Выполненные действия сохраняются для последующего использования.</p>
+      <table><tr><th>Сервис</th><th>Защита</th><th>Состояние</th><th>Выбранные параметры</th>
+        <th>Сохранённые действия</th><th>Требуется проверка</th><th>Оставшиеся действия</th></tr>${rows}</table>
+      ${d.open ? `<br><button class="go" onclick="submitAll()">Отправить все (готово: ${d.ready})</button>
+        <button class="ghost" onclick="closeBrowser()">Завершить и закрыть браузер</button>` : ''}
     </div>`;
     if (d.open) setTimeout(tick, 1500);
   };
   tick();
 }
 async function submitAll() {
-  if (!confirm('Press Submit on every CAPTCHA-free tab now?\n\nThese are real abuse reports and cannot be recalled.')) return;
+  if (!confirm('Отправить все формы без CAPTCHA?\n\nЭто реальные жалобы. Их нельзя отозвать через Reactor.')) return;
   await fetch('/api/submit-all', {method:'POST', body:'{}'});
 }
 function openAllGmail(links) {
@@ -685,7 +680,7 @@ async function saveCT() {
 }
 
 async function scanCT() {
-  $('#ct_note').textContent = 'querying certificate logs… (crt.sh can take a minute)';
+  $('#ct_note').textContent = 'Проверка журналов сертификатов… (crt.sh может отвечать около минуты)';
   const d = await (await fetch('/api/ct-scan', {method:'POST', body:'{}'})).json();
   renderCT(d.hits, d);
   $('#ct_note').textContent = `${d.new.length} new`;
@@ -695,8 +690,8 @@ function renderCT(hits, meta) {
   const errs = Object.entries(meta.errors || {});
   const searched = (meta.searched || []).join(', ');
   const head = [
-    meta.last_scan ? `<span class="note">last scan ${esc(new Date(meta.last_scan).toLocaleString())}</span>` : '',
-    searched ? `<span class="note"> · searched ${esc(searched)}</span>` : '',
+    meta.last_scan ? `<span class="note">Последнее сканирование: ${esc(new Date(meta.last_scan).toLocaleString())}</span>` : '',
+    searched ? `<span class="note"> · Поиск: ${esc(searched)}</span>` : '',
     errs.length ? `<div class="warn" style="margin-top:6px">couldn't search:
       ${errs.map(([k, v]) => `${esc(k)} — ${esc(v)}`).join('; ')}. That is a failed lookup,
       not a clean result.</div>` : ''
@@ -709,7 +704,7 @@ function renderCT(hits, meta) {
       <td>${esc(h.brand)}</td>
       <td class="note">${esc((h.why || []).join('; '))}</td>
       <td><button class="ghost" onclick="useCT('${esc(h.url)}','${esc(h.brand)}')">Report</button>
-          <button class="ghost" onclick="dropCT('${esc(h.domain)}')">Not phishing</button></td>
+          <button class="ghost" onclick="dropCT('${esc(h.domain)}')">Не фишинг</button></td>
     </tr>`).join('') + `</table>`
     : '<p class="note" style="margin-top:8px">Подозрительные домены не обнаружены. Одного упоминания бренда недостаточно для признания ресурса подозрительным.</p>');
 }
@@ -750,12 +745,12 @@ async function clipTick() {
     const chip = $('#clipchip');
     if (d.hit && d.hit.targets.length) {
       chip.innerHTML = `<div class="card" style="border-color:var(--acc)">
-        <h2>Link on your clipboard</h2>
+        <h2>Ссылка в буфере обмена</h2>
         ${d.hit.targets.map(t => `<div class="target">
           <div style="flex:1"><h3>${esc(t.url)}</h3>
             <div>${t.brand ? `<span class="pill b">${esc(t.brand)}</span>` : ''}
                  <span class="pill">${esc(t.domain)}</span></div></div>
-          <button class="go" onclick="grabClip('${esc(t.url)}','${esc(t.brand||'')}')">Use it</button>
+          <button class="go" onclick="grabClip('${esc(t.url)}','${esc(t.brand||'')}')">Использовать</button>
         </div>`).join('')}
         <button class="ghost" onclick="clearClip()">Dismiss</button></div>`;
     } else chip.innerHTML = '';
@@ -780,13 +775,13 @@ async function loadCampaigns() {
       ${g.brands.map(b => `<span class="pill b">${esc(b)}</span>`).join('')}
       ${g.registrars.map(r => `<span class="pill">${esc(r)}</span>`).join('')}
       <div class="note" style="margin-top:8px">${g.hosts.map(h => `<code>${esc(h)}</code>`).join(' · ')}</div>
-      <table style="margin-top:10px"><tr><th>Link</th><th>Evidence</th></tr>
+      <table style="margin-top:10px"><tr><th>Ссылка</th><th>Evidence</th></tr>
         ${g.links.map(l => `<tr><td class="note">${esc(l[0])} ↔ ${esc(l[1])}</td>
           <td class="note">${esc(l[2].join('; '))}</td></tr>`).join('')}</table>
-      <button class="ghost" style="margin-top:10px" onclick="showComplaint(${i})">Combined registrar complaint</button>
+      <button class="ghost" style="margin-top:10px" onclick="showComplaint(${i})">Объединённая жалоба регистратору</button>
       <pre id="camp-${i}" class="hide" style="white-space:pre-wrap;background:#0d1117;border:1px solid var(--line);border-radius:6px;padding:12px;font-size:12px;margin-top:10px"></pre>
     </div>`).join('')
-    : `<p class="note">No campaigns yet — ${d.cases} case(s) on file, none share distinctive infrastructure.</p>`;
+    : `<p class="note">Мошеннические кампании пока не обнаружены — ${d.cases} дел в системе, общая характерная инфраструктура не выявлена.</p>`;
   window.__CAMPS = d.groups;
 }
 function showComplaint(i) {
@@ -801,7 +796,7 @@ async function loadRecipes() {
     d.recipes.map(r => `<tr><td>${esc(r.name)}</td>
       <td class="${r.steps?'ok':'note'}">${r.steps || 'Пока нет данных'}</td>
       <td class="note">${r.updated ? esc(new Date(r.updated).toLocaleString()) : '—'}</td>
-      <td>${r.steps ? `<button class="ghost" onclick="forget('${r.id}')">Forget</button>` : ''}</td></tr>`).join('')
+      <td>${r.steps ? `<button class="ghost" onclick="forget('${r.id}')">Удалить сценарий</button>` : ''}</td></tr>`).join('')
     + `</table>`;
 }
 async function forget(id) {
@@ -817,16 +812,16 @@ async function loadRuns() {
     const LABEL = {suspended:['ok','Заблокирован регистратором'],
                    offline:['warn','Недоступен, но зарегистрирован'],
                    down:['ok','Работа прекращена'], blocked:['ok','Заблокирован / предупреждение'],
-                   'live-flagged':['warn','live, but flagged'], live:['bad','Доступен, без предупреждений'],
+                   'live-flagged':['warn','Доступен, но отмечен сервисами'], live:['bad','Доступен, без предупреждений'],
                    unknown:['note','not enough evidence']};
     const lab = LABEL[td.state] || (td.checked ? LABEL.unknown : null);
     const state = lab ? `<span class="${lab[0]}">${lab[1]}</span>` +
         (td.why ? ` <span class="note">— ${esc(td.why)}</span>` : '')
-      : '<span class="note">not checked</span>';
+      : '<span class="note">Не проверено</span>';
     const due = c.icann_eligible_at ? new Date(c.icann_eligible_at) : null;
     const icann = due ? (due < new Date()
-        ? '<span class="warn">ICANN complaint now allowed</span>'
-        : `<span class="note">ICANN after ${due.toLocaleString()}</span>`) : '';
+        ? '<span class="warn">Можно подать обращение в ICANN</span>'
+        : `<span class="note">Обращение в ICANN после ${due.toLocaleString()}</span>`) : '';
     return `<div class="card" style="background:#0d1117">
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
         <b><code>${esc(c.url || c.host)}</code></b>
@@ -834,22 +829,22 @@ async function loadRuns() {
       </div>
       <div class="kv" style="margin-top:10px">
         <b>Brand</b><span>${esc(c.brand || '—')}</span>
-        <b>Registrar</b><span>${esc(c.registrar || '—')}</span>
-        <b>Blocklist APIs</b><span>${c.apis_ok.length ? '<span class="ok">' + esc(c.apis_ok.join(', ')) + '</span>' : '<span class="note">none confirmed</span>'}</span>
-        <b>Vendor forms</b><span><span class="ok">${c.vendors_confirmed} confirmed</span> ·
+        <b>Регистратор</b><span>${esc(c.registrar || '—')}</span>
+        <b>API сервисов блокировки</b><span>${c.apis_ok.length ? '<span class="ok">' + esc(c.apis_ok.join(', ')) + '</span>' : '<span class="note">Нет подтверждений</span>'}</span>
+        <b>Формы сервисов</b><span><span class="ok">${c.vendors_confirmed} confirmed</span> ·
           <span class="warn">${c.vendors_clicked} clicked, unverified</span> ·
           <span class="note">${c.vendors_total} touched</span></span>
-        <b>Emails</b><span>${c.emails_sent} of ${c.emails_total} marked sent</span>
-        <b>Site status</b><span>${state} ${td.checked ? '<span class="note">— checked ' + esc(new Date(td.checked).toLocaleString()) + (td.status && td.status.length ? ', ' + esc(td.status.join(', ')) : '') + '</span>' : ''}</span>
+        <b>Emails</b><span>Отмечено отправленными: ${c.emails_sent} из ${c.emails_total}</span>
+        <b>Состояние ресурса</b><span>${state} ${td.checked ? '<span class="note">— checked ' + esc(new Date(td.checked).toLocaleString()) + (td.status && td.status.length ? ', ' + esc(td.status.join(', ')) : '') + '</span>' : ''}</span>
         <b>Follow-up</b><span>${icann}</span>
       </div>
       <div style="margin-top:12px">
-        <button class="ghost" onclick="recheck('${esc(c.host)}', false)">Check status</button>
+        <button class="ghost" onclick="recheck('${esc(c.host)}', false)">Проверить состояние</button>
         <button class="ghost" onclick="recheck('${esc(c.host)}', true)"
-          title="Fetches the page from your own IP">Check + fetch the page</button>
+          title="Открывает страницу с вашего IP-адреса">Проверить и открыть страницу</button>
         <button class="ghost" onclick="openCase('${esc(c.host)}')">Details</button>
-        <button class="ghost" onclick="escalation('${esc(c.host)}')">ICANN escalation</button>
-        <button class="ghost" onclick="makeBundle('${esc(c.host)}')">Evidence bundle</button>
+        <button class="ghost" onclick="escalation('${esc(c.host)}')">Эскалация в ICANN</button>
+        <button class="ghost" onclick="makeBundle('${esc(c.host)}')">Пакет доказательств</button>
       </div>
       <div id="case-${esc(c.host)}"></div>
     </div>`;
@@ -857,11 +852,11 @@ async function loadRuns() {
 }
 
 async function recheck(host, touch) {
-  if (touch && !confirm('This fetches the phishing page from YOUR IP address.\n\n' +
-      'Every other check avoids that. Only do it if you want to see what the page serves now.'))
+  if (touch && !confirm('Страница будет открыта с ВАШЕГО IP-адреса.\n\n' +
+      'Остальные проверки не открывают страницу напрямую. Продолжайте только при необходимости.'))
     return;
   const el = document.getElementById('case-' + host);
-  if (el) el.innerHTML = '<p class="note">checking registry, DNS, urlscan, VirusTotal…</p>';
+  if (el) el.innerHTML = '<p class="note">Проверка реестра, DNS, urlscan и VirusTotal…</p>';
   const r = await fetch('/api/recheck', {method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify({host, touch_site: !!touch})});
   const d = await r.json();
@@ -870,7 +865,7 @@ async function recheck(host, touch) {
 }
 
 const SIGNAL_NAMES = {registry:'Registry (RDAP)', dns:'DNS', urlscan:'urlscan.io',
-                      vt:'VirusTotal', http:'Direct fetch'};
+                      vt:'VirusTotal', http:'Прямое обращение к ресурсу'};
 
 function showSignals(host, chk) {
   const box = document.getElementById('case-' + host);
@@ -878,22 +873,22 @@ function showSignals(host, chk) {
   const rows = Object.entries(chk.signals).map(([k, v]) => {
     let extra = '';
     if (k === 'dns') extra = `${(v.ips||[]).join(', ')}<br><span class="note">ns: ${esc((v.ns||[]).join(', '))}</span>`
-      + (v.ns_changed ? ' <span class="warn">nameservers moved</span>' : '');
+      + (v.ns_changed ? ' <span class="warn">DNS-серверы изменились</span>' : '');
     if (k === 'registry') extra = esc((v.status||[]).join(', '));
     if (k === 'vt' && v.ok) extra = `<span class="${v.flagged?'ok':'warn'}">${v.malicious} malicious · ${v.suspicious} suspicious</span> <span class="note">of ${v.harmless + v.malicious + v.suspicious} engines</span>`;
-    if (k === 'urlscan' && v.report) extra = `<a href="${esc(v.report)}" target="_blank" rel="noopener noreferrer">scan report</a>`;
-    if (k === 'http') extra = `HTTP ${v.code}` + (v.cloudflare_warning ? ' <span class="ok">phishing interstitial</span>' : '');
+    if (k === 'urlscan' && v.report) extra = `<a href="${esc(v.report)}" target="_blank" rel="noopener noreferrer">Отчёт сканирования</a>`;
+    if (k === 'http') extra = `HTTP ${v.code}` + (v.cloudflare_warning ? ' <span class="ok">Предупреждение о фишинге</span>' : '');
     return `<tr><td>${SIGNAL_NAMES[k] || k}</td>
       <td class="${v.ok === false ? 'note' : ''}">${esc(v.note || '')}</td>
       <td class="note">${extra}</td></tr>`;
   }).join('');
   box.dataset.open = '1';
   box.innerHTML = `<div style="margin-top:14px">
-    <h2>Status signals</h2>
-    <p class="note">Nothing here contacts the phishing site${chk.touched_site ? ', except the direct fetch you asked for' : ' — the scammer never sees your IP'}.</p>
+    <h2>Признаки состояния</h2>
+    <p class="note">Эти проверки не обращаются к исследуемому сайту${chk.touched_site ? ', кроме запрошенного прямого открытия' : ' — без прямого обращения с вашего IP-адреса'}.</p>
     <table><tr><th>Source</th><th>Reading</th><th>Detail</th></tr>${rows}</table>
     <p class="note" style="margin-top:10px">Checked ${esc(new Date(chk.checked).toLocaleString())}.
-      <button class="ghost" onclick="openCase('${esc(host)}')">Full case details</button></p>
+      <button class="ghost" onclick="openCase('${esc(host)}')">Подробности дела</button></p>
   </div>`;
 }
 
@@ -914,7 +909,7 @@ async function openCase(host) {
        <td><label style="display:flex;gap:6px;align-items:center;margin:0">
          <input type="checkbox" ${e.sent?'checked':''}
            onchange="markSent('${esc(host)}','${esc(to)}',this.checked)"> sent</label></td>
-       <td>${e.mailto?`<a href="${esc(e.mailto)}">Mail app</a>`:''}
+       <td>${e.mailto?`<a href="${esc(e.mailto)}">Почтовая программа</a>`:''}
            ${e.gmail?` · <a href="${esc(e.gmail)}" target="_blank" rel="noopener noreferrer">Gmail</a>`:''}</td>
        <td class="note">${e.sent_ts ? esc(new Date(e.sent_ts).toLocaleString()) : ''}</td></tr>`).join('');
   box.dataset.open = '1';
@@ -923,39 +918,39 @@ async function openCase(host) {
        <td>${esc(k.state)}</td><td class="note">${esc(k.why)}</td></tr>`).join('');
   const ev = c.evidence || {};
   const evidence = (ev.screenshot || ev.report) ? `<h2>Evidence</h2>
-    <p class="note">Captured by urlscan.io, so you never loaded the page yourself.</p>
-    ${ev.screenshot ? `<img src="${esc(ev.screenshot)}" alt="page screenshot"
+    <p class="note">Снимок получен через urlscan.io, без прямого открытия страницы.</p>
+    ${ev.screenshot ? `<img src="${esc(ev.screenshot)}" alt="Скриншот страницы"
       style="max-width:420px;border:1px solid var(--line);border-radius:6px">` : ''}
-    ${ev.report ? `<p><a href="${esc(ev.report)}" target="_blank" rel="noopener noreferrer">full scan report</a></p>` : ''}` : '';
+    ${ev.report ? `<p><a href="${esc(ev.report)}" target="_blank" rel="noopener noreferrer">Полный отчёт сканирования</a></p>` : ''}` : '';
   box.innerHTML = `<div style="margin-top:14px">
     ${evidence}
-    ${timeline ? `<h2 style="margin-top:16px">Status over time</h2>
+    ${timeline ? `<h2 style="margin-top:16px">История состояния</h2>
       <table><tr><th>Checked</th><th>Состояние</th><th>Причина</th></tr>${timeline}</table>` : ''}
-    <h2 style="margin-top:16px">Vendor forms</h2>
-    <table><tr><th>Сервис</th><th>Result</th><th>Detail</th><th>Choices</th><th>Когда</th></tr>${vendors || '<tr><td class="note">none</td></tr>'}</table>
-    <h2 style="margin-top:16px">Email complaints</h2>
+    <h2 style="margin-top:16px">Формы сервисов</h2>
+    <table><tr><th>Сервис</th><th>Результат</th><th>Detail</th><th>Choices</th><th>Когда</th></tr>${vendors || '<tr><td class="note">Нет данных</td></tr>'}</table>
+    <h2 style="margin-top:16px">Жалобы по электронной почте</h2>
     <p class="note">Tick what you actually sent — the tool cannot know, and the ICANN
       follow-up needs the date.</p>
-    <table><tr><th>To</th><th>Who</th><th>Sent</th><th>Compose</th><th>Когда</th></tr>${emails || '<tr><td class="note">none</td></tr>'}</table>
+    <table><tr><th>Получатель</th><th>Организация</th><th>Sent</th><th>Compose</th><th>Когда</th></tr>${emails || '<tr><td class="note">Нет данных</td></tr>'}</table>
   </div>`;
 }
 
 async function makeBundle(host) {
   const box = document.getElementById('case-' + host);
   box.dataset.open = '1';
-  box.innerHTML = '<p class="note">building the bundle, fetching the capture…</p>';
+  box.innerHTML = '<p class="note">Формирование пакета доказательств…</p>';
   const d = await (await fetch('/api/bundle', {method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify({host})})).json();
   if (d.error) { box.innerHTML = `<p class="bad">${esc(d.error)}</p>`; return; }
   box.innerHTML = `<div style="margin-top:14px">
-    <h2>Evidence bundle</h2>
+    <h2>Пакет доказательств</h2>
     <p class="note">Everything this case knows, readable by someone who was not here —
       for a registrar, a bank, or a police report.</p>
     <p><a href="${esc(d.download)}" download><b>${esc(d.file)}</b></a></p>
     <table><tr><th>File</th></tr>${d.contents.map(f => `<tr><td><code>${esc(f)}</code></td></tr>`).join('')}</table>
     <p class="note">Saved at <code>${esc(d.path)}</code>. Open <code>report.html</code> and
       print to PDF if you need one document.</p>
-    <button class="ghost" onclick="openCase('${esc(host)}')">Back to case details</button>
+    <button class="ghost" onclick="openCase('${esc(host)}')">Вернуться к делу</button>
   </div>`;
 }
 
@@ -965,16 +960,16 @@ async function escalation(host) {
   const box = document.getElementById('case-' + host);
   box.dataset.open = '1';
   box.innerHTML = `<div style="margin-top:14px">
-    <h2>ICANN escalation</h2>
+    <h2>Эскалация в ICANN</h2>
     ${d.ready
       ? `<p class="ok">Ready to file. ICANN enforces the registrar's duty to act, so this
          only works because the registrar was contacted and did nothing.</p>
-         <p><a href="${esc(d.form)}" target="_blank" rel="noopener noreferrer">Open the ICANN abuse report form</a>
+         <p><a href="${esc(d.form)}" target="_blank" rel="noopener noreferrer">Открыть форму обращения в ICANN</a>
          — paste the text below into it.</p>`
-      : `<p class="warn">Not ready yet:</p><ul class="note">${d.blockers.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`}
+      : `<p class="warn">Пока не готово:</p><ul class="note">${d.blockers.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`}
     <pre style="white-space:pre-wrap;background:#0d1117;border:1px solid var(--line);border-radius:6px;padding:12px;font-size:12px">${esc(d.text)}</pre>
     <button class="ghost" onclick="navigator.clipboard.writeText(document.querySelector('#case-${esc(host)} pre').textContent)">Copy</button>
-    <button class="ghost" onclick="openCase('${esc(host)}')">Back to case details</button>
+    <button class="ghost" onclick="openCase('${esc(host)}')">Вернуться к делу</button>
   </div>`;
 }
 

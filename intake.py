@@ -37,30 +37,22 @@ SHORTENERS = {
 }
 
 # Words a spoofed message uses, mapped to the brand whose abuse desk should hear about it.
+from brand import BRAND_ID, BRAND_KEYWORDS, has_brand_hints
+
 BRAND_HINTS = {
-    "telegram": ["telegram", "t.me", "telegram support", "telegram security"],
-    "whatsapp": ["whatsapp", "whats app", "wa business", "whatsapp support"],
-    "apple": ["apple", "icloud", "apple id"],
-    "google": ["google", "gmail account"],
-    "microsoft": ["microsoft", "outlook", "office 365"],
-    "meta": ["meta", "facebook", "instagram", "fb support"],
-    "amazon": ["amazon", "prime delivery"],
-    "netflix": ["netflix"],
-    "paypal": ["paypal"],
-    "binance": ["binance"],
-    "coinbase": ["coinbase"],
+    BRAND_ID: list(BRAND_KEYWORDS),
 }
 
 # Phrases that mark the message as a scam - shown back so you can paste them into a report.
 LURES = [
-    (r"verif(y|ication)", "asks you to verify"),
-    (r"suspend|deactivat|blocked|locked", "threatens account suspension"),
-    (r"unusual (login|activity)|new device|logged in from", "fake security alert"),
-    (r"within \d+ ?(hours?|hrs?|minutes?|mins?)|immediately|urgent", "manufactured urgency"),
-    (r"click (the )?link|tap (the )?link|follow the link", "pushes a link"),
-    (r"one[- ]?time|otp|code|password|pin", "fishing for a code or password"),
-    (r"prize|reward|refund|claim|won", "bait offer"),
-    (r"deliver|parcel|package|customs|shipping", "fake delivery"),
+    (r"verif(y|ication)", 'Требование подтверждения'),
+    (r"suspend|deactivat|blocked|locked", 'Угроза блокировки аккаунта'),
+    (r"unusual (login|activity)|new device|logged in from", 'Поддельное предупреждение безопасности'),
+    (r"within \d+ ?(hours?|hrs?|minutes?|mins?)|immediately|urgent", 'Искусственная срочность'),
+    (r"click (the )?link|tap (the )?link|follow the link", 'Побуждение перейти по ссылке'),
+    (r"one[- ]?time|otp|code|password|pin", 'Запрос кода или пароля'),
+    (r"prize|reward|refund|claim|won", 'Приманка в виде предложения'),
+    (r"deliver|parcel|package|customs|shipping", 'Поддельная доставка'),
 ]
 
 
@@ -90,14 +82,9 @@ def extract_urls(text):
 
 
 def guess_brand(text, url=""):
-    hay = f"{text or ''} {url or ''}".lower()
-    best, best_at = None, len(hay) + 1
-    for brand, words in BRAND_HINTS.items():
-        for w in words:
-            at = hay.find(w)
-            if at >= 0 and at < best_at:
-                best, best_at = brand, at
-    return best
+    if has_brand_hints(text, url):
+        return BRAND_ID
+    return None
 
 
 def lures(text):
@@ -117,7 +104,7 @@ def expand(url, allow_touch=True):
     if not is_shortener(url):
         return url, ""
     if not allow_touch:
-        return url, "shortened link — expansion skipped"
+        return url, 'Сокращённая ссылка — раскрытие пропущено'
     st, _ = fs.http(url, method="HEAD")
     # fs.http follows redirects; on failure fall back to the original
     try:
@@ -126,7 +113,7 @@ def expand(url, allow_touch=True):
         with __import__("urllib.request", fromlist=["request"]).urlopen(req, timeout=20) as r:
             final = r.geturl()
         return final, (f"expanded from {urllib.parse.urlparse(url).hostname}"
-                       if final != url else "shortener did not redirect")
+                       if final != url else 'Сервис сокращения не выполнил перенаправление')
     except Exception as e:
         return url, f"could not expand ({type(e).__name__})"
 
@@ -152,20 +139,20 @@ def parse(text, known_hosts=(), allow_touch=True):
 
 
 def selftest():
-    sms = ("WhatsApp Security: Unusual login detected. Your account will be suspended "
-           "within 24 hours. Verify now: hxxps://wa-verify-login[.]top/auth?id=99 "
+    sms = ("GoldApple Security: Unusual login detected. Your account will be suspended "
+           "within 24 hours. Verify now: hxxps://goldapple-verify[.]top/auth?id=99 "
            "Do not share your OTP code.")
     got = extract_urls(sms)
-    assert got == ["https://wa-verify-login.top/auth?id=99"], got
-    assert guess_brand(sms) == "whatsapp"
+    assert got == ["https://goldapple-verify.top/auth?id=99"], got
+    assert guess_brand(sms) == BRAND_ID
     L = lures(sms)
-    for expect in ("threatens account suspension", "fake security alert",
-                   "manufactured urgency", "asks you to verify"):
+    for expect in ('Угроза блокировки аккаунта', 'Поддельное предупреждение безопасности',
+                   'Искусственная срочность', 'Требование подтверждения'):
         assert expect in L, (expect, L)
 
     # brand comes from the wording, because the domain is deliberately meaningless
-    tg = "Telegram: confirm your number at https://xk28fj.icu/login"
-    assert guess_brand(tg) == "telegram"
+    tg = "Золотое Яблоко: confirm your number at https://xk28fj.icu/login"
+    assert guess_brand(tg) == BRAND_ID
     assert extract_urls(tg) == ["https://xk28fj.icu/login"]
 
     # obfuscation styles
@@ -183,10 +170,10 @@ def selftest():
     # a plain phishing link is never fetched during expansion
     assert expand("https://evil.top/x", allow_touch=True) == ("https://evil.top/x", "")
 
-    p = parse(sms, known_hosts=["wa-verify-login.top"], allow_touch=False)
+    p = parse(sms, known_hosts=["goldapple-verify.top"], allow_touch=False)
     assert p["targets"][0]["already_reported"] is True
-    assert p["targets"][0]["brand"] == "whatsapp"
-    assert p["targets"][0]["domain"] == "wa-verify-login.top"
+    assert p["targets"][0]["brand"] == BRAND_ID
+    assert p["targets"][0]["domain"] == "goldapple-verify.top"
     print("intake selftest OK")
 
 
