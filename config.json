@@ -1,0 +1,42 @@
+{
+  "reporter_email": "you+abuse@example.com",
+  "reporter_name": "A concerned internet user",
+  "urlscan_key": "",
+  "vt_key": "",
+  "smtp_host": "",
+  "smtp_port": "587",
+  "smtp_user": "",
+  "smtp_pass": "",
+  "gsb_key": "",
+  "monitor": "off",
+  "monitor_minutes": "15",
+  "monitor_touch": "off",
+  "clipboard": "off",
+  "notify": "on",
+  "ct": "off",
+  "ct_minutes": "60",
+  "country": "",
+  "ct_keywords": "goldapple, gold-apple, золотое яблоко",
+  "identities": [
+    {
+      "email": "you+abuse@example.com",
+      "name": "A concerned internet user",
+      "gmail_index": ""
+    }
+  ],
+  "active": 0,
+  "legit_domains": [
+    "goldapple.ae",
+    "goldapple.by",
+    "goldapple.kz",
+    "goldapple.qa",
+    "goldapple.ru",
+    "goldapple.sa"
+  ],
+  "llm_provider": "sandbase",
+  "llm_api_url": "https://api.sandbase.ai/v1",
+  "llm_api_key": "КЛЮЧ_SANDBASE",
+  "llm_model": "deepseek/deepseek-v4.1-flash:free",
+  "llm_timeout": 45,
+  "llm_vision": "off"
+}
