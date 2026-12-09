@@ -181,6 +181,11 @@ def build(host, fetch_screenshot=True,
 
     investigation_files = {}
 
+    if investigation_id is None and host == "127.0.0.1":
+        investigation_id = (
+            case.get("investigation") or {}
+        ).get("investigation_id")
+
     if investigation_id is not None:
         from investigation_evidence import (
             validate_evidence_url,

@@ -182,3 +182,119 @@ def test_bundle_without_network(
 
     with zipfile.ZipFile(path) as archive:
         assert archive.testzip() is None
+
+
+@pytest.fixture
+def case_storage(prepared_case, monkeypatch):
+    import casefile
+
+    monkeypatch.setattr(
+        casefile, "REPORTS", bundle.REPORTS
+    )
+
+    return casefile
+
+
+def test_attach_investigation(case_storage):
+    case = case_storage.attach_investigation(
+        "127.0.0.1", ID
+    )
+
+    assert case["investigation"]["investigation_id"] == ID
+    assert case["investigation"]["url"] == URL
+    assert case["investigation"]["requires_review"] is True
+
+    saved = case_storage.load("127.0.0.1")
+
+    assert saved["investigation"] == case["investigation"]
+
+
+def test_attach_preserves_report_status(case_storage):
+    before = case_storage.load("127.0.0.1")
+
+    after = case_storage.attach_investigation(
+        "127.0.0.1", ID
+    )
+
+    for field in ("apis", "emails", "vendors"):
+        assert before[field] == after[field]
+
+    assert before.get("first_reported") == (
+        after.get("first_reported")
+    )
+
+
+def test_attach_wrong_url(case_storage):
+    case = case_storage.load("127.0.0.1")
+
+    case["url"] = (
+        "http://127.0.0.1:8765/login.html"
+    )
+
+    case_storage.save(case)
+
+    with pytest.raises(ValueError):
+        case_storage.attach_investigation(
+            "127.0.0.1", ID
+        )
+
+    assert "investigation" not in (
+        case_storage.load("127.0.0.1")
+    )
+
+
+def test_attach_unknown_investigation(case_storage):
+    with pytest.raises(ValueError):
+        case_storage.attach_investigation(
+            "127.0.0.1", "b" * 32
+        )
+
+
+def test_attach_does_not_create_case(case_storage):
+    from pathlib import Path
+
+    path = Path(
+        case_storage.case_path("127.0.0.1")
+    )
+
+    path.unlink()
+
+    with pytest.raises(ValueError):
+        case_storage.attach_investigation(
+            "127.0.0.1", ID
+        )
+
+    assert not path.exists()
+
+
+def test_attach_external_host_rejected(case_storage):
+    with pytest.raises(ValueError):
+        case_storage.attach_investigation(
+            "example.invalid", ID
+        )
+
+
+def test_bundle_uses_saved_investigation(case_storage):
+    case_storage.attach_investigation(
+        "127.0.0.1", ID
+    )
+
+    path, contents = bundle.build(
+        "127.0.0.1",
+        fetch_screenshot=False,
+    )
+
+    assert "investigation/manifest.json" in contents
+    assert "investigation/investigation.json" in contents
+
+    with zipfile.ZipFile(path) as archive:
+        assert archive.testzip() is None
+
+        case = json.loads(
+            archive.read("case.json")
+        )
+
+        assert (
+            case["investigation"]["investigation_id"]
+            == ID
+        )
