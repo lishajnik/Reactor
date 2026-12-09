@@ -136,3 +136,78 @@ def test_forbidden_url(url, monkeypatch, tmp_path):
 
     fetch.assert_not_called()
     runner.assert_not_called()
+
+
+@pytest.mark.parametrize("url", [
+    "http://127.0.0.1/",
+    "http://192.168.1.1/",
+    "http://10.0.0.1/",
+    "http://169.254.169.254/",
+    "http://[::1]/",
+])
+def test_public_private_address_blocked(
+    url,
+    monkeypatch,
+    tmp_path,
+):
+    import network_guard as ng
+
+    monkeypatch.setattr(
+        ng,
+        "resolve_addresses",
+        lambda host, port: [host],
+    )
+
+    runner = Mock()
+
+    monkeypatch.setattr(
+        ii.subprocess,
+        "run",
+        runner,
+    )
+
+    result = ii.investigate_isolated(
+        url,
+        output_dir=tmp_path,
+        public=True,
+    )
+
+    assert result["status"] == "failed"
+    assert result["fetch_mode"] == "public"
+    assert result["errors"][0]["stage"] == "fetch"
+
+    runner.assert_not_called()
+
+
+def test_public_fetch_failure(monkeypatch, tmp_path):
+    fetch = Mock(
+        side_effect=RuntimeError(
+            "HTTPS connection failed"
+        )
+    )
+
+    renderer = Mock()
+
+    monkeypatch.setattr(
+        ii,
+        "fetch_public",
+        fetch,
+    )
+
+    monkeypatch.setattr(
+        ii.subprocess,
+        "run",
+        renderer,
+    )
+
+    result = ii.investigate_isolated(
+        "https://example.invalid/",
+        output_dir=tmp_path,
+        public=True,
+    )
+
+    assert result["status"] == "failed"
+    assert result["fetch_mode"] == "public"
+
+    fetch.assert_called_once()
+    renderer.assert_not_called()

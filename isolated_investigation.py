@@ -1,3 +1,5 @@
+from public_fetch import fetch_public
+from network_guard import parse_network_url
 """Получение и изолированный анализ HTML."""
 
 import argparse
@@ -20,8 +22,15 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
-def investigate_isolated(url, output_dir="artifacts"):
-    validate_fixture_url(url)
+def investigate_isolated(
+    url,
+    output_dir="artifacts",
+    public=False,
+):
+    if public:
+        parse_network_url(url)
+    else:
+        validate_fixture_url(url)
 
     limits = InvestigationLimits()
     investigation_id = uuid4().hex
@@ -45,16 +54,22 @@ def investigate_isolated(url, output_dir="artifacts"):
         "errors": [],
         "requires_review": True,
         "isolation": "bubblewrap",
+        "fetch_mode": "public" if public else "fixture",
+        "connected_ip": None,
     }
 
     stage = "fetch"
 
     try:
-        fetched = fetch_fixture(url, limits=limits)
+        if public:
+            fetched = fetch_public(url, limits=limits)
+        else:
+            fetched = fetch_fixture(url, limits=limits)
 
         result["final_url"] = fetched["final_url"]
         result["http_status"] = fetched["http_status"]
         result["redirects"] = fetched["redirects"]
+        result["connected_ip"] = fetched.get("connected_ip")
 
         stage = "render"
 
@@ -165,11 +180,18 @@ def main():
         default="artifacts",
     )
 
+    parser.add_argument(
+        "--public",
+        action="store_true",
+        help="Разрешить получение публичной HTML-страницы",
+    )
+
     args = parser.parse_args()
 
     result = investigate_isolated(
         args.url,
         args.output,
+        public=args.public,
     )
 
     print(json.dumps(

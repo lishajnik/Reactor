@@ -84,6 +84,7 @@ def run_investigation(url, output_dir="artifacts"):
 def run_isolated_investigation(
     url,
     output_dir="artifacts",
+    public=False,
 ):
     """Запускает исследование в изолированном режиме."""
 
@@ -94,6 +95,9 @@ def run_isolated_investigation(
         "--output",
         str(output_dir),
     ]
+
+    if public:
+        command.append("--public")
 
     return run_limited(
         command,
