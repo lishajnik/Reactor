@@ -51,9 +51,39 @@ def run_limited(command, timeout=90):
         except ProcessLookupError:
             pass
 
-        stdout, stderr = process.communicate(
-            timeout=5
-        )
+        try:
+            stdout, stderr = process.communicate(
+                timeout=2
+            )
+
+        except subprocess.TimeoutExpired as exc:
+            stdout = exc.output or ""
+            stderr = exc.stderr or ""
+
+            if isinstance(stdout, bytes):
+                stdout = stdout.decode(
+                    "utf-8", errors="replace"
+                )
+
+            if isinstance(stderr, bytes):
+                stderr = stderr.decode(
+                    "utf-8", errors="replace"
+                )
+
+            for stream in (
+                process.stdout,
+                process.stderr,
+            ):
+                if stream is not None:
+                    stream.close()
+
+            try:
+                process.wait(timeout=1)
+            except subprocess.TimeoutExpired:
+                stderr += (
+                    "\nНе удалось подтвердить "
+                    "завершение процесса"
+                )
 
         return {
             "status": "timeout",

@@ -31,7 +31,16 @@ cp -a .playwright-driver "$SANDBOX_DIR/"
 
 bwrap \
     --ro-bind /usr /usr \
-    --ro-bind /etc /etc \
+    --dir /etc \
+    --ro-bind-try /etc/fonts /etc/fonts \
+    --ro-bind-try /etc/chromium /etc/chromium \
+    --ro-bind-try /etc/chromium.d /etc/chromium.d \
+    --ro-bind-try /etc/alternatives /etc/alternatives \
+    --ro-bind-try /etc/ld.so.cache /etc/ld.so.cache \
+    --ro-bind-try /etc/nsswitch.conf /etc/nsswitch.conf \
+    --ro-bind-try /etc/passwd /etc/passwd \
+    --ro-bind-try /etc/group /etc/group \
+    --ro-bind-try /etc/localtime /etc/localtime \
     --symlink usr/lib /lib \
     --symlink usr/lib64 /lib64 \
     --symlink usr/bin /bin \

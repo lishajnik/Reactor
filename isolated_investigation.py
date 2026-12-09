@@ -13,6 +13,7 @@ from uuid import uuid4
 
 from safe_fetch import fetch_fixture, validate_fixture_url
 from investigation_limits import InvestigationLimits
+from evidence_storage import atomic_write_text
 
 
 ROOT = Path(__file__).resolve().parent
@@ -36,7 +37,11 @@ def investigate_isolated(
     investigation_id = uuid4().hex
 
     output = Path(output_dir).resolve() / investigation_id
-    output.mkdir(parents=True, exist_ok=False)
+    output.mkdir(
+        mode=0o700,
+        parents=True,
+        exist_ok=False,
+    )
 
     result = {
         "schema_version": 2,
@@ -158,18 +163,18 @@ def investigate_isolated(
     result["limits"] = limits.snapshot()
     result["finished_at"] = now()
 
-    (output / "investigation.json").write_text(
+    atomic_write_text(
+        output / "page.txt",
+        result["text"],
+    )
+
+    atomic_write_text(
+        output / "investigation.json",
         json.dumps(
             result,
             ensure_ascii=False,
             indent=4,
         ),
-        encoding="utf-8",
-    )
-
-    (output / "page.txt").write_text(
-        result["text"],
-        encoding="utf-8",
     )
 
     return result
