@@ -79,3 +79,23 @@ def run_investigation(url, output_dir="artifacts"):
         command,
         timeout=MAX_INVESTIGATION_SECONDS,
     )
+
+
+def run_isolated_investigation(
+    url,
+    output_dir="artifacts",
+):
+    """Запускает исследование в изолированном режиме."""
+
+    command = [
+        sys.executable,
+        str(ROOT / "isolated_investigation.py"),
+        url,
+        "--output",
+        str(output_dir),
+    ]
+
+    return run_limited(
+        command,
+        timeout=MAX_INVESTIGATION_SECONDS,
+    )

@@ -1,0 +1,185 @@
+"""Получение и изолированный анализ HTML."""
+
+import argparse
+import json
+import subprocess
+import tempfile
+
+from datetime import datetime, timezone
+from pathlib import Path
+from uuid import uuid4
+
+from safe_fetch import fetch_fixture, validate_fixture_url
+from investigation_limits import InvestigationLimits
+
+
+ROOT = Path(__file__).resolve().parent
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def investigate_isolated(url, output_dir="artifacts"):
+    validate_fixture_url(url)
+
+    limits = InvestigationLimits()
+    investigation_id = uuid4().hex
+
+    output = Path(output_dir).resolve() / investigation_id
+    output.mkdir(parents=True, exist_ok=False)
+
+    result = {
+        "schema_version": 2,
+        "investigation_id": investigation_id,
+        "url": url,
+        "final_url": None,
+        "status": "running",
+        "started_at": now(),
+        "finished_at": None,
+        "description": "",
+        "title": "",
+        "text": "",
+        "screenshots": [],
+        "redirects": [],
+        "errors": [],
+        "requires_review": True,
+        "isolation": "bubblewrap",
+    }
+
+    stage = "fetch"
+
+    try:
+        fetched = fetch_fixture(url, limits=limits)
+
+        result["final_url"] = fetched["final_url"]
+        result["http_status"] = fetched["http_status"]
+        result["redirects"] = fetched["redirects"]
+
+        stage = "render"
+
+        with tempfile.TemporaryDirectory(
+            prefix="reactor-"
+        ) as directory:
+
+            input_path = Path(directory) / "input.json"
+
+            input_path.write_text(
+                json.dumps(
+                    fetched,
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+
+            subprocess.run(
+                [
+                    str(ROOT / "scripts/render_isolated.sh"),
+                    str(input_path),
+                    str(output),
+                ],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                timeout=limits.remaining_ms(90000) / 1000,
+                check=True,
+            )
+
+        rendered = json.loads(
+            (output / "render_result.json")
+            .read_text(encoding="utf-8")
+        )
+
+        limits.check_time()
+
+        if rendered["status"] != "completed":
+            raise RuntimeError(
+                "Изолированный анализ не завершён"
+            )
+
+        if not 3 <= len(rendered["screenshots"]) <= 6:
+            raise RuntimeError(
+                "Недопустимое количество скриншотов"
+            )
+
+        allowed_fields = (
+            "title",
+            "text",
+            "screenshots",
+            "forms",
+            "standalone_fields",
+            "requested_data",
+            "external_domains",
+            "payment_widgets",
+            "field_count",
+            "network_statistics",
+        )
+
+        for field in allowed_fields:
+            if field in rendered:
+                result[field] = rendered[field]
+
+        result["status"] = "completed"
+
+    except subprocess.TimeoutExpired:
+        result["status"] = "failed"
+        result["errors"].append({
+            "stage": stage,
+            "message": "Превышен лимит времени",
+        })
+
+    except Exception as exc:
+        result["status"] = "failed"
+        result["errors"].append({
+            "stage": stage,
+            "message": str(exc),
+        })
+
+    result["pages_visited"] = limits.pages_visited
+    result["limits"] = limits.snapshot()
+    result["finished_at"] = now()
+
+    (output / "investigation.json").write_text(
+        json.dumps(
+            result,
+            ensure_ascii=False,
+            indent=4,
+        ),
+        encoding="utf-8",
+    )
+
+    (output / "page.txt").write_text(
+        result["text"],
+        encoding="utf-8",
+    )
+
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument("url")
+    parser.add_argument(
+        "--output",
+        default="artifacts",
+    )
+
+    args = parser.parse_args()
+
+    result = investigate_isolated(
+        args.url,
+        args.output,
+    )
+
+    print(json.dumps(
+        result,
+        ensure_ascii=False,
+        indent=4,
+    ))
+
+    return 0 if result["status"] == "completed" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

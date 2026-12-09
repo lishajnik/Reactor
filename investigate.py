@@ -1,4 +1,8 @@
+from safe_fetch import fetch_fixture, validate_fixture_url
+from offline_renderer import install_offline_routes
 import argparse
+from investigation_limits import InvestigationLimits
+from page_analysis import collect_page_data
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -18,27 +22,12 @@ TEST_PATHS = {
     "/giveaway.html",
     "/card.html",
     "/login.html",
+    "/evidence.html",
 }
 
 
 def validate_url(url):
-    """На этапе прототипа разрешены только тестовые заглушки."""
-
-    parsed = urlsplit(url)
-
-    if (
-        parsed.scheme != "http"
-        or parsed.netloc != "127.0.0.1:8765"
-        or parsed.path not in TEST_PATHS
-        or parsed.query
-        or parsed.fragment
-    ):
-        raise ValueError(
-            "Прототип поддерживает только локальные "
-            "тестовые страницы Reactor."
-        )
-
-    return url
+    return validate_fixture_url(url)
 
 
 def now():
@@ -50,19 +39,35 @@ def investigate(url, output_dir="artifacts"):
 
     validate_url(url)
 
+    limits = InvestigationLimits()
+
+    def remaining_timeout(limit=15000):
+        return limits.remaining_ms(limit)
+
     investigation_id = uuid4().hex
 
     output = Path(output_dir) / investigation_id
     output.mkdir(parents=True, exist_ok=False)
 
     result = {
-        "schema_version": 1,
+        "schema_version": 2,
         "investigation_id": investigation_id,
         "url": url,
         "status": "running",
         "started_at": now(),
         "finished_at": None,
         "description": "",
+        "final_url": None,
+        "redirects": [],
+        "http_status": None,
+        "forms": [],
+        "standalone_fields": [],
+        "requested_data": [],
+        "external_domains": [],
+        "payment_widgets": [],
+        "field_count": 0,
+        "pages_visited": 0,
+        "requires_review": True,
         "title": "",
         "text": "",
         "screenshots": [],
@@ -99,10 +104,16 @@ def investigate(url, output_dir="artifacts"):
                 executable_path='/usr/bin/chromium',
                 headless=True,
                 chromium_sandbox=True,
+                timeout=remaining_timeout(20000),
             )
 
             try:
                 for name, profile in profiles.items():
+                    remaining_timeout()
+
+                    if result["pages_visited"] >= 10:
+                        break
+
                     context = browser.new_context(
                         **profile,
                         accept_downloads=False,
@@ -111,15 +122,55 @@ def investigate(url, output_dir="artifacts"):
                     )
 
                     try:
-                        context.route("**/*", restrict_request)
+                        fetched = fetch_fixture(url, limits=limits)
+                        route_stats = install_offline_routes(
+                            context, fetched
+                        )
+                        result["pages_visited"] = (
+                            limits.pages_visited
+                        )
 
                         page = context.new_page()
 
-                        response = page.goto(
-                            url,
-                            wait_until="domcontentloaded",
-                            timeout=15000,
+                        page.set_default_timeout(
+                            remaining_timeout(5000)
                         )
+
+                        page.on(
+                            "dialog",
+                            lambda dialog: dialog.dismiss()
+                        )
+
+                        redirect_chain = []
+
+                        def record_response(resp):
+                            if (
+                                resp.request.is_navigation_request()
+                                and 300 <= resp.status < 400
+                            ):
+                                redirect_chain.append({
+                                    "url": resp.url,
+                                    "status": resp.status,
+                                    "location": resp.headers.get(
+                                        "location", ""
+                                    ),
+                                })
+
+                        page.on("response", record_response)
+
+
+                        response = page.goto(fetched["final_url"],
+                            wait_until="domcontentloaded",
+                            timeout=remaining_timeout(15000),
+                        )
+
+                        if name == "desktop":
+                            result["final_url"] = fetched["final_url"]
+                            result["redirects"] = fetched["redirects"]
+                            result["http_status"] = (
+                                response.status
+                                if response else None
+                            )
 
                         if response is None or response.status >= 400:
                             raise RuntimeError(
@@ -131,7 +182,7 @@ def investigate(url, output_dir="artifacts"):
                         page.screenshot(
                             path=str(screenshot_path),
                             full_page=True,
-                            timeout=15000,
+                            timeout=remaining_timeout(15000),
                         )
 
                         result["screenshots"].append({
@@ -144,8 +195,63 @@ def investigate(url, output_dir="artifacts"):
                             result["title"] = page.title()
                             result["text"] = (
                                 page.locator("body")
-                                .inner_text(timeout=5000)[:50000]
+                                .inner_text(timeout=remaining_timeout(5000))[:50000]
                             )
+
+                            result.update(
+                                collect_page_data(page)
+                            )
+
+                            remaining_timeout()
+
+                            # Дополнительный снимок первого экрана.
+                            viewport_path = output / "viewport.png"
+
+                            page.screenshot(
+                                path=str(viewport_path),
+                                full_page=False,
+                                timeout=remaining_timeout(),
+                            )
+
+                            result["screenshots"].append({
+                                "type": "viewport",
+                                "path": viewport_path.name,
+                                "viewport": profile["viewport"],
+                            })
+
+                            # До трёх дополнительных снимков форм.
+                            forms = page.locator("form")
+
+                            for index in range(
+                                min(forms.count(), 3)
+                            ):
+                                form = forms.nth(index)
+
+                                if not form.is_visible():
+                                    continue
+
+                                form_path = (
+                                    output
+                                    / f"form_{index + 1}.png"
+                                )
+
+                                try:
+                                    form.screenshot(
+                                        path=str(form_path),
+                                        timeout=remaining_timeout(5000),
+                                    )
+
+                                    result["screenshots"].append({
+                                        "type": "form",
+                                        "path": form_path.name,
+                                        "form_index": index,
+                                    })
+
+                                except Exception as exc:
+                                    result["errors"].append({
+                                        "stage": "form_screenshot",
+                                        "message": str(exc),
+                                    })
 
                     except Exception as exc:
                         result["errors"].append({
@@ -165,13 +271,24 @@ def investigate(url, output_dir="artifacts"):
             "message": str(exc),
         })
 
-    if len(result["screenshots"]) == 2 and result["text"]:
+    screenshot_types = {
+        screenshot["type"]
+        for screenshot in result["screenshots"]
+    }
+
+    if (
+        {"desktop", "mobile", "viewport"}
+        <= screenshot_types
+        and result["text"]
+        and not result["errors"]
+    ):
         result["status"] = "completed"
     elif result["screenshots"]:
         result["status"] = "partial"
     else:
         result["status"] = "failed"
 
+    result["limits"] = limits.snapshot()
     result["finished_at"] = now()
 
     (output / "page.txt").write_text(
