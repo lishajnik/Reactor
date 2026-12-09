@@ -396,6 +396,31 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(data)
             return
 
+        if route == "/api/investigation-history":
+            return self._send(200, {
+                "investigations":
+                    investigation_api.list_investigations()
+            })
+
+        if route.startswith("/api/investigation-result/"):
+            parts = route.split("/")
+
+            if len(parts) != 4:
+                return self._send(404, {
+                    "error": "Исследование не найдено"
+                })
+
+            result = investigation_api.read_investigation(
+                parts[3]
+            )
+
+            if result is None:
+                return self._send(404, {
+                    "error": "Исследование не найдено"
+                })
+
+            return self._send(200, result)
+
         if route == "/api/investigation-status":
             return self._send(
                 200,

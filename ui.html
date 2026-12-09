@@ -160,7 +160,15 @@ details summary{cursor:pointer;color:var(--dim);font-size:12px;margin-bottom:8px
       </div>
       <div>
         <label>Дополнительное описание для жалоб (необязательно)</label>
-        <input id="comment" type="text" placeholder="Формируется автоматически, если поле пустое">
+        <textarea id="comment"
+          rows="5"
+          style="width:100%;resize:vertical"
+          placeholder="Описание ресурса. Проверьте и при необходимости отредактируйте его."></textarea>
+        <p class="note">
+          Автоматически сформированное описание
+          является черновиком и требует проверки
+          специалистом.
+        </p>
       </div>
     </div>
   </div>
@@ -275,6 +283,30 @@ details summary{cursor:pointer;color:var(--dim);font-size:12px;margin-bottom:8px
 <!-- ------------------------------------------------------------ HISTORY -->
 <section id="tab-history" class="hide">
   <div class="card">
+    <h2>История исследований</h2>
+
+    <p class="note">
+      Результаты исследования сохраняются локально.
+      Исследование не означает отправку жалобы
+      или подтверждение мошенничества.
+    </p>
+
+    <button class="ghost"
+            onclick="loadInvestigationHistory()">
+      Обновить список
+    </button>
+
+    <div id="investigation-history"
+         style="margin-top:12px">
+      Загрузка…
+    </div>
+
+    <div id="history-investigation-details"
+         style="margin-top:12px">
+    </div>
+  </div>
+
+  <div class="card">
     <h2>Ресурсы, на которые поданы жалобы</h2>
     <p class="note">Для каждого ресурса создаётся отдельная карточка дела: <code>reports/&lt;host&gt;/case.json</code>.
       Доказательства отправки жалоб с отметками времени используются для последующей эскалации в ICANN.</p>
@@ -338,7 +370,7 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
   ['report','settings','history'].forEach(t =>
     $('#tab-' + t).classList.toggle('hide', t !== b.dataset.tab));
-  if (b.dataset.tab === 'history') { loadRuns(); loadRecipes(); loadCampaigns(); }
+  if (b.dataset.tab === 'history') { loadRuns(); loadRecipes(); loadCampaigns(); loadInvestigationHistory(); }
   if (b.dataset.tab === 'settings') loadWiring();
 });
 
@@ -606,6 +638,7 @@ async function startInvestigation() {
   }
 
   button.disabled = true;
+  $('#url').readOnly = true;
   results.replaceChildren();
 
   status.textContent = 'Запуск исследования…';
@@ -622,6 +655,7 @@ async function startInvestigation() {
     if (!response.ok) {
       status.textContent = data.error || 'Ошибка запуска';
       button.disabled = false;
+      $('#url').readOnly = false;
       return;
     }
 
@@ -630,6 +664,7 @@ async function startInvestigation() {
   } catch (error) {
     status.textContent = 'Ошибка соединения с Reactor';
     button.disabled = false;
+      $('#url').readOnly = false;
   }
 }
 
@@ -670,7 +705,31 @@ async function pollInvestigation() {
     }
 
     if (data.result) {
+      if (data.result.url !== $('#url').value.trim()) {
+        status.textContent =
+          'Адрес изменился. Проведите исследование заново.';
+
+        $('#btn-investigate').disabled = false;
+        $('#url').readOnly = false;
+        return;
+      }
+
       renderInvestigation(data.result);
+
+      const description =
+        data.result.description_ru ||
+        data.result.description ||
+        '';
+
+      if (description && !$('#comment').value.trim()) {
+        $('#comment').value = description;
+      }
+
+      if (data.result.status === 'completed' ||
+          data.result.status === 'partial') {
+        $('#btn-investigate').textContent =
+          'Собрать заново';
+      }
     }
 
   } catch (error) {
@@ -678,6 +737,7 @@ async function pollInvestigation() {
   }
 
   $('#btn-investigate').disabled = false;
+  $('#url').readOnly = false;
 }
 
 
@@ -695,8 +755,11 @@ const INVESTIGATION_FIELD_LABELS = {
   other: 'Другие данные'
 };
 
-function renderInvestigation(result) {
-  const root = $('#investigation-results');
+function renderInvestigation(
+  result,
+  container = '#investigation-results'
+) {
+  const root = $(container);
 
   root.replaceChildren();
 
@@ -798,6 +861,16 @@ function renderInvestigation(result) {
 }
 
 $('#btn-investigate').onclick = startInvestigation;
+
+$('#url').addEventListener('input', () => {
+  $('#btn-investigate').textContent =
+    'Исследовать ресурс';
+
+  $('#investigation-results').replaceChildren();
+
+  $('#investigation-status').textContent =
+    'Для нового URL необходимо провести исследование';
+});
 
 
 async function go(submit) {
@@ -1037,6 +1110,132 @@ async function forget(id) {
   await fetch('/api/forget', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id})});
   loadRecipes();
 }
+
+
+async function loadInvestigationHistory() {
+  const root = $('#investigation-history');
+
+  root.textContent = 'Загрузка исследований…';
+
+  try {
+    const response = await fetch(
+      '/api/investigation-history',
+      {cache: 'no-store'}
+    );
+
+    if (!response.ok) {
+      throw new Error('History unavailable');
+    }
+
+    const data = await response.json();
+
+    root.replaceChildren();
+
+    const items = data.investigations || [];
+
+    if (!items.length) {
+      root.textContent = 'Исследований пока нет.';
+      return;
+    }
+
+    const labels = {
+      completed: 'Завершено',
+      partial: 'Завершено частично',
+      failed: 'Ошибка исследования'
+    };
+
+    for (const item of items) {
+      const card = document.createElement('div');
+
+      card.className = 'card';
+      card.style.marginTop = '10px';
+
+      const title = document.createElement('h3');
+      title.textContent = item.url || 'Адрес не указан';
+      title.style.overflowWrap = 'anywhere';
+
+      const status = document.createElement('p');
+
+      status.textContent =
+        labels[item.status] || 'Неизвестный статус';
+
+      status.className =
+        item.status === 'completed' ? 'ok' : 'warn';
+
+      const date = document.createElement('p');
+
+      date.className = 'note';
+      date.textContent = item.started_at
+        ? new Date(item.started_at).toLocaleString('ru-RU')
+        : 'Дата не указана';
+
+      const details = document.createElement('p');
+
+      details.textContent =
+        'Форм: ' + item.forms_count +
+        ' · Полей: ' + item.field_count +
+        ' · Скриншотов: ' + item.screenshots_count;
+
+      const button = document.createElement('button');
+
+      button.className = 'ghost';
+      button.textContent = 'Открыть результаты';
+
+      button.onclick = () => openInvestigation(
+        item.investigation_id
+      );
+
+      card.append(
+        title, status, date, details, button
+      );
+
+      root.appendChild(card);
+    }
+
+  } catch (error) {
+    root.textContent =
+      'Не удалось загрузить историю исследований';
+  }
+}
+
+
+async function openInvestigation(id) {
+  const root = $('#history-investigation-details');
+
+  if (!/^[0-9a-f]{32}$/.test(id)) {
+    return;
+  }
+
+  root.textContent = 'Загрузка результатов…';
+
+  try {
+    const response = await fetch(
+      '/api/investigation-result/' + id,
+      {cache: 'no-store'}
+    );
+
+    if (!response.ok) {
+      throw new Error('Result unavailable');
+    }
+
+    const result = await response.json();
+
+    renderInvestigation(
+      result,
+      '#history-investigation-details'
+    );
+
+    root.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+
+  } catch (error) {
+    root.textContent =
+      'Не удалось открыть результаты исследования';
+  }
+}
+
 
 async function loadRuns() {
   const d = await (await fetch('/api/history', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'})).json();
