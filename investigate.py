@@ -1,3 +1,4 @@
+from llm_analyzer import analyze_investigation
 from safe_fetch import fetch_fixture, validate_fixture_url
 from offline_renderer import install_offline_routes
 import argparse
@@ -34,7 +35,12 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
-def investigate(url, output_dir="artifacts"):
+def investigate(
+    url,
+    output_dir="artifacts",
+    config=None,
+    enable_llm=False,
+):
     """Сбор скриншотов и текста тестового ресурса."""
 
     validate_url(url)
@@ -56,7 +62,13 @@ def investigate(url, output_dir="artifacts"):
         "status": "running",
         "started_at": now(),
         "finished_at": None,
+        "scam_type": "",
         "description": "",
+        "description_ru": "",
+        "description_en": "",
+        "model_version": "",
+        "llm_mode": "disabled",
+        "llm_warning": "",
         "final_url": None,
         "redirects": [],
         "http_status": None,
@@ -100,12 +112,15 @@ def investigate(url, output_dir="artifacts"):
 
     try:
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(
-                executable_path='/usr/bin/chromium',
-                headless=True,
-                chromium_sandbox=True,
-                timeout=remaining_timeout(20000),
-            )
+            launch_kwargs = {
+                "headless": True,
+                "chromium_sandbox": True,
+                "timeout": remaining_timeout(20000),
+            }
+            if Path("/usr/bin/chromium").is_file():
+                launch_kwargs["executable_path"] = "/usr/bin/chromium"
+
+            browser = playwright.chromium.launch(**launch_kwargs)
 
             try:
                 for name, profile in profiles.items():
@@ -287,6 +302,27 @@ def investigate(url, output_dir="artifacts"):
         result["status"] = "partial"
     else:
         result["status"] = "failed"
+
+    if enable_llm and result["status"] in (
+        "completed", "partial"
+    ):
+        try:
+            from llm_bridge import analyze_evidence
+
+            analysis = analyze_evidence(
+                result,
+                output_dir=output,
+                config=config,
+            )
+
+            result.update(analysis)
+
+        except Exception:
+            result["llm_mode"] = "error"
+            result["llm_warning"] = (
+                "Не удалось выполнить LLM-анализ"
+            )
+            result["requires_review"] = True
 
     result["limits"] = limits.snapshot()
     result["finished_at"] = now()
