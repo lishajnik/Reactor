@@ -19,7 +19,18 @@ def render_document(fetched, output_dir):
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
 
-    limits = InvestigationLimits()
+    budget = float(
+        fetched.get("render_budget_seconds", 90)
+    )
+
+    if not 0 < budget <= 90:
+        raise ValueError(
+            "Недопустимый бюджет времени отображения"
+        )
+
+    limits = InvestigationLimits(
+        max_seconds=budget
+    )
 
     result = {
         "final_url": fetched["final_url"],

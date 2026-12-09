@@ -73,6 +73,10 @@ def investigate_isolated(
 
         stage = "render"
 
+        fetched["render_budget_seconds"] = (
+            limits.remaining_ms(90000) / 1000
+        )
+
         with tempfile.TemporaryDirectory(
             prefix="reactor-"
         ) as directory:
