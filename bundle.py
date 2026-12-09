@@ -170,13 +170,34 @@ def checks_csv(case):
     return buf.getvalue()
 
 
-def build(host, fetch_screenshot=True):
+def build(host, fetch_screenshot=True,
+          investigation_id=None):
     """Write reports/<host>/<host>-evidence-<date>.zip. Returns (path, contents)."""
     case_dir = os.path.join(REPORTS, host)
     case_path = os.path.join(case_dir, "case.json")
     if not os.path.exists(case_path):
         raise FileNotFoundError(f"no case for {host}")
     case = json.load(open(case_path))
+
+    investigation_files = {}
+
+    if investigation_id is not None:
+        from investigation_evidence import (
+            validate_evidence_url,
+            collect_evidence,
+        )
+        from safe_fetch import validate_fixture_url
+
+        validate_fixture_url(case.get("url") or "")
+
+        validate_evidence_url(
+            investigation_id,
+            case.get("url"),
+        )
+
+        investigation_files = collect_evidence(
+            investigation_id
+        )
 
     shot = None
     url = (case.get("evidence") or {}).get("screenshot")
@@ -195,6 +216,20 @@ def build(host, fetch_screenshot=True):
         contents.append("checks.csv")
         z.writestr("case.json", json.dumps(case, indent=2))
         contents.append("case.json")
+
+        for evidence_name, evidence_data in (
+            investigation_files.items()
+        ):
+            archive_name = (
+                f"investigation/{evidence_name}"
+            )
+
+            z.writestr(
+                archive_name,
+                evidence_data,
+            )
+
+            contents.append(archive_name)
         if shot:
             z.writestr("screenshot.png", shot)
             contents.append("screenshot.png")
