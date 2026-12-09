@@ -32,5 +32,11 @@
     "goldapple.qa",
     "goldapple.ru",
     "goldapple.sa"
-  ]
+  ],
+  "llm_provider": "sandbase",
+  "llm_api_url": "https://api.sandbase.ai/v1",
+  "llm_api_key": "",
+  "llm_model": "deepseek/deepseek-v4.1-flash:free",
+  "llm_timeout": 45,
+  "llm_vision": "off"
 }
