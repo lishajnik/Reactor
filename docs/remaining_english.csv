@@ -1,0 +1,607 @@
+﻿file;line;kind;text;translation;decision
+ui.html;8;string;Segoe UI;;review
+ui.html;91;string;Fetches the page from your IP;;review
+ui.html;134;string;Only known shorteners are ever fetched;;review
+ui.html;137;string;Reads your clipboard while on. Only URLs are kept.;;review
+ui.html;228;html;Ключ Google Safe Browsing;;review
+ui.html;271;string;Reporting address;;review
+ui.html;272;string;vendor forms, complaint From:, Gmail compose;;review
+ui.html;274;string;automatic blocklist submission;;review
+ui.html;275;string;no key needed, already working;;review
+ui.html;276;string;urlscan.io key;;review
+ui.html;277;string;VirusTotal key;;review
+ui.html;278;string;Google Safe Browsing key;;review
+ui.html;278;string;Ключ Google Safe Browsing;;review
+ui.html;279;string;auto-submits a public scan, and community verdicts in status checks;;review
+ui.html;280;string;submits the URL, and engine counts in status checks;;review
+ui.html;281;string;tells you whether Chrome is warning victims yet;;review
+ui.html;281;string;Проверка предупреждений Google Chrome;;review
+ui.html;282;string;sends the complaint emails automatically;;review
+ui.html;283;string;Live monitor;;review
+ui.html;284;string;Local reporting channels;;review
+ui.html;285;string;Desktop notifications;;review
+ui.html;286;string;CT watch;;review
+ui.html;287;string;Clipboard watch;;review
+ui.html;288;string;re-checks every open case on a timer;;review
+ui.html;289;string;adds your country's CERT, regulator and police channels;;review
+ui.html;290;string;tells you when a site is blocked, taken down, or ICANN-ready;;review
+ui.html;291;string;spots lookalike domains from public certificate logs, before the SMS arrives;;review
+ui.html;292;string;spots a phishing link the moment you copy it;;review
+ui.html;293;string;toggle it on below;;review
+ui.html;294;string;pick your country in Settings;;review
+ui.html;295;string;"macOS only; toggle on the Report tab";;review
+ui.html;296;string;toggle on the Report tab and set the brands you get spoofed;;review
+ui.html;297;string;"toggle on the Report tab; reads your clipboard, keeps only URLs";;review
+ui.html;298;string;optional — the Gmail/mail-app compose links do this by hand;;review
+ui.html;308;string;nav button;;review
+ui.html;309;string;nav button;;review
+ui.html;335;string;"<option value=""${b}"">${b}</option>";;review
+ui.html;353;string;last sweep ${new Date(d.last_sweep).toLocaleTimeString()};;review
+ui.html;363;html;${t.checked ? esc(new Date(t.checked).toLocaleTimeString()) : 'never'};;review
+ui.html;365;string;"<span class=""note"">Сервер недоступен</span>";;review
+ui.html;392;string;"<option value="""">— не выбрано —</option>";;review
+ui.html;394;string;"<option value=""${esc(code)}"" ${code === cur ? 'selected' : ''}>${esc(name)}</option>";;review
+ui.html;395;string;emailed automatically;;review
+ui.html;395;string;web form — you fill it;;review
+ui.html;396;string;phone — you call;;review
+ui.html;401;string;"<a href=""${esc(c.target)}"" target=""_blank"" rel=""noopener noreferrer"">${esc(c.target)}</a>";;review
+ui.html;420;string;"<option value=""${n}"" ${n === ACTIVE ? 'selected' : ''}>${esc(i.email)}${i.gmail_index === '' ? '' :";;review
+ui.html;423;html;SMTP is configured as ${esc(smtpUser)} — it will not match this From address. Use the compose links instead.;;review
+ui.html;423;string;"<span class=""warn"">SMTP is configured as ${esc(smtpUser)} — it will not match this From address. Use the compose links instead.</span>";;review
+ui.html;431;string;ok note;;review
+ui.html;432;string;"<span class=""warn note""> pinned</span>";;review
+ui.html;433;string;"<span class=""ok"">Используется</span>";;review
+ui.html;433;string;"<button class=""ghost"" onclick=""switchIdentity(${n})"">Использовать</button>";;review
+ui.html;434;string;"<button class=""ghost"" onclick=""removeIdentity(${n})"">Удалить</button>";;review
+ui.html;442;string;"<span class=""bad"">${esc(d0.error)}</span>";;review
+ui.html;443;string;a browser window is opening — sign in to your Google accounts there if asked;;review
+ui.html;446;string;"<span class=""bad"">${esc(d.error)}</span>";;review
+ui.html;451;string;"<span class=""ok"">${d.result.map(x =>";;review
+ui.html;452;html;— wrong? just type over the number;;review
+ui.html;453;string;"<span class=""warn"">${esc(d.status)}</span>";;review
+ui.html;511;string;"<span class=""pill w"">${esc(l)}</span>";;review
+ui.html;513;string;"<p class=""note"">Ссылки не найдены. Вставьте исходный текст сообщения: при пересылке ссылки могут удаляться.</p>${lures ? '<div class=""lures"">' + lures + '</div>' : ''}";;review
+ui.html;516;string;"<div class=""lures"" style=""margin-bottom:12px"">${lures}</div>";;review
+ui.html;522;html;brand unknown;;review
+ui.html;522;string;"<span class=""pill b"">${esc(t.brand)}</span>";;review
+ui.html;522;string;"<span class=""pill"">brand unknown</span>";;review
+ui.html;524;html;already reported;;review
+ui.html;524;string;"<span class=""pill w"">already reported</span>";;review
+ui.html;525;string;"<span class=""pill"">was ${esc(t.original)}</span>";;review
+ui.html;527;string;"<div class=""note"" style=""margin-top:6px"">${esc(t.note)}</div>";;review
+ui.html;529;html;Use as single target;;review
+ui.html;532;html;Report all checked;;review
+ui.html;559;string;"<tr><td><code>${esc(r.url)}</code></td><td colspan=""3"" class=""bad"">${esc(r.error)}</td></tr>";;review
+ui.html;560;string;"<span class=""pill w"">Cloudflare</span>";;review
+ui.html;584;string;"<div class=""card bad"">${esc(d.error)}</div>";;review
+ui.html;586;string;preview only — nothing sent;;review
+ui.html;597;string;"<span class=""warn"">— недавно зарегистрированный домен, требуется проверка</span>";;review
+ui.html;601;string;"<span class=""warn"">(Ресурс использует Cloudflare. Жалобу можно направить в службу Cloudflare.)</span>";;review
+ui.html;618;string;noopener noreferrer;;review
+ui.html;621;string;"<div id=""browserbox""></div>";;review
+ui.html;622;string;"<div class=""card""><h2>Формы для ручного заполнения</h2><table>";;review
+ui.html;623;string;"<tr><td>${esc(m[0])}</td><td><a href=""${esc(m[1])}"" target=""_blank"" rel=""noopener noreferrer"">Открыть</a></td></tr>";;review
+ui.html;635;string;"<span class=""ok"">confirmed</span>";;review
+ui.html;636;html;verify it;;review
+ui.html;636;string;"<span class=""warn"">verify it</span>";;review
+ui.html;637;string;"<span class=""warn"">CAPTCHA — you</span>";;review
+ui.html;638;string;"<span class=""ok"">auto</span>";;review
+ui.html;639;string;"<span class=""warn"">manual</span>";;review
+ui.html;640;string;"<span class=""ok"">learned ${t.learned}</span>";;review
+ui.html;641;string;"<span class=""note"">knows ${t.recipe_steps}</span>";;review
+ui.html;643;string;"<span class=""note"">(stage ${t.stage})</span>";;review
+ui.html;683;string;querying certificate logs… (crt.sh can take a minute);;review
+ui.html;693;html;last scan ${esc(new Date(meta.last_scan).toLocaleString())};;review
+ui.html;693;string;"<span class=""note"">last scan ${esc(new Date(meta.last_scan).toLocaleString())}</span>";;review
+ui.html;694;string;"<span class=""note""> · searched ${esc(searched)}</span>";;review
+ui.html;707;html;Not phishing;;review
+ui.html;748;html;Link on your clipboard;;review
+ui.html;751;string;"<span class=""pill b"">${esc(t.brand)}</span>";;review
+ui.html;753;html;Use it;;review
+ui.html;775;string;"<span class=""pill b"">${esc(b)}</span>";;review
+ui.html;776;string;"<span class=""pill"">${esc(r)}</span>";;review
+ui.html;781;html;Combined registrar complaint;;review
+ui.html;782;string;"white-space:pre-wrap;background:#0d1117;border:1px solid var(--line);border-radius:6px;padding:12px;font-size:12px;margin-top:10px";;review
+ui.html;798;html;${r.updated ? esc(new Date(r.updated).toLocaleString()) : '—'};;review
+ui.html;799;string;"<button class=""ghost"" onclick=""forget('${r.id}')"">Forget</button>";;review
+ui.html;815;string;live, but flagged;;review
+ui.html;816;string;not enough evidence;;review
+ui.html;818;string;"<span class=""${lab[0]}"">${lab[1]}</span>";;review
+ui.html;819;string;"<span class=""note"">— ${esc(td.why)}</span>";;review
+ui.html;820;html;not checked;;review
+ui.html;820;string;"<span class=""note"">not checked</span>";;review
+ui.html;823;html;ICANN complaint now allowed;;review
+ui.html;823;string;"<span class=""warn"">ICANN complaint now allowed</span>";;review
+ui.html;824;html;ICANN after ${due.toLocaleString()};;review
+ui.html;824;string;"<span class=""note"">ICANN after ${due.toLocaleString()}</span>";;review
+ui.html;828;html;${esc(new Date(c.first_reported).toLocaleString())};;review
+ui.html;833;string;"<span class=""ok"">";;review
+ui.html;833;string;"<span class=""note"">Нет подтверждений</span>";;review
+ui.html;834;html;Vendor forms;;review
+ui.html;837;html;${c.emails_sent} of ${c.emails_total} marked sent;;review
+ui.html;838;html;Site status;;review
+ui.html;838;html;— checked ' + esc(new Date(td.checked).toLocaleString()) + (td.status && td.status.length ? ', ' + esc(td.status.join(', ')) : '') + ';;review
+ui.html;838;string;"<span class=""note"">— checked";;review
+ui.html;842;html;Check status;;review
+ui.html;844;html;Check + fetch the page;;review
+ui.html;844;string;Fetches the page from your own IP;;review
+ui.html;846;html;ICANN escalation;;review
+ui.html;847;html;Evidence bundle;;review
+ui.html;868;string;Direct fetch;;review
+ui.html;875;string;"${(v.ips||[]).join(', ')}<br><span class=""note"">ns: ${esc((v.ns||[]).join(', '))}</span>";;review
+ui.html;876;html;nameservers moved;;review
+ui.html;876;string;"<span class=""warn"">nameservers moved</span>";;review
+ui.html;878;string;"<span class=""${v.flagged?'ok':'warn'}"">${v.malicious} malicious · ${v.suspicious} suspicious</span> <span class=""note"">of ${v.harmless + v.malicious + v.suspicious} engines</span>";;review
+ui.html;879;html;scan report;;review
+ui.html;879;string;"<a href=""${esc(v.report)}"" target=""_blank"" rel=""noopener noreferrer"">scan report</a>";;review
+ui.html;880;html;phishing interstitial;;review
+ui.html;880;string;"<span class=""ok"">phishing interstitial</span>";;review
+ui.html;887;html;Status signals;;review
+ui.html;888;html;Nothing here contacts the phishing site${chk.touched_site ? ', except the direct fetch you asked for' : ' — the scammer never sees your IP'}.;;review
+ui.html;888;string;, except the direct fetch you asked for;;review
+ui.html;888;string;— the scammer never sees your IP;;review
+ui.html;891;html;Full case details;;review
+ui.html;903;html;${v.verified?'confirmed':v.submitted?'clicked, unverified':'not submitted'};;review
+ui.html;903;string;not submitted;;review
+ui.html;906;html;${v.ts ? esc(new Date(v.ts).toLocaleString()) : ''};;review
+ui.html;913;string;"· <a href=""${esc(e.gmail)}"" target=""_blank"" rel=""noopener noreferrer"">Gmail</a>";;review
+ui.html;914;html;${e.sent_ts ? esc(new Date(e.sent_ts).toLocaleString()) : ''};;review
+ui.html;917;html;${esc(new Date(k.checked).toLocaleString())};;review
+ui.html;921;html;Captured by urlscan.io, so you never loaded the page yourself.;;review
+ui.html;922;string;page screenshot;;review
+ui.html;923;string;"max-width:420px;border:1px solid var(--line);border-radius:6px";;review
+ui.html;924;html;full scan report;;review
+ui.html;924;string;"<p><a href=""${esc(ev.report)}"" target=""_blank"" rel=""noopener noreferrer"">full scan report</a></p>";;review
+ui.html;927;html;Status over time;;review
+ui.html;929;html;Vendor forms;;review
+ui.html;930;string;"<tr><td class=""note"">none</td></tr>";;review
+ui.html;934;string;"<tr><td class=""note"">none</td></tr>";;review
+ui.html;941;html;building the bundle, fetching the capture…;;review
+ui.html;941;string;"<p class=""note"">building the bundle, fetching the capture…</p>";;review
+ui.html;946;html;Evidence bundle;;review
+ui.html;951;html;Saved at;;review
+ui.html;953;html;Back to case details;;review
+ui.html;963;html;ICANN escalation;;review
+ui.html;967;html;Open the ICANN abuse report form;;review
+ui.html;967;string;noopener noreferrer;;review
+ui.html;969;html;Not ready yet:;;review
+ui.html;969;string;"<p class=""warn"">Not ready yet:</p><ul class=""note"">${d.blockers.map(b =>";;review
+ui.html;970;string;"white-space:pre-wrap;background:#0d1117;border:1px solid var(--line);border-radius:6px;padding:12px;font-size:12px";;review
+ui.html;972;html;Back to case details;;review
+server.py;2;python_string;"Local GUI for reactor. Serves http://127.0.0.1:8420 - localhost only,
+nothing is exposed to the network.
+
+    ./run.sh          (or:  .venv/bin/python server.py)
+
+Pipeline the GUI drives, in order:
+  1. recon      - RDAP + DNS, finds registrar / host abuse contacts
+  2. APIs       - Netcraft, urlscan, VirusTotal, PhishStats (no browser needed)
+  3. emails     - writes .eml complaints, optionally sends them over SMTP
+  4. browser    - opens the 16 vendor forms in tabs, pre-filled, parked at the
+                  CAPTCHA for you to submit";;review
+server.py;45;python_string;A concerned internet user;;review
+server.py;144;python_string;"The engine reads credentials from env; the GUI owns them. Bridge here.";;review
+server.py;248;python_string;"Re-check every case that is not already down, on the configured interval.
+    A case that has gone down stops being polled - nothing left to learn.";;review
+server.py;284;python_string;"Watch the clipboard for phishing links so you never have to paste by hand.
+
+    Off by default and explicitly toggled: this reads your clipboard continuously.
+    Only extracted URLs are kept - the clipboard text itself is never stored, never
+    logged and never leaves the machine.";;review
+server.py;314;python_string;Watch Certificate Transparency for the next domain in the campaign.;;review
+server.py;66;python_string;starting browser…;;review
+server.py;202;python_string;draft written;;review
+server.py;218;python_string;A browser session is already open. Close it first.;;review
+server.py;738;python_string;reactor GUI -> http://127.0.0.1:;;review
+server.py;738;python_string;(localhost only, Ctrl-C to stop);;review
+server.py;438;python_string;not found;;review
+server.py;516;python_string;Notifications are working;;review
+server.py;723;python_string;not found;;review
+server.py;121;python_string;A concerned internet user;;review
+server.py;177;python_string;not sent (preview mode);;review
+server.py;386;python_string;not found;;review
+server.py;446;python_string;bad json;;review
+server.py;542;python_string;no such case;;review
+server.py;612;python_string;no browser session open;;review
+server.py;634;python_string;detection already running;;review
+server.py;636;python_string;close the vendor browser session first — detection needs the same browser profile;;review
+server.py;689;python_string;URL must start with http:// or https://;;review
+server.py;271;python_string;: the registrar's 24h window has closed — the ICANN complaint is ready to file;;review
+server.py;326;python_string;reactor — new lookalike certificate;;review
+server.py;552;python_string;Reporting address;;review
+server.py;553;python_string;vendor forms, complaint From:, Gmail compose;;review
+server.py;554;python_string;automatic blocklist submission;;review
+server.py;555;python_string;no key needed, already working;;review
+server.py;556;python_string;urlscan.io key;;review
+server.py;557;python_string;auto-submits a public scan, and community verdicts in status checks;;review
+server.py;558;python_string;free at urlscan.io/user/signup → Settings;;review
+server.py;559;python_string;VirusTotal key;;review
+server.py;560;python_string;submits the URL, and engine counts in status checks;;review
+server.py;561;python_string;free at virustotal.com → your profile → API key;;review
+server.py;562;python_string;Google Safe Browsing key;;review
+server.py;563;python_string;tells you whether Chrome is warning victims yet;;review
+server.py;564;python_string;console.cloud.google.com → enable Safe Browsing API → create API key;;review
+server.py;566;python_string;sends the complaint emails automatically;;review
+server.py;567;python_string;optional — the Gmail/mail-app compose links do this by hand;;review
+server.py;568;python_string;Live monitor;;review
+server.py;569;python_string;re-checks every open case on a timer;;review
+server.py;570;python_string;toggle it on below;;review
+server.py;571;python_string;Local reporting channels;;review
+server.py;573;python_string;adds your country's CERT, regulator and police channels;;review
+server.py;574;python_string;pick your country in Settings;;review
+server.py;575;python_string;Desktop notifications;;review
+server.py;576;python_string;tells you when a site is blocked, taken down, or ICANN-ready;;review
+server.py;577;python_string;"macOS only; toggle on the Report tab";;review
+server.py;578;python_string;CT watch;;review
+server.py;579;python_string;spots lookalike domains from public certificate logs, before the SMS arrives;;review
+server.py;580;python_string;toggle on the Report tab and set the brands you get spoofed;;review
+server.py;581;python_string;Clipboard watch;;review
+server.py;582;python_string;spots a phishing link the moment you copy it;;review
+server.py;583;python_string;"toggle on the Report tab; reads your clipboard, keeps only URLs";;review
+server.py;706;python_string;Phishing site;;review
+server.py;707;python_string;. Harvests credentials from victims. Please block/blacklist.;;review
+server.py;327;python_string;new candidate(s), top:;;review
+status.py;1;python_string;"Is the phishing site down yet?
+
+Every signal here is gathered WITHOUT visiting the site, so the scammer never sees
+your IP and no beacon fires. The one check that does touch it is off by default and
+says so.
+
+Signals, in order of how much they prove:
+  registry  - RDAP status. clientHold/serverHold IS the takedown, authoritative.
+  dns       - does the hostname still resolve, and have the nameservers moved?
+  urlscan   - has anyone scanned it, and what did the scan conclude? (no key needed)
+  gsb       - is Google Safe Browsing warning Chrome users? (needs a free Google key)
+  vt        - how many engines flag it now (needs your free VirusTotal key)
+  http      - opt-in only: fetches the page from YOUR IP.";;review
+status.py;24;python_string;client hold;;review
+status.py;24;python_string;server hold;;review
+status.py;25;python_string;pending delete;;review
+status.py;114;python_string;Is Chrome warning people yet? This is the signal that actually protects victims.;;review
+status.py;148;python_string;Opt-in. This one DOES reach the site from your IP.;;review
+status.py;160;python_string;"Down only on positive evidence. A failed lookup is never a takedown - being
+    told a live phishing page is gone would stop you chasing it.";;review
+status.py;222;python_string;a missing Safe Browsing key must not read as 'not listed' evidence;;review
+status.py;186;python_string;not enough evidence;;review
+status.py;212;python_string;nameservers have changed;;review
+status.py;228;python_string;client transfer prohibited;;review
+status.py;228;python_string;add period;;review
+status.py;231;python_string;status selftest OK;;review
+status.py;35;python_string;registry lookup failed;;review
+status.py;39;python_string;registrar has suspended the domain;;review
+status.py;40;python_string;registered and not suspended;;review
+status.py;59;python_string;no longer resolves;;review
+status.py;68;python_string;urlscan lookup failed;;review
+status.py;71;python_string;nobody has scanned it yet;;review
+status.py;83;python_string;scanned and judged malicious;;review
+status.py;91;python_string;no VirusTotal key set;;review
+status.py;95;python_string;not in VirusTotal yet — it gets submitted on your next report;;review
+status.py;110;python_string;no engine flags it yet;;review
+status.py;117;python_string;no Google Safe Browsing key set;;review
+status.py;133;python_string;"your API key is restricted to HTTP referrers; a server sends none. Google Cloud Console → Credentials → your key → Application restrictions → None (or IP addresses)";;review
+status.py;144;python_string;not on Safe Browsing yet;;review
+status.py;151;python_string;suspected phishing;;review
+status.py;151;python_string;deceptive site;;review
+status.py;152;python_string;warning: suspected phishing;;review
+status.py;155;python_string;Cloudflare is showing a phishing warning;;review
+status.py;164;python_string;the registrar has put the domain on hold — this is a real takedown;;review
+status.py;169;python_string;and its nameservers have changed;;review
+status.py;174;python_string;Cloudflare is warning visitors;;review
+status.py;179;python_string;Google Safe Browsing is warning visitors;;review
+status.py;183;python_string;still up, but blocklists have caught it;;review
+status.py;185;python_string;still up and not yet flagged anywhere;;review
+status.py;209;python_string;still registered;;review
+status.py;60;python_string;nameservers changed since you first reported it;;review
+status.py;61;python_string;still resolving;;review
+status.py;84;python_string;scanned, no malicious verdict;;review
+status.py;97;python_string;VirusTotal rejected the key (HTTP;;review
+status.py;103;python_string;VirusTotal lookup failed (HTTP;;review
+status.py;110;python_string;engines flag it;;review
+status.py;140;python_string;Safe Browsing returned junk;;review
+status.py;143;python_string;Chrome is warning visitors:;;review
+status.py;156;python_string;no response;;review
+status.py;171;python_string;, but still registered and not suspended — it can return at any time;;review
+status.py;176;python_string;origin returned HTTP;;review
+status.py;136;python_string;Safe Browsing rejected the key (HTTP;;review
+status.py;156;python_string;served HTTP;;review
+status.py;170;python_string;not resolving;;review
+notify.py;1;python_string;"Desktop notifications, so the monitor is useful while you are not looking at it.
+
+macOS only (osascript). Silently does nothing anywhere else - a missing notifier
+must never break a report run.";;review
+notify.py;17;python_string;is now blocked — visitors get a warning;;review
+notify.py;18;python_string;is now blocked — visitors get a warning;;review
+notify.py;19;python_string;is now blocked — visitors get a warning;;review
+notify.py;20;python_string;has been picked up by blocklists;;review
+notify.py;21;python_string;has been picked up by blocklists;;review
+notify.py;22;python_string;has been SUSPENDED by the registrar;;review
+notify.py;23;python_string;has been SUSPENDED by the registrar;;review
+notify.py;24;python_string;has been SUSPENDED by the registrar;;review
+notify.py;25;python_string;has been SUSPENDED by the registrar;;review
+notify.py;26;python_string;has been SUSPENDED by the registrar;;review
+notify.py;27;python_string;stopped resolving — still registered, could return;;review
+notify.py;28;python_string;stopped resolving — still registered, could return;;review
+notify.py;29;python_string;stopped resolving — still registered, could return;;review
+notify.py;30;python_string;stopped resolving — still registered, could return;;review
+notify.py;31;python_string;is resolving again — they moved it to a new host;;review
+notify.py;32;python_string;is back, and blocked again;;review
+notify.py;33;python_string;is live again — the warning is gone;;review
+notify.py;34;python_string;is back up — the suspension was lifted;;review
+notify.py;70;python_string;Message for a state change, or None if it is not worth a popup.;;review
+notify.py;85;python_string;Fire a notification at most once ever for this key.;;review
+notify.py;96;python_string;no popup when nothing changed;;review
+notify.py;97;python_string;going backwards is not news;;review
+notify.py;101;python_string;going quiet must never be announced as a takedown;;review
+notify.py;46;python_string;"display notification """;;review
+notify.py;46;python_string;""" with title """;;review
+notify.py;95;python_string;is now blocked;;review
+notify.py;99;python_string;stopped resolving;;review
+notify.py;100;python_string;still registered;;review
+notify.py;102;python_string;is resolving again;;review
+notify.py;103;python_string;is live again;;review
+notify.py;106;python_string;notify selftest OK;;review
+notify.py;104;python_string;"he said ""hi"" \ there";;review
+sites.py;1;python_string;"The vendor blocklist / reputation sites, and how to reach their report form.
+
+kind:
+  report  - the page is an actual ""report a bad URL"" form
+  lookup  - the page is a reputation lookup; you look the URL up first, then
+            click their dispute / request-change / feedback control
+prefill:
+  template with {url}, {qurl} (percent-encoded), {domain}. Loads the page with
+  the URL already in it - zero typing needed.
+note:
+  what YOU still have to click after the tool parks the tab. Shown in the GUI.";;review
+sites.py;15;python_string;Google Safe Browsing;;review
+sites.py;18;python_string;URL is pre-filled. Tick the CAPTCHA, click Submit Report.;;review
+sites.py;20;python_string;Microsoft SmartScreen;;review
+sites.py;23;python_string;Pick threat type 'Phishing', tick CAPTCHA, Submit.;;review
+sites.py;27;python_string;After the rating loads, click the pencil / 'Request Reclassification', pick Phishing, enter your email, Submit.;;review
+sites.py;32;python_string;Click 'Check URL', then 'Request a Reclassification' -> Phishing.;;review
+sites.py;34;python_string;CRDF Threat Center;;review
+sites.py;36;python_string;URL box is filled. Solve CAPTCHA, click Submit.;;review
+sites.py;40;python_string;Already sent via their API by this tool - only use this tab if the API said SKIP/FAIL.;;review
+sites.py;42;python_string;Palo Alto Networks URL Filtering;;review
+sites.py;44;python_string;Search the URL, then 'Request Change' -> suggest category Phishing.;;review
+sites.py;48;python_string;URL + your email filled. Tick CAPTCHA, Submit.;;review
+sites.py;50;python_string;Trend Micro Site Safety;;review
+sites.py;52;python_string;Click Check, then 'Give Feedback' -> request category Disease Vector / Phishing.;;review
+sites.py;56;python_string;This is Bitdefender's instructions page - no direct form. Follow it, or mail the URL to submit@bitdefender.com.;;review
+sites.py;59;python_string;McAfee / Trellix SiteLookup;;review
+sites.py;61;python_string;Enter URL, Check URL, then 'Submit URL for review' with category Phishing.;;review
+sites.py;63;python_string;Forcepoint CSI;;review
+sites.py;65;python_string;csi.forcepoint.com currently fails to resolve (broken DNS on Forcepoint's side, verified 2026-09-05). Off by default. Re-enable here if it comes back, or mail the URL to their support.;;review
+sites.py;69;python_string;Symantec / Broadcom Site Review;;review
+sites.py;71;python_string;Accept their terms, look up, then 'Submit a Dispute' -> Phishing + your email.;;review
+sites.py;75;python_string;URL + email filled. Solve CAPTCHA, Submit.;;review
+sites.py;77;python_string;Kaspersky OpenTIP;;review
+sites.py;79;python_string;"Lookup is free; submitting a verdict needs a free Kaspersky account. Otherwise mail the URL to newvirus@kaspersky.com.";;review
+sites.py;82;python_string;Cisco Talos;;review
+sites.py;85;python_string;Check the reputation, then use the 'Submit a Dispute' / support link at talosintelligence.com/reputation_center/support.;;review
+channels.py;1;python_string;"National reporting channels.
+
+Country-specific, because who you tell about a phishing site depends on where you
+are. Each entry records how it was checked, so a dead link is visible rather than
+silently useless - government portals move often.
+
+kind:
+  email   - added to the complaint drafts automatically
+  form    - a web form you fill in; shown as a link with the URL to hand it
+  hotline - a phone number; shown, never dialled";;review
+channels.py;65;python_string;(address, label) pairs to add to the complaint drafts.;;review
+channels.py;74;python_string;(label, url) pairs for the manual-forms list.;;review
+channels.py;89;python_string;country code must be case-insensitive;;review
+channels.py;107;python_string;channels selftest OK;;review
+channels.py;103;python_string;ONLY if money;;review
+channels.py;16;python_string;MyCERT Cyber999 (CyberSecurity Malaysia);;review
+channels.py;18;python_string;always — this is the national CERT and it coordinates takedowns;;review
+channels.py;19;python_string;The technical channel. They contact the host and registrar on your behalf and have standing with them that an individual does not.;;review
+channels.py;22;python_string;MyCERT Cyber999;;review
+channels.py;23;python_string;always — same team as the form, by email;;review
+channels.py;24;python_string;"Mail domain confirmed to accept mail; the mailbox name itself is Cyber999's long-published address but was not readable on their page. If it bounces, use the form instead.";;review
+channels.py;27;python_string;MX present for cybersecurity.my;;review
+channels.py;28;python_string;MCMC (Malaysian Communications and Multimedia Commission);;review
+channels.py;30;python_string;always for a phishing site, and for the spoofed SMS itself;;review
+channels.py;31;python_string;The regulator. They handle site blocking within Malaysia and are the right channel for the SMS spoofing, which no registrar will act on.;;review
+channels.py;33;python_string;HTTP 200 (aduan.skmm.gov.my redirects here);;review
+channels.py;34;python_string;PDRM Semak Mule;;review
+channels.py;36;python_string;when the scam gave you a bank account or phone number;;review
+channels.py;37;python_string;Police database of mule accounts and numbers. Check the account or number, and report it if it is not already listed.;;review
+channels.py;40;python_string;National Scam Response Centre;;review
+channels.py;42;python_string;ONLY if money has actually been transferred — call immediately;;review
+channels.py;43;python_string;Funds can sometimes be frozen if you call within the first hours. Nothing else in this tool is urgent in that way.;;review
+channels.py;45;python_string;hotline, not checkable from here;;review
+channels.py;48;python_string;if you want to talk it through rather than fill a form;;review
+channels.py;49;python_string;Published on the Cyber999 page.;;review
+channels.py;50;python_string;read from mycert.org.my/cyber999;;review
+automate.py;1;python_string;"Playwright driver.
+
+Per site, in parallel (5 at a time):
+  1. open the report page, decline cookies
+  2. fill text fields (URL / email / name / comment)
+  3. pick threat-type dropdowns and radios (""Phishing"", ""Fraud"", ""Malicious""...)
+  4. replay anything you taught it on a previous run (recipes/<site>.json)
+  5. detect whether a CAPTCHA guards the form
+  6. STOP. Nothing is submitted until you press Submit all.
+
+While tabs are open it records what you click and choose, so next run does it
+for you. Passwords are never recorded; your text is stored as {{url}}-style
+tokens, never raw.
+
+It never navigates to the phishing site. Runs in a throwaway profile.";;review
+automate.py;50;python_string;"() => {
+  const sels = ['iframe[src*=""recaptcha""]','iframe[src*=""hcaptcha""]','iframe[src*=""turnstile""]',
+                'iframe[title*=""captcha"" i]','.g-recaptcha','.h-captcha','[data-sitekey]','#captcha',
+                'img[src*=""captcha"" i]','input[name*=""captcha"" i]'];
+  return sels.some(s => { const e = document.querySelector(s);
+    return e && (e.offsetParent !== null || e.tagName === 'IFRAME'); });
+}";;review
+automate.py;60;python_string;"() => Array.from(document.querySelectorAll('input, textarea')).map((el, i) => {
+  const r = el.getBoundingClientRect();
+  let label = '';
+  if (el.labels) for (const l of el.labels) label += ' ' + (l.innerText || '');
+  if (el.id) { const fl = document.querySelector(`label[for=""${CSS.escape(el.id)}""]`);
+               if (fl) label += ' ' + (fl.innerText || ''); }
+  const p = el.closest('label, .form-group, .field, td, li, div');
+  return { i, type: (el.type || el.tagName).toLowerCase(),
+    visible: r.width > 0 && r.height > 0 && el.offsetParent !== null,
+    disabled: el.disabled || el.readOnly, filled: !!el.value,
+    sig: [el.name, el.id, el.placeholder, el.getAttribute('aria-label'),
+          el.getAttribute('title'), label, p ? (p.innerText||'').slice(0,120) : ''
+         ].filter(Boolean).join(' ') };
+})";;review
+automate.py;78;python_string;"() => {
+  const out = {selects: [], radios: []};
+  document.querySelectorAll('select').forEach((el, i) => {
+    const r = el.getBoundingClientRect();
+    if (!(r.width > 0 && r.height > 0) || el.disabled) return;
+    out.selects.push({ i, name: el.name || el.id || '',
+      chosen: el.selectedIndex,
+      options: Array.from(el.options).map(o => ({v: o.value, t: (o.text||'').trim()})) });
+  });
+  document.querySelectorAll('input[type=radio]').forEach((el, i) => {
+    const r = el.getBoundingClientRect();
+    if (!(r.width > 0 && r.height > 0) || el.disabled) return;
+    let label = '';
+    if (el.labels) for (const l of el.labels) label += ' ' + (l.innerText || '');
+    const p = el.closest('label, .form-check, .radio, li, td, div');
+    out.radios.push({ i, group: el.name || '', checked: el.checked,
+      text: [label, el.value, el.getAttribute('aria-label'),
+             p ? (p.innerText||'').slice(0,80) : ''].filter(Boolean).join(' ').trim() });
+  });
+  return out;
+}";;review
+automate.py;102;python_string;"() => { try { return JSON.parse(sessionStorage.getItem('__fsrec') || '[]'); } catch(e) { return []; } }";;review
+automate.py;44;python_string;security risk;;review
+automate.py;48;python_string;not |false positive|clean|safe|benign|remove|unblock|legitimate|dispute this;;review
+automate.py;106;python_string;button:has-text('Submit Report');;review
+automate.py;106;python_string;button:has-text('Send Report');;review
+automate.py;110;python_string;button:has-text('Look up');;review
+automate.py;115;python_string;button:has-text('Reject all');;review
+automate.py;115;python_string;button:has-text('Reject All');;review
+automate.py;116;python_string;button:has-text('Only necessary');;review
+automate.py;117;python_string;button:has-text('Necessary only');;review
+automate.py;141;python_string;Index of the option that best means 'this is phishing'. None if no match.;;review
+automate.py;170;python_string;"Strip anything target-specific out of recorded text and leave a token.
+
+    Substring-level, not whole-value: a free-text answer like
+    ""Fake Telegram login at tegexyy.top"" becomes
+    ""Fake {{brand}} login at {{domain}}"" so it re-renders correctly for the next
+    victim brand instead of naming the wrong company.";;review
+automate.py;203;python_string;"How should a recorded menu/radio choice carry over to the NEXT report?
+
+    threat  - ""Phishing"", ""Malicious"" - means the same thing every time, replay it
+    brand   - names the impersonated company - must be re-picked for the new brand
+    target  - names this URL/domain - must be re-derived
+    sticky  - unrecognised - replay it, but flag it for your glance";;review
+automate.py;251;python_string;Choose the <select> option whose visible text mentions `wanted`.;;review
+automate.py;264;python_string;"Replay learned steps, but re-derive anything that was specific to the last
+    target. Returns (steps_applied, flags) - flags are things you should eyeball.";;review
+automate.py;317;python_string;Recorder is armed only while the tab belongs to you.;;review
+automate.py;356;python_string;Set every dropdown / radio group that looks like a threat classifier.;;review
+automate.py;399;python_string;"A backgrounded tab reports differently than a fronted one, so anything that
+    is about to be clicked gets fronted first.";;review
+automate.py;477;python_string;thank you for (your |the )?(report|submission|feedback)|(report|submission|request|url)[^.]{0,40}(has been|was) (received|submitted|sent)|we have received your|successfully submitted|submission (was )?successful;;review
+automate.py;484;python_string;"One click per press. Many vendors are two-stage (look up, THEN classify and
+    report), so if the click reveals a fresh form we fill that too and ask for
+    another press rather than blind-clicking through a flow we cannot see.";;review
+automate.py;668;python_string;boilerplate containing 'submitted' must not read as a confirmation;;review
+automate.py;681;python_string;last target's brand/domain leaked into the next report;;review
+automate.py;682;python_string;long unrecognised prose must not be stored raw;;review
+automate.py;684;python_string;short generic answers stay usable;;review
+automate.py;690;python_string;negatives are never a threat pick;;review
+automate.py;488;python_string;skipped — CAPTCHA needs you;;review
+automate.py;497;python_string;skipped — no submit button found, do it by hand;;review
+automate.py;664;python_string;Thank you for your submission;;review
+automate.py;665;python_string;Your report has been received;;review
+automate.py;671;python_string;Phishing site.;;review
+automate.py;673;python_string;Phishing site.;;review
+automate.py;676;python_string;Fake GoldApple login at goldapple-prize.invalid;;review
+automate.py;677;python_string;Fake {{brand}} login at {{domain}};;review
+automate.py;679;python_string;Fake goldapple login at goldapple-sale.invalid;;review
+automate.py;683;python_string;Credential harvesting;;review
+automate.py;708;python_string;threat category must replay verbatim;;review
+automate.py;709;python_string;brand dropdown must be re-picked, not replayed;;review
+automate.py;718;python_string;automate selftest OK;;review
+automate.py;35;python_string;\burl\b|website|web site|\bsite\b|address|domain|link|search|query|\bq\b;;review
+automate.py;520;python_string;clicked, form closed and page moved — probably filed, verify in the tab;;review
+automate.py;666;python_string;Please complete the form below;;review
+automate.py;667;python_string;Terms of Service. Categories submitted by users are reviewed.;;review
+automate.py;689;python_string;Financial services;;review
+automate.py;690;python_string;This is not phishing;;review
+automate.py;707;python_string;Fake {{brand}} login at {{domain}};;review
+automate.py;713;python_string;recipe still hard-codes the brand/domain it was learned on:;;review
+automate.py;462;python_string;opened, nothing to autofill;;review
+automate.py;465;python_string;— CAPTCHA, you must submit;;review
+automate.py;516;python_string;SUBMITTED — confirmed by the site (stage;;review
+automate.py;536;python_string;— press Submit all again;;review
+automate.py;545;python_string;submit failed:;;review
+automate.py;597;python_string;tabs prepared in parallel.;;review
+automate.py;598;python_string;can be auto-submitted, the rest need your hands.;;review
+automate.py;631;python_string;Press Enter to submit every CAPTCHA-free tab, or Ctrl-C to bail:;;review
+automate.py;634;python_string;Finish the CAPTCHA tabs by hand, then press Enter to close:;;review
+automate.py;654;python_string;Enter the phishing URL;;review
+automate.py;658;python_string;captcha code;;review
+automate.py;660;python_string;Select one;;review
+automate.py;661;python_string;This is NOT phishing;;review
+automate.py;663;python_string;Malicious Site;;review
+automate.py;467;python_string;— ready to auto-submit;;review
+automate.py;538;python_string;— CAPTCHA appeared, finish it yourself;;review
+automate.py;541;python_string;clicked, page advanced but no confirmation — verify in the tab;;review
+automate.py;543;python_string;clicked, nothing visibly changed — verify in the tab;;review
+automate.py;699;python_string;Fake GoldApple login at goldapple-prize.invalid;;review
+automate.py;702;python_string;Credential phishing;;review
+automate.py;459;python_string;learned step(s);;review
+automate.py;461;python_string;need your eye;;review
+automate.py;301;python_string;submit|send|report now;;review
+automate.py;289;python_string;reused your old answer ';;review
+automate.py;289;python_string;' - check it;;review
+automate.py;293;python_string;-specific choice you made last time - set it yourself;;review
+automate.py;298;python_string;reused your old choice ';;review
+automate.py;298;python_string;' - check it;;review
+automate.py;285;python_string;dropdown: no option for ';;review
+automate.py;285;python_string;', left untouched;;review
+intake.py;1;python_string;"Turn a pasted scam message into reportable targets.
+
+You get the SMS, you copy the whole thing, you paste it here. This pulls the URLs
+out - including the obfuscated ones - works out which brand is being spoofed from
+the wording rather than the domain, expands shortened links, and drops anything you
+have already reported.";;review
+intake.py;24;python_string;"(?xi)
+    \b(?:https?://)?                      # optional scheme
+    (?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+   # labels
+    (?:com|net|org|top|xyz|icu|cyou|shop|store|online|site|club|live|vip|cc|co|io|me|
+       info|biz|link|click|fun|life|world|today|app|dev|pro|asia|sg|my|hk|tw|cn|id|ph|
+       th|vn|in|uk|ru|tk|ml|ga|cf|gq|buzz|rest|autos|bond|cfd|sbs|lol|mom|quest)
+    \b(?:/[^\s<>""'()\[\]]*)?              # optional path";;review
+intake.py;100;python_string;"Follow a shortener to its real destination.
+
+    Only runs for known shortener hosts, so an ordinary phishing link is never
+    fetched here. Returns (final_url, note).";;review
+intake.py;122;python_string;The whole intake step: text in, reportable targets out.;;review
+intake.py;142;python_string;GoldApple Security: Unusual login detected. Your account will be suspended within 24 hours. Verify now: hxxps://goldapple-verify[.]top/auth?id=99 Do not share your OTP code.;;review
+intake.py;154;python_string;Золотое Яблоко: confirm your number at https://xk28fj.icu/login;;review
+intake.py;48;python_string;asks you to verify;;review
+intake.py;49;python_string;threatens account suspension;;review
+intake.py;50;python_string;unusual (login|activity)|new device|logged in from;;review
+intake.py;50;python_string;fake security alert;;review
+intake.py;51;python_string;manufactured urgency;;review
+intake.py;52;python_string;click (the )?link|tap (the )?link|follow the link;;review
+intake.py;53;python_string;fishing for a code or password;;review
+intake.py;54;python_string;bait offer;;review
+intake.py;55;python_string;fake delivery;;review
+intake.py;149;python_string;threatens account suspension;;review
+intake.py;149;python_string;fake security alert;;review
+intake.py;150;python_string;manufactured urgency;;review
+intake.py;150;python_string;asks you to verify;;review
+intake.py;159;python_string;go to evil (dot) com now;;review
+intake.py;159;python_string;go to evil[dot]com now;;review
+intake.py;160;python_string;go to evil dot com now;;review
+intake.py;160;python_string;go to evil[.]com now;;review
+intake.py;177;python_string;intake selftest OK;;review
+intake.py;107;python_string;shortened link — expansion skipped;;review
+intake.py;165;python_string;mail me at someone@gmail.com;;review
+intake.py;116;python_string;shortener did not redirect;;review
+intake.py;115;python_string;expanded from;;review
+intake.py;118;python_string;could not expand (;;review
+intake.py;138;python_string;scam signal(s);;review
