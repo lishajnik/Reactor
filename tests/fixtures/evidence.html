@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Reactor — проверка сбора информации</title>
+
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        form {
+            border: 1px solid #aaa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        label, input {
+            display: block;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Лабораторная страница Reactor</h1>
+    <p>Проверка анализа HTML. Сбор данных отключён.</p>
+
+    <form method="get">
+        <h2>Тестовая форма №1</h2>
+
+        <label for="email">Электронная почта</label>
+        <input id="email"
+               type="email"
+               autocomplete="email"
+               disabled>
+
+        <label for="phone">Номер телефона</label>
+        <input id="phone"
+               type="tel"
+               autocomplete="tel"
+               disabled>
+    </form>
+
+    <form method="get">
+        <h2>Тестовая форма №2</h2>
+
+        <label for="address">Адрес</label>
+        <input id="address"
+               type="text"
+               autocomplete="street-address"
+               disabled>
+    </form>
+
+    <h2>Тестовые внешние ссылки</h2>
+
+    <a href="https://cdn.example.invalid/resource">
+        Внешний ресурс
+    </a>
+
+    <a href="https://api.example.invalid/">
+        Внешний API
+    </a>
+
+    <a href="https://stripe.com/">
+        Справочная ссылка на платёжный сервис
+    </a>
+
+</body>
+</html>
