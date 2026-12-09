@@ -18,6 +18,17 @@ def is_public_ip(address):
         if ip.ipv4_mapped is not None:
             ip = ip.ipv4_mapped
 
+    if isinstance(ip, ipaddress.IPv6Address):
+        blocked_networks = (
+            ipaddress.ip_network("2002::/16"),
+            ipaddress.ip_network("2001::/32"),
+            ipaddress.ip_network("64:ff9b::/96"),
+            ipaddress.ip_network("64:ff9b:1::/48"),
+        )
+
+        if any(ip in net for net in blocked_networks):
+            return False
+
     return (
         ip.is_global
         and not ip.is_private
@@ -61,6 +72,15 @@ def parse_network_url(url):
 
         host = parsed.hostname.rstrip(".").lower()
         port = parsed.port
+
+        expected_port = (
+            443 if parsed.scheme == "https" else 80
+        )
+
+        if port is not None and port != expected_port:
+            raise UnsafeURLError(
+                "Нестандартный сетевой порт запрещён"
+            )
 
         if "%" in host:
             raise UnsafeURLError(
@@ -134,3 +154,61 @@ def validate_public_url(url):
         **target,
         "addresses": addresses,
     }
+
+
+def prepare_connection(url):
+    """Подготавливает проверенные параметры соединения."""
+
+    target = validate_public_url(url)
+
+    addresses = tuple(target["addresses"])
+
+    if not addresses:
+        raise UnsafeURLError(
+            "Нет разрешённых адресов"
+        )
+
+    for address in addresses:
+        if not is_public_ip(address):
+            raise UnsafeURLError(
+                "Обнаружен запрещённый IP"
+            )
+
+    return {
+        "host": target["host"],
+        "port": target["port"],
+        "scheme": target["scheme"],
+        "addresses": addresses,
+        "connect_ip": addresses[0],
+    }
+
+
+def verify_peer_address(expected_ip, actual_ip):
+    """Проверяет соответствие адреса удалённого узла."""
+
+    try:
+        expected = ipaddress.ip_address(expected_ip)
+        actual = ipaddress.ip_address(actual_ip)
+
+        if isinstance(expected, ipaddress.IPv6Address):
+            expected = expected.ipv4_mapped or expected
+
+        if isinstance(actual, ipaddress.IPv6Address):
+            actual = actual.ipv4_mapped or actual
+
+    except ValueError as exc:
+        raise UnsafeURLError(
+            "Некорректный IP-адрес соединения"
+        ) from exc
+
+    if not is_public_ip(str(actual)):
+        raise UnsafeURLError(
+            "Соединение с запрещённым IP"
+        )
+
+    if actual != expected:
+        raise UnsafeURLError(
+            "IP соединения не совпадает с проверенным"
+        )
+
+    return True
