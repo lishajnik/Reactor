@@ -180,6 +180,27 @@ def investigate_isolated(
     return result
 
 
+def analyze_local_evidence(result, output_dir, config=None):
+    """Формирует черновик описания локального тестового исследования."""
+
+    validate_fixture_url(result["url"])
+
+    if result.get("status") != "completed":
+        raise ValueError("Исследование не завершено")
+
+    from llm_bridge import analyze_evidence
+
+    analysis = analyze_evidence(
+        result,
+        output_dir=output_dir,
+        config=config,
+    )
+
+    analysis["requires_review"] = True
+
+    return analysis
+
+
 def main():
     parser = argparse.ArgumentParser()
 

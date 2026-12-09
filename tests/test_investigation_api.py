@@ -126,3 +126,37 @@ def test_invalid_image(tmp_path):
         "a" * 32,
         "desktop.png",
     ) is None
+
+
+def test_worker_description_result(monkeypatch):
+    result = {
+        "status": "completed",
+        "url": "http://127.0.0.1:8765/evidence.html",
+        "title": "Учебная страница",
+        "description_ru": "Синтетическая тестовая страница.",
+        "description_en": "Synthetic test page.",
+        "model_version": "test-model",
+        "llm_mode": "llm",
+        "requires_review": True,
+    }
+
+    monkeypatch.setattr(
+        api,
+        "run_isolated_investigation",
+        lambda *args, **kwargs: {
+            "timed_out": False,
+            "stdout": json.dumps(result),
+        },
+    )
+
+    api.worker(result["url"])
+
+    state = api.get_status()
+    data = state["result"]
+
+    assert state["status"] == "completed"
+    assert data["description_ru"] == result["description_ru"]
+    assert data["description_en"] == result["description_en"]
+    assert data["model_version"] == "test-model"
+    assert data["requires_review"] is True
+    assert state["running"] is False
