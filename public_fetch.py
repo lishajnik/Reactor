@@ -1,3 +1,4 @@
+from domain_guard import ensure_investigation_allowed
 """Контролируемое получение публичных HTML-страниц."""
 
 import codecs
@@ -168,13 +169,23 @@ def decode_html(body, content_type=""):
         ), "utf-8"
 
 
+def validate_investigation_url(url):
+    """Проверяет сетевые ограничения и защищённые домены."""
+
+    target = parse_network_url(url)
+
+    ensure_investigation_allowed(url)
+
+    return target
+
+
 def fetch_public(url, limits=None):
     """Получает HTML с контролем каждого перехода."""
 
     if limits is None:
         limits = InvestigationLimits()
 
-    guard = RedirectGuard(parse_network_url)
+    guard = RedirectGuard(validate_investigation_url)
 
     current_url = guard.start(url)
 
