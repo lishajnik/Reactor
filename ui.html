@@ -717,6 +717,47 @@ async function pollInvestigation() {
 
       renderInvestigation(data.result);
 
+      const analysis = data.result.llm_analysis;
+
+      if (analysis) {
+        const panel = document.createElement('section');
+
+        const heading = document.createElement('h3');
+        heading.textContent = 'Предварительный анализ LLM';
+        panel.appendChild(heading);
+
+        const warning = document.createElement('p');
+        warning.className = 'warn';
+        warning.textContent =
+          'Черновик. Выводы модели требуют проверки специалистом.';
+        panel.appendChild(warning);
+
+        const fields = [
+          ['Тип схемы (предварительно)', 'scam_type'],
+          ['Модель', 'model_version'],
+          ['Режим анализа', 'llm_mode'],
+          ['Описание на русском', 'description_ru'],
+          ['Описание на английском', 'description_en'],
+          ['Предупреждение', 'llm_warning']
+        ];
+
+        for (const [label, key] of fields) {
+          if (!analysis[key]) continue;
+
+          const title = document.createElement('strong');
+          title.textContent = label;
+          panel.appendChild(title);
+
+          const text = document.createElement('p');
+          text.textContent = analysis[key];
+          text.style.whiteSpace = 'pre-wrap';
+          panel.appendChild(text);
+        }
+
+        $('#investigation-results').appendChild(panel);
+      }
+
+
       const description =
         data.result.description_ru ||
         data.result.description ||

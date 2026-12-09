@@ -159,6 +159,27 @@ def investigate_isolated(
             "message": str(exc),
         })
 
+    if not public and result["status"] == "completed":
+        try:
+            validate_fixture_url(result["url"])
+            validate_fixture_url(result["final_url"])
+
+            analysis = analyze_local_evidence(
+                result,
+                output_dir=output,
+            )
+
+            # Черновик исследования хранится отдельно
+            # от текста жалобы.
+            result["llm_analysis"] = analysis
+
+        except Exception:
+            result["llm_analysis"] = {
+                "llm_mode": "error",
+                "llm_warning": "Не удалось выполнить LLM-анализ",
+                "requires_review": True,
+            }
+
     result["pages_visited"] = limits.pages_visited
     result["limits"] = limits.snapshot()
     result["finished_at"] = now()
