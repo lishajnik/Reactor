@@ -151,7 +151,7 @@ details summary{cursor:pointer;color:var(--dim);font-size:12px;margin-bottom:8px
     <input id="url" type="text" placeholder="https://www.example.top/" autocomplete="off" spellcheck="false">
     <div class="row">
       <div>
-        <label>Цель исследования</label>
+        <label>Защищаемый бренд</label>
         <input type="hidden" id="brand" value="goldapple">
         <div style="padding:10px">
           <strong>Золотое Яблоко</strong>
@@ -163,6 +163,31 @@ details summary{cursor:pointer;color:var(--dim);font-size:12px;margin-bottom:8px
         <input id="comment" type="text" placeholder="Формируется автоматически, если поле пустое">
       </div>
     </div>
+  </div>
+
+  <div class="card" id="investigation-panel">
+    <h2>Исследование ресурса</h2>
+
+    <p class="note">
+      Тестовый режим. Исследование выполняется
+      в изолированном браузере.
+      Жалобы не отправляются.
+    </p>
+
+    <button class="ghost"
+            id="btn-investigate"
+            type="button">
+      Исследовать ресурс
+    </button>
+
+    <p id="investigation-status"
+       class="note"
+       role="status"
+       aria-live="polite">
+      Исследование не запущено
+    </p>
+
+    <div id="investigation-results"></div>
   </div>
 
   <div class="step">Шаг 3 — каналы реагирования</div>
@@ -567,6 +592,213 @@ async function reportChecked() {
       above to drive the vendor forms.</p></div>`;
   liveTick();
 }
+
+
+async function startInvestigation() {
+  const url = $('#url').value.trim();
+  const button = $('#btn-investigate');
+  const status = $('#investigation-status');
+  const results = $('#investigation-results');
+
+  if (!url) {
+    status.textContent = 'Укажите URL ресурса';
+    return;
+  }
+
+  button.disabled = true;
+  results.replaceChildren();
+
+  status.textContent = 'Запуск исследования…';
+
+  try {
+    const response = await fetch('/api/investigate', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({url})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      status.textContent = data.error || 'Ошибка запуска';
+      button.disabled = false;
+      return;
+    }
+
+    pollInvestigation();
+
+  } catch (error) {
+    status.textContent = 'Ошибка соединения с Reactor';
+    button.disabled = false;
+  }
+}
+
+
+async function pollInvestigation() {
+  const status = $('#investigation-status');
+
+  try {
+    const response = await fetch(
+      '/api/investigation-status',
+      {cache: 'no-store'}
+    );
+
+    if (!response.ok) {
+      throw new Error('Status unavailable');
+    }
+
+    const data = await response.json();
+
+    if (data.running) {
+      status.textContent = 'Выполняется исследование…';
+      setTimeout(pollInvestigation, 1000);
+      return;
+    }
+
+    const labels = {
+      completed: 'Исследование завершено',
+      failed: 'Исследование завершилось с ошибкой',
+      partial: 'Исследование завершено частично',
+      idle: 'Исследование не запущено'
+    };
+
+    status.textContent =
+      labels[data.status] || 'Неизвестный статус';
+
+    if (data.error) {
+      status.textContent += ': ' + data.error;
+    }
+
+    if (data.result) {
+      renderInvestigation(data.result);
+    }
+
+  } catch (error) {
+    status.textContent = 'Не удалось получить статус';
+  }
+
+  $('#btn-investigate').disabled = false;
+}
+
+
+const INVESTIGATION_FIELD_LABELS = {
+  address: 'Адрес',
+  email: 'Электронная почта',
+  phone: 'Номер телефона',
+  password: 'Пароль',
+  username: 'Имя пользователя',
+  personal_name: 'ФИО',
+  card_number: 'Номер банковской карты',
+  card_expiration: 'Срок действия карты',
+  card_security_code: 'CVV/CVC',
+  otp: 'Код подтверждения',
+  other: 'Другие данные'
+};
+
+function renderInvestigation(result) {
+  const root = $('#investigation-results');
+
+  root.replaceChildren();
+
+  function addText(tag, value) {
+    const el = document.createElement(tag);
+    el.textContent = String(value ?? '');
+    root.appendChild(el);
+    return el;
+  }
+
+  addText('h2', 'Результаты исследования');
+
+  addText('p', 'URL: ' + (result.url || '—'));
+  addText('p', 'Конечный URL: ' + (result.final_url || '—'));
+  addText('p', 'Заголовок: ' + (result.title || '—'));
+  addText('p', 'HTTP-статус: ' + (result.http_status || '—'));
+  addText('p', 'Форм: ' + (result.forms || []).length);
+  addText('p', 'Полей: ' + (result.field_count || 0));
+
+  addText(
+    'p',
+    'Запрашиваемые данные: ' +
+    ((result.requested_data || []).map(
+      field => INVESTIGATION_FIELD_LABELS[field] || field
+    ).join(', ') || 'Не обнаружены')
+  );
+
+  addText(
+    'p',
+    'Внешние домены: ' +
+    ((result.external_domains || []).join(', ') || 'Не обнаружены')
+  );
+
+  if (result.errors && result.errors.length) {
+    addText('h3', 'Ошибки исследования');
+
+    result.errors.forEach(error => {
+      addText('p', error.message || 'Ошибка');
+    });
+  }
+
+  const id = result.investigation_id || '';
+
+  if (/^[0-9a-f]{32}$/.test(id)) {
+    addText('h3', 'Галерея скриншотов');
+
+    const labels = {
+      desktop: 'Компьютер',
+      mobile: 'Мобильное устройство',
+      viewport: 'Первый экран',
+      form: 'HTML-форма'
+    };
+
+    for (const screenshot of result.screenshots || []) {
+      if (!/^(desktop|mobile|viewport|form_[1-3])\.png$/.test(
+        screenshot.path || ''
+      )) {
+        continue;
+      }
+
+      const figure = document.createElement('figure');
+      const img = document.createElement('img');
+      const caption = document.createElement('figcaption');
+
+      img.src = '/api/investigation-image/' +
+        id + '/' + screenshot.path;
+
+      img.alt = labels[screenshot.type] || 'Скриншот';
+
+      img.style.maxWidth = '100%';
+      img.style.maxHeight = '420px';
+      img.style.objectFit = 'contain';
+
+      caption.textContent = img.alt;
+
+      figure.append(img, caption);
+      root.appendChild(figure);
+    }
+  }
+
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  const text = document.createElement('pre');
+
+  summary.textContent = 'Собранный текст страницы';
+  text.textContent = result.text || 'Текст отсутствует';
+  text.style.whiteSpace = 'pre-wrap';
+  text.style.overflowWrap = 'anywhere';
+
+  details.append(summary, text);
+  root.appendChild(details);
+
+  const warning = addText(
+    'p',
+    'Результаты требуют ручной проверки оператором.'
+  );
+
+  warning.className = 'warn';
+}
+
+$('#btn-investigate').onclick = startInvestigation;
+
 
 async function go(submit) {
   const url = $('#url').value.trim();
