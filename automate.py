@@ -282,7 +282,18 @@ async def replay(page, steps, values):
                     wanted = values.get("brand" if gen == "brand" else "domain") or ""
                     hit = await pick_option_matching(loc, wanted) if wanted else None
                     if not hit:
-                        flags.append(f"{gen} dropdown: no option for '{wanted}', left untouched")
+                        if gen == "brand":
+                            flags.append(
+                                "Бренд отсутствует в списке. "
+                                "Проверьте наличие категории «Другое» (Other). "
+                                "Укажите «Золотое Яблоко (goldapple.ru)» "
+                                "в комментарии после проверки."
+                            )
+                        else:
+                            flags.append(
+                                "Нужный домен отсутствует в списке. "
+                                "Требуется ручная проверка."
+                            )
                         continue
                 else:
                     await loc.select_option(value=st.get("value"), timeout=2500)
