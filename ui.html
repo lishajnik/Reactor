@@ -723,7 +723,14 @@ async function pollInvestigation() {
         '';
 
       if (description && !$('#comment').value.trim()) {
-        $('#comment').value = description;
+        if (confirm(
+          'Проверьте черновик описания. ' +
+          'Выводы LLM могут быть ошибочными.\n\n' +
+          description +
+          '\n\nИспользовать этот текст для дальнейшего редактирования?'
+        )) {
+          $('#comment').value = description;
+        }
       }
 
       if (data.result.status === 'completed' ||
