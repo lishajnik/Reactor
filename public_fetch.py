@@ -1,5 +1,7 @@
 """Контролируемое получение публичных HTML-страниц."""
 
+import codecs
+import re
 import http.client
 import ipaddress
 import socket
@@ -100,6 +102,70 @@ class PinnedConnection(http.client.HTTPConnection):
         except BaseException:
             sock.close()
             raise
+
+
+def decode_html(body, content_type=""):
+    """Декодирует HTML с учётом заявленной кодировки."""
+
+    raw = bytes(body)
+
+    if raw.startswith(codecs.BOM_UTF8):
+        return raw.decode("utf-8-sig"), "utf-8-sig"
+
+    if raw.startswith((
+        codecs.BOM_UTF16_LE,
+        codecs.BOM_UTF16_BE,
+    )):
+        return raw.decode(
+            "utf-16", errors="replace"
+        ), "utf-16"
+
+    allowed = {
+        "utf-8",
+        "cp1251",
+        "koi8-r",
+        "iso8859-5",
+        "cp866",
+        "cp1252",
+        "iso8859-1",
+    }
+
+    candidates = []
+
+    for value in (
+        content_type,
+        raw[:4096].decode("ascii", errors="ignore"),
+    ):
+        match = re.search(
+            r"""charset\s*=\s*["']?([a-zA-Z0-9._-]+)""",
+            value,
+            re.IGNORECASE,
+        )
+
+        if match:
+            candidates.append(match.group(1))
+
+    for candidate in candidates:
+        try:
+            encoding = codecs.lookup(candidate).name
+
+            if encoding in allowed:
+                return raw.decode(
+                    encoding,
+                    errors="replace",
+                ), encoding
+
+        except LookupError:
+            continue
+
+    try:
+        return raw.decode("utf-8"), "utf-8"
+
+    except UnicodeDecodeError:
+        return raw.decode(
+            "utf-8",
+            errors="replace",
+        ), "utf-8"
 
 
 def fetch_public(url, limits=None):
@@ -206,6 +272,10 @@ def fetch_public(url, limits=None):
 
             limits.check_time()
 
+            html, charset = decode_html(
+                body, content_type
+            )
+
             return {
                 "url": url,
                 "final_url": current_url,
@@ -213,10 +283,8 @@ def fetch_public(url, limits=None):
                 "redirects": list(guard.history),
                 "content_type": content_type,
                 "connected_ip": target["connect_ip"],
-                "html": body.decode(
-                    "utf-8",
-                    errors="replace",
-                ),
+                "html": html,
+                "charset": charset,
                 "limits": limits.snapshot(),
             }
 

@@ -176,3 +176,70 @@ def test_fetch_html(monkeypatch):
     assert result["limits"]["pages_visited"] == 1
 
     connection.close.assert_called_once()
+
+
+@pytest.mark.parametrize("encoding", [
+    "utf-8",
+    "windows-1251",
+    "koi8-r",
+    "iso-8859-5",
+    "cp866",
+])
+def test_html_header_charset(encoding):
+    text = "<html>Золотое Яблоко</html>"
+
+    body = text.encode(encoding)
+
+    result, charset = pf.decode_html(
+        body,
+        f"text/html; charset={encoding}",
+    )
+
+    assert result == text
+
+
+def test_html_meta_charset():
+    text = (
+        '<meta charset="windows-1251">'
+        '<h1>Золотое Яблоко</h1>'
+    )
+
+    result, charset = pf.decode_html(
+        text.encode("cp1251"),
+        "text/html",
+    )
+
+    assert result == text
+    assert charset == "cp1251"
+
+
+def test_html_utf8_bom():
+    text = "<html>Привет</html>"
+
+    result, charset = pf.decode_html(
+        text.encode("utf-8-sig")
+    )
+
+    assert result == text
+    assert charset == "utf-8-sig"
+
+
+def test_html_unknown_charset():
+    result, charset = pf.decode_html(
+        b"<html>Test</html>",
+        "text/html; charset=unknown",
+    )
+
+    assert result == "<html>Test</html>"
+    assert charset == "utf-8"
+
+
+def test_html_utf16_bom():
+    text = "<html>Привет</html>"
+
+    result, charset = pf.decode_html(
+        text.encode("utf-16")
+    )
+
+    assert result == text
+    assert charset == "utf-16"
