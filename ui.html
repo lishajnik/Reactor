@@ -149,6 +149,7 @@ details summary{cursor:pointer;color:var(--dim);font-size:12px;margin-bottom:8px
     <h2>Исследуемый ресурс</h2>
     <label>URL подозрительного ресурса</label>
     <input id="url" type="text" placeholder="https://www.example.top/" autocomplete="off" spellcheck="false">
+    <p id="manual-brand-warning" class="warn" hidden></p>
     <div class="row">
       <div>
         <label>Защищаемый бренд</label>
@@ -859,6 +860,36 @@ function renderInvestigation(
 
   warning.className = 'warn';
 }
+
+
+function updateManualBrandWarning() {
+  const url = $('#url').value.trim().toLowerCase();
+  const warning = $('#manual-brand-warning');
+
+  const keywords = [
+    'goldapple',
+    'gold-apple',
+    'gold apple',
+    'золотое яблоко',
+    'золотого яблока',
+    'золотому яблоку'
+  ];
+
+  const matches = keywords.some(
+    keyword => url.includes(keyword)
+  );
+
+  warning.hidden = !url || matches;
+  warning.textContent =
+    'В URL нет явных признаков бренда. ' +
+    'Требуется проверка специалистом.';
+}
+
+$('#url').addEventListener(
+  'input', updateManualBrandWarning
+);
+
+updateManualBrandWarning();
 
 $('#btn-investigate').onclick = startInvestigation;
 
