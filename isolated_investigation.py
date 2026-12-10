@@ -159,10 +159,8 @@ def investigate_isolated(
             "message": str(exc),
         })
 
-    if not public and result["status"] == "completed":
+    if result["status"] == "completed":
         try:
-            validate_fixture_url(result["url"])
-            validate_fixture_url(result["final_url"])
 
             analysis = analyze_local_evidence(
                 result,
@@ -202,9 +200,7 @@ def investigate_isolated(
 
 
 def analyze_local_evidence(result, output_dir, config=None):
-    """Формирует черновик описания локального тестового исследования."""
-
-    validate_fixture_url(result["url"])
+    """Формирует черновик описания тестового исследования."""
 
     if result.get("status") != "completed":
         raise ValueError("Исследование не завершено")

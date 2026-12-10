@@ -169,6 +169,13 @@ def decode_html(body, content_type=""):
         ), "utf-8"
 
 
+def normalize_url(value):
+    parts = urlsplit(value)
+    return parts._replace(
+        path=parts.path or "/",
+        fragment="",
+    ).geturl()
+
 def validate_investigation_url(url):
     """Проверяет сетевые ограничения и защищённые домены."""
 
@@ -289,7 +296,7 @@ def fetch_public(url, limits=None):
 
             return {
                 "url": url,
-                "final_url": current_url,
+                "final_url": normalize_url(current_url),
                 "http_status": status,
                 "redirects": list(guard.history),
                 "content_type": content_type,

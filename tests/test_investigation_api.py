@@ -32,7 +32,13 @@ def test_invalid_target(payload):
     assert "error" in result
 
 
-def test_parallel_investigation_blocked():
+def test_parallel_investigation_blocked(monkeypatch):
+    monkeypatch.setattr(
+        api,
+        "parse_network_url",
+        lambda url: None,
+    )
+
     api.STATE["running"] = True
 
     code, result = api.start_investigation({
@@ -40,6 +46,7 @@ def test_parallel_investigation_blocked():
     })
 
     assert code == 409
+    assert "error" in result
 
 
 def test_worker_result(monkeypatch):

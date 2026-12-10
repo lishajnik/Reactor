@@ -7,8 +7,7 @@ import threading
 from pathlib import Path
 
 from investigation_runner import run_isolated_investigation
-from safe_fetch import validate_fixture_url
-
+from network_guard import parse_network_url
 
 ROOT = Path(__file__).resolve().parent
 ARTIFACTS = ROOT / "artifacts" / "ui_investigations"
@@ -33,7 +32,7 @@ def worker(url):
         execution = run_isolated_investigation(
             url,
             output_dir=ARTIFACTS,
-            public=False,
+            public=True,
         )
 
         if execution["timed_out"]:
@@ -79,14 +78,9 @@ def start_investigation(payload):
         return 400, {"error": "Укажите URL"}
 
     try:
-        validate_fixture_url(url)
+        parse_network_url(url)
     except ValueError:
-        return 400, {
-            "error": (
-                "Пока доступны только локальные "
-                "тестовые страницы"
-            )
-        }
+        return 400, {"error": "Недопустимый адрес"}
 
     with LOCK:
         if STATE["running"]:
