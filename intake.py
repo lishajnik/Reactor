@@ -23,10 +23,10 @@ DEOBF = [
 
 URL_RE = re.compile(r"""(?xi)
     \b(?:https?://)?                      # optional scheme
-    (?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+   # labels
+    (?:[a-zа-яё0-9](?:[a-zа-яё0-9-]{0,61}[a-zа-яё0-9])?\.)+   # labels
     (?:com|net|org|top|xyz|icu|cyou|shop|store|online|site|club|live|vip|cc|co|io|me|
        info|biz|link|click|fun|life|world|today|app|dev|pro|asia|sg|my|hk|tw|cn|id|ph|
-       th|vn|in|uk|ru|tk|ml|ga|cf|gq|buzz|rest|autos|bond|cfd|sbs|lol|mom|quest)
+       th|vn|in|uk|ru|tk|ml|ga|cf|gq|buzz|rest|autos|bond|cfd|sbs|lol|mom|quest|kz|by|sa|ae|qa|su|xn--p1ai|рф|рус|бел)
     \b(?:/[^\s<>"'()\[\]]*)?              # optional path
 """)
 
@@ -45,14 +45,60 @@ BRAND_HINTS = {
 
 # Phrases that mark the message as a scam - shown back so you can paste them into a report.
 LURES = [
-    (r"verif(y|ication)", 'Требование подтверждения'),
-    (r"suspend|deactivat|blocked|locked", 'Угроза блокировки аккаунта'),
-    (r"unusual (login|activity)|new device|logged in from", 'Поддельное предупреждение безопасности'),
-    (r"within \d+ ?(hours?|hrs?|minutes?|mins?)|immediately|urgent", 'Искусственная срочность'),
-    (r"click (the )?link|tap (the )?link|follow the link", 'Побуждение перейти по ссылке'),
-    (r"one[- ]?time|otp|code|password|pin", 'Запрос кода или пароля'),
-    (r"prize|reward|refund|claim|won", 'Приманка в виде предложения'),
-    (r"deliver|parcel|package|customs|shipping", 'Поддельная доставка'),
+    (
+        r"verif(y|ication)|подтверд|верифиц|подтвержден",
+        "Требование подтверждения"
+    ),
+    (
+        r"suspend|deactivat|blocked|locked|заблокир|блокиров|приостанов",
+        "Угроза блокировки аккаунта"
+    ),
+    (
+        r"unusual (login|activity)|new device|logged in from|"
+        r"подозрительн\w* вход|новое устройство|необычн\w* активност",
+        "Поддельное предупреждение безопасности"
+    ),
+    (
+        r"within \d+ ?(hours?|hrs?|minutes?|mins?)|immediately|urgent|"
+        r"срочно|немедленно|только сегодня|последний шанс|"
+        r"в течение \d+",
+        "Искусственная срочность"
+    ),
+    (
+        r"click (the )?link|tap (the )?link|follow the link|"
+        r"перейд\w* по ссылке|нажмите на ссылку",
+        "Побуждение перейти по ссылке"
+    ),
+    (
+        r"one[- ]?time|otp|code|password|pin|"
+        r"\bкод\w*|\bпарол\w*|пин-код|cvv|cvc",
+        "Запрос кода или пароля"
+    ),
+    (
+        r"prize|reward|refund|claim|won|"
+        r"приз|розыгрыш|подарок|выиграл|выигрыш|"
+        r"возврат|бьюти-бокс|бонус",
+        "Приманка в виде предложения"
+    ),
+    (
+        r"deliver|parcel|package|customs|shipping|"
+        r"доставк|посылк|курьер|отправлени",
+        "Поддельная доставка"
+    ),
+    (
+        r"bank card|credit card|номер карты|"
+        r"банковск\w* карт|срок действия",
+        "Запрос банковских данных"
+    ),
+    (
+        r"распродаж|скидк|акци[яию]|"
+        r"sale|discount",
+        "Приманка в виде акции"
+    ),
+    (
+        r"опрос|анкет|survey",
+        "Предложение пройти опрос"
+    ),
 ]
 
 
@@ -130,12 +176,18 @@ def parse(text, known_hosts=(), allow_touch=True):
             "url": final, "host": host,
             "domain": fs.registrable_domain(host) if host else "",
             "original": u if final != u else None,
-            "brand": guess_brand(text, final),
+            "brand": BRAND_ID,
+            "brand_match": has_brand_hints(text, final),
+            "brand_warning": (
+                ""
+                if has_brand_hints(text, final)
+                else "Нет явных признаков бренда. Требуется проверка специалистом."
+            ),
             "note": note,
             "already_reported": host in set(known_hosts),
         })
     return {"targets": out, "lures": hint,
-            "summary": (f"{len(out)} link(s)" + (f", {len(hint)} scam signal(s)" if hint else ""))}
+            "summary": (f"Найдено ссылок: {len(out)}" + (f", признаков мошенничества: {len(hint)}" if hint else ""))}
 
 
 def selftest():

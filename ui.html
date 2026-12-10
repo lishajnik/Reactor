@@ -115,7 +115,7 @@ details summary{cursor:pointer;color:var(--dim);font-size:12px;margin-bottom:8px
         <input type="text" id="ct_min" value="60" style="width:52px" onchange="saveCT()"> мин.</label>
       <label style="display:flex;gap:6px;align-items:center;margin:0">Бренды
         <input type="text" id="ct_kw" style="width:230px" onchange="saveCT()"
-          placeholder="telegram, whatsapp"></label>
+          placeholder="goldapple, gold-apple, золотое яблоко"></label>
       <button class="ghost" onclick="scanCT()">Проверить сейчас</button>
       <span id="ct_note" class="note"></span>
     </div>
@@ -149,16 +149,54 @@ details summary{cursor:pointer;color:var(--dim);font-size:12px;margin-bottom:8px
     <h2>Исследуемый ресурс</h2>
     <label>URL подозрительного ресурса</label>
     <input id="url" type="text" placeholder="https://www.example.top/" autocomplete="off" spellcheck="false">
+    <p id="manual-brand-warning" class="warn" hidden></p>
     <div class="row">
       <div>
-        <label>Имитируемый бренд (необязательно)</label>
-        <select id="brand"><option value="">— не указан / неизвестен —</option></select>
+        <label>Защищаемый бренд</label>
+        <input type="hidden" id="brand" value="goldapple">
+        <div style="padding:10px">
+          <strong>Золотое Яблоко</strong>
+          <span class="note">(goldapple.ru)</span>
+        </div>
       </div>
       <div>
         <label>Дополнительное описание для жалоб (необязательно)</label>
-        <input id="comment" type="text" placeholder="Формируется автоматически, если поле пустое">
+        <textarea id="comment"
+          rows="5"
+          style="width:100%;resize:vertical"
+          placeholder="Описание ресурса. Проверьте и при необходимости отредактируйте его."></textarea>
+        <p class="note">
+          Автоматически сформированное описание
+          является черновиком и требует проверки
+          специалистом.
+        </p>
       </div>
     </div>
+  </div>
+
+  <div class="card" id="investigation-panel">
+    <h2>Исследование ресурса</h2>
+
+    <p class="note">
+      Тестовый режим. Исследование выполняется
+      в изолированном браузере.
+      Жалобы не отправляются.
+    </p>
+
+    <button class="ghost"
+            id="btn-investigate"
+            type="button">
+      Исследовать ресурс
+    </button>
+
+    <p id="investigation-status"
+       class="note"
+       role="status"
+       aria-live="polite">
+      Исследование не запущено
+    </p>
+
+    <div id="investigation-results"></div>
   </div>
 
   <div class="step">Шаг 3 — каналы реагирования</div>
@@ -246,6 +284,30 @@ details summary{cursor:pointer;color:var(--dim);font-size:12px;margin-bottom:8px
 <!-- ------------------------------------------------------------ HISTORY -->
 <section id="tab-history" class="hide">
   <div class="card">
+    <h2>История исследований</h2>
+
+    <p class="note">
+      Результаты исследования сохраняются локально.
+      Исследование не означает отправку жалобы
+      или подтверждение мошенничества.
+    </p>
+
+    <button class="ghost"
+            onclick="loadInvestigationHistory()">
+      Обновить список
+    </button>
+
+    <div id="investigation-history"
+         style="margin-top:12px">
+      Загрузка…
+    </div>
+
+    <div id="history-investigation-details"
+         style="margin-top:12px">
+    </div>
+  </div>
+
+  <div class="card">
     <h2>Ресурсы, на которые поданы жалобы</h2>
     <p class="note">Для каждого ресурса создаётся отдельная карточка дела: <code>reports/&lt;host&gt;/case.json</code>.
       Доказательства отправки жалоб с отметками времени используются для последующей эскалации в ICANN.</p>
@@ -309,7 +371,7 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
   ['report','settings','history'].forEach(t =>
     $('#tab-' + t).classList.toggle('hide', t !== b.dataset.tab));
-  if (b.dataset.tab === 'history') { loadRuns(); loadRecipes(); loadCampaigns(); }
+  if (b.dataset.tab === 'history') { loadRuns(); loadRecipes(); loadCampaigns(); loadInvestigationHistory(); }
   if (b.dataset.tab === 'settings') loadWiring();
 });
 
@@ -330,9 +392,6 @@ async function boot() {
     <label><input type="checkbox" class="site" value="${s.id}" ${s.skip ? '' : 'checked'}>
       <span>${esc(s.name)}<br><span class="k">${s.skip ? 'unavailable' : s.kind}</span></span></label>`).join('');
   document.querySelectorAll('.site').forEach(c => c.onchange = countSites);
-  const brands = ['telegram','whatsapp','binance','coinbase','paypal','apple','microsoft',
-                  'amazon','google','netflix','facebook','instagram','meta'];
-  $('#brand').innerHTML += brands.map(b => `<option value="${b}">${b}</option>`).join('');
 }
 const STATE_LABEL = {suspended:['ok','Заблокирован регистратором'],
   offline:['warn','Недоступен, но зарегистрирован'], down:['ok','Работа прекращена'],
@@ -519,7 +578,8 @@ async function scanMessage() {
       <div style="flex:1">
         <h3>${esc(t.url)}</h3>
         <div>
-          ${t.brand ? `<span class="pill b">${esc(t.brand)}</span>` : '<span class="pill">Бренд не определён</span>'}
+          <span class="pill b">Золотое Яблоко</span>
+          ${t.brand_warning ? `<span class="pill w">${esc(t.brand_warning)}</span>` : ''}
           <span class="pill">${esc(t.domain)}</span>
           ${t.already_reported ? '<span class="pill w">Жалоба уже подавалась</span>' : ''}
           ${t.original ? `<span class="pill">Исходная ссылка: ${esc(t.original)}</span>` : ''}
@@ -538,7 +598,7 @@ async function scanMessage() {
 function useTarget(i) {
   const t = TARGETS[i];
   $('#url').value = t.url;
-  $('#brand').value = t.brand || '';
+  $('#brand').value = 'goldapple';
   $('#url').scrollIntoView({behavior:'smooth', block:'center'});
   $('#url').focus();
 }
@@ -551,7 +611,7 @@ async function reportChecked() {
   const box = $('#batchout');
   box.innerHTML = '<p class="note">Обработка жалоб…</p>';
   const d = await (await fetch('/api/report-batch', {method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({targets: picks.map(p => ({url: p.url, brand: p.brand}))})})).json();
+    body: JSON.stringify({targets: picks.map(p => ({url: p.url, brand: 'goldapple'}))})})).json();
   box.innerHTML = `<div class="card" style="background:#0d1117;margin-top:12px">
     <h2>Результаты пакетной обработки</h2>
     <table><tr><th>Ссылка</th><th>Регистратор</th><th>Сервисы блокировки</th><th>Черновики</th></tr>` +
@@ -566,6 +626,332 @@ async function reportChecked() {
   liveTick();
 }
 
+
+async function startInvestigation() {
+  const url = $('#url').value.trim();
+  const button = $('#btn-investigate');
+  const status = $('#investigation-status');
+  const results = $('#investigation-results');
+
+  if (!url) {
+    status.textContent = 'Укажите URL ресурса';
+    return;
+  }
+
+  button.disabled = true;
+  $('#url').readOnly = true;
+  results.replaceChildren();
+
+  status.textContent = 'Запуск исследования…';
+
+  try {
+    const response = await fetch('/api/investigate', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({url})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      status.textContent = data.error || 'Ошибка запуска';
+      button.disabled = false;
+      $('#url').readOnly = false;
+      return;
+    }
+
+    pollInvestigation();
+
+  } catch (error) {
+    status.textContent = 'Ошибка соединения с Reactor';
+    button.disabled = false;
+      $('#url').readOnly = false;
+  }
+}
+
+
+async function pollInvestigation() {
+  const status = $('#investigation-status');
+
+  try {
+    const response = await fetch(
+      '/api/investigation-status',
+      {cache: 'no-store'}
+    );
+
+    if (!response.ok) {
+      throw new Error('Status unavailable');
+    }
+
+    const data = await response.json();
+
+    if (data.running) {
+      status.textContent = 'Выполняется исследование…';
+      setTimeout(pollInvestigation, 1000);
+      return;
+    }
+
+    const labels = {
+      completed: 'Исследование завершено',
+      failed: 'Исследование завершилось с ошибкой',
+      partial: 'Исследование завершено частично',
+      idle: 'Исследование не запущено'
+    };
+
+    status.textContent =
+      labels[data.status] || 'Неизвестный статус';
+
+    if (data.error) {
+      status.textContent += ': ' + data.error;
+    }
+
+    if (data.result) {
+      if (data.result.url !== $('#url').value.trim()) {
+        status.textContent =
+          'Адрес изменился. Проведите исследование заново.';
+
+        $('#btn-investigate').disabled = false;
+        $('#url').readOnly = false;
+        return;
+      }
+
+      renderInvestigation(data.result);
+
+      const analysis = data.result.llm_analysis;
+
+      if (analysis) {
+        const panel = document.createElement('section');
+
+        const heading = document.createElement('h3');
+        heading.textContent = 'Предварительный анализ LLM';
+        panel.appendChild(heading);
+
+        const warning = document.createElement('p');
+        warning.className = 'warn';
+        warning.textContent =
+          'Черновик. Выводы модели требуют проверки специалистом.';
+        panel.appendChild(warning);
+
+        const fields = [
+          ['Тип схемы (предварительно)', 'scam_type'],
+          ['Модель', 'model_version'],
+          ['Режим анализа', 'llm_mode'],
+          ['Описание на русском', 'description_ru'],
+          ['Описание на английском', 'description_en'],
+          ['Предупреждение', 'llm_warning']
+        ];
+
+        for (const [label, key] of fields) {
+          if (!analysis[key]) continue;
+
+          const title = document.createElement('strong');
+          title.textContent = label;
+          panel.appendChild(title);
+
+          const text = document.createElement('p');
+          text.textContent = analysis[key];
+          text.style.whiteSpace = 'pre-wrap';
+          panel.appendChild(text);
+        }
+
+        $('#investigation-results').appendChild(panel);
+      }
+
+
+      const description =
+        data.result.description_ru ||
+        data.result.description ||
+        '';
+
+      if (description && !$('#comment').value.trim()) {
+        if (confirm(
+          'Проверьте черновик описания. ' +
+          'Выводы LLM могут быть ошибочными.\n\n' +
+          description +
+          '\n\nИспользовать этот текст для дальнейшего редактирования?'
+        )) {
+          $('#comment').value = description;
+        }
+      }
+
+      if (data.result.status === 'completed' ||
+          data.result.status === 'partial') {
+        $('#btn-investigate').textContent =
+          'Собрать заново';
+      }
+    }
+
+  } catch (error) {
+    status.textContent = 'Не удалось получить статус';
+  }
+
+  $('#btn-investigate').disabled = false;
+  $('#url').readOnly = false;
+}
+
+
+const INVESTIGATION_FIELD_LABELS = {
+  address: 'Адрес',
+  email: 'Электронная почта',
+  phone: 'Номер телефона',
+  password: 'Пароль',
+  username: 'Имя пользователя',
+  personal_name: 'ФИО',
+  card_number: 'Номер банковской карты',
+  card_expiration: 'Срок действия карты',
+  card_security_code: 'CVV/CVC',
+  otp: 'Код подтверждения',
+  other: 'Другие данные'
+};
+
+function renderInvestigation(
+  result,
+  container = '#investigation-results'
+) {
+  const root = $(container);
+
+  root.replaceChildren();
+
+  function addText(tag, value) {
+    const el = document.createElement(tag);
+    el.textContent = String(value ?? '');
+    root.appendChild(el);
+    return el;
+  }
+
+  addText('h2', 'Результаты исследования');
+
+  addText('p', 'URL: ' + (result.url || '—'));
+  addText('p', 'Конечный URL: ' + (result.final_url || '—'));
+  addText('p', 'Заголовок: ' + (result.title || '—'));
+  addText('p', 'HTTP-статус: ' + (result.http_status || '—'));
+  addText('p', 'Форм: ' + (result.forms || []).length);
+  addText('p', 'Полей: ' + (result.field_count || 0));
+
+  addText(
+    'p',
+    'Запрашиваемые данные: ' +
+    ((result.requested_data || []).map(
+      field => INVESTIGATION_FIELD_LABELS[field] || field
+    ).join(', ') || 'Не обнаружены')
+  );
+
+  addText(
+    'p',
+    'Внешние домены: ' +
+    ((result.external_domains || []).join(', ') || 'Не обнаружены')
+  );
+
+  if (result.errors && result.errors.length) {
+    addText('h3', 'Ошибки исследования');
+
+    result.errors.forEach(error => {
+      addText('p', error.message || 'Ошибка');
+    });
+  }
+
+  const id = result.investigation_id || '';
+
+  if (/^[0-9a-f]{32}$/.test(id)) {
+    addText('h3', 'Галерея скриншотов');
+
+    const labels = {
+      desktop: 'Компьютер',
+      mobile: 'Мобильное устройство',
+      viewport: 'Первый экран',
+      form: 'HTML-форма'
+    };
+
+    for (const screenshot of result.screenshots || []) {
+      if (!/^(desktop|mobile|viewport|form_[1-3])\.png$/.test(
+        screenshot.path || ''
+      )) {
+        continue;
+      }
+
+      const figure = document.createElement('figure');
+      const img = document.createElement('img');
+      const caption = document.createElement('figcaption');
+
+      img.src = '/api/investigation-image/' +
+        id + '/' + screenshot.path;
+
+      img.alt = labels[screenshot.type] || 'Скриншот';
+
+      img.style.maxWidth = '100%';
+      img.style.maxHeight = '420px';
+      img.style.objectFit = 'contain';
+
+      caption.textContent = img.alt;
+
+      figure.append(img, caption);
+      root.appendChild(figure);
+    }
+  }
+
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  const text = document.createElement('pre');
+
+  summary.textContent = 'Собранный текст страницы';
+  text.textContent = result.text || 'Текст отсутствует';
+  text.style.whiteSpace = 'pre-wrap';
+  text.style.overflowWrap = 'anywhere';
+
+  details.append(summary, text);
+  root.appendChild(details);
+
+  const warning = addText(
+    'p',
+    'Результаты требуют ручной проверки оператором.'
+  );
+
+  warning.className = 'warn';
+}
+
+
+function updateManualBrandWarning() {
+  const url = $('#url').value.trim().toLowerCase();
+  const warning = $('#manual-brand-warning');
+
+  const keywords = [
+    'goldapple',
+    'gold-apple',
+    'gold apple',
+    'золотое яблоко',
+    'золотого яблока',
+    'золотому яблоку'
+  ];
+
+  const matches = keywords.some(
+    keyword => url.includes(keyword)
+  );
+
+  warning.hidden = !url || matches;
+  warning.textContent =
+    'В URL нет явных признаков бренда. ' +
+    'Требуется проверка специалистом.';
+}
+
+$('#url').addEventListener(
+  'input', updateManualBrandWarning
+);
+
+updateManualBrandWarning();
+
+$('#btn-investigate').onclick = startInvestigation;
+
+$('#url').addEventListener('input', () => {
+  $('#btn-investigate').textContent =
+    'Исследовать ресурс';
+
+  $('#investigation-results').replaceChildren();
+
+  $('#investigation-status').textContent =
+    'Для нового URL необходимо провести исследование';
+});
+
+
 async function go(submit) {
   const url = $('#url').value.trim();
   if (!/^https?:\/\//i.test(url)) { alert('URL должен начинаться с http:// или https://'); return; }
@@ -576,7 +962,7 @@ async function go(submit) {
   try {
     const r = await fetch('/api/report', {method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({
-        url, submit, brand: $('#brand').value, comment: $('#comment').value,
+        url, submit, brand: 'goldapple', comment: $('#comment').value,
         do_apis: $('#do_apis').checked, do_emails: $('#do_emails').checked,
         do_browser: $('#do_browser').checked, config: cfgFromForm(),
         site_ids: [...document.querySelectorAll('.site:checked')].map(c => c.value)})});
@@ -697,20 +1083,20 @@ function renderCT(hits, meta) {
       not a clean result.</div>` : ''
   ].join('');
   $('#ct_hits').innerHTML = head + (hits && hits.length ? `<table style="margin-top:8px">
-    <tr><th>Score</th><th>Lookalike</th><th>Brand</th><th>Причина</th><th></th></tr>` +
+    <tr><th>Оценка</th><th>Домен-имитация</th><th>Бренд</th><th>Причина</th><th></th></tr>` +
     hits.map(h => `<tr>
       <td class="${h.score >= 6 ? 'bad' : 'warn'}">${h.score}</td>
       <td><code>${esc(h.domain)}</code></td>
       <td>${esc(h.brand)}</td>
       <td class="note">${esc((h.why || []).join('; '))}</td>
-      <td><button class="ghost" onclick="useCT('${esc(h.url)}','${esc(h.brand)}')">Report</button>
+      <td><button class="ghost" onclick="useCT('${esc(h.url)}','${esc(h.brand)}')">Подать жалобу</button>
           <button class="ghost" onclick="dropCT('${esc(h.domain)}')">Не фишинг</button></td>
     </tr>`).join('') + `</table>`
     : '<p class="note" style="margin-top:8px">Подозрительные домены не обнаружены. Одного упоминания бренда недостаточно для признания ресурса подозрительным.</p>');
 }
 
 function useCT(url, brand) {
-  $('#url').value = url; $('#brand').value = brand;
+  $('#url').value = url; $('#brand').value = 'goldapple';
   $('#url').scrollIntoView({behavior:'smooth', block:'center'});
 }
 async function dropCT(domain) {
@@ -758,7 +1144,7 @@ async function clipTick() {
   setTimeout(clipTick, 3000);
 }
 async function grabClip(url, brand) {
-  $('#url').value = url; $('#brand').value = brand;
+  $('#url').value = url; $('#brand').value = 'goldapple';
   await clearClip();
   $('#url').scrollIntoView({behavior:'smooth', block:'center'});
 }
@@ -804,6 +1190,132 @@ async function forget(id) {
   loadRecipes();
 }
 
+
+async function loadInvestigationHistory() {
+  const root = $('#investigation-history');
+
+  root.textContent = 'Загрузка исследований…';
+
+  try {
+    const response = await fetch(
+      '/api/investigation-history',
+      {cache: 'no-store'}
+    );
+
+    if (!response.ok) {
+      throw new Error('History unavailable');
+    }
+
+    const data = await response.json();
+
+    root.replaceChildren();
+
+    const items = data.investigations || [];
+
+    if (!items.length) {
+      root.textContent = 'Исследований пока нет.';
+      return;
+    }
+
+    const labels = {
+      completed: 'Завершено',
+      partial: 'Завершено частично',
+      failed: 'Ошибка исследования'
+    };
+
+    for (const item of items) {
+      const card = document.createElement('div');
+
+      card.className = 'card';
+      card.style.marginTop = '10px';
+
+      const title = document.createElement('h3');
+      title.textContent = item.url || 'Адрес не указан';
+      title.style.overflowWrap = 'anywhere';
+
+      const status = document.createElement('p');
+
+      status.textContent =
+        labels[item.status] || 'Неизвестный статус';
+
+      status.className =
+        item.status === 'completed' ? 'ok' : 'warn';
+
+      const date = document.createElement('p');
+
+      date.className = 'note';
+      date.textContent = item.started_at
+        ? new Date(item.started_at).toLocaleString('ru-RU')
+        : 'Дата не указана';
+
+      const details = document.createElement('p');
+
+      details.textContent =
+        'Форм: ' + item.forms_count +
+        ' · Полей: ' + item.field_count +
+        ' · Скриншотов: ' + item.screenshots_count;
+
+      const button = document.createElement('button');
+
+      button.className = 'ghost';
+      button.textContent = 'Открыть результаты';
+
+      button.onclick = () => openInvestigation(
+        item.investigation_id
+      );
+
+      card.append(
+        title, status, date, details, button
+      );
+
+      root.appendChild(card);
+    }
+
+  } catch (error) {
+    root.textContent =
+      'Не удалось загрузить историю исследований';
+  }
+}
+
+
+async function openInvestigation(id) {
+  const root = $('#history-investigation-details');
+
+  if (!/^[0-9a-f]{32}$/.test(id)) {
+    return;
+  }
+
+  root.textContent = 'Загрузка результатов…';
+
+  try {
+    const response = await fetch(
+      '/api/investigation-result/' + id,
+      {cache: 'no-store'}
+    );
+
+    if (!response.ok) {
+      throw new Error('Result unavailable');
+    }
+
+    const result = await response.json();
+
+    renderInvestigation(
+      result,
+      '#history-investigation-details'
+    );
+
+    root.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+
+  } catch (error) {
+    root.textContent =
+      'Не удалось открыть результаты исследования';
+  }
+}
+
+
 async function loadRuns() {
   const d = await (await fetch('/api/history', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'})).json();
   if (!d.cases.length) { $('#runs').innerHTML = '<p class="note">Жалоб пока нет.</p>'; return; }
@@ -828,7 +1340,7 @@ async function loadRuns() {
         <span class="note">${esc(new Date(c.first_reported).toLocaleString())}</span>
       </div>
       <div class="kv" style="margin-top:10px">
-        <b>Brand</b><span>${esc(c.brand || '—')}</span>
+        <b>Бренд</b><span>${esc(c.brand || '—')}</span>
         <b>Регистратор</b><span>${esc(c.registrar || '—')}</span>
         <b>API сервисов блокировки</b><span>${c.apis_ok.length ? '<span class="ok">' + esc(c.apis_ok.join(', ')) + '</span>' : '<span class="note">Нет подтверждений</span>'}</span>
         <b>Формы сервисов</b><span><span class="ok">${c.vendors_confirmed} confirmed</span> ·

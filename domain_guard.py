@@ -93,3 +93,17 @@ def ensure_report_allowed(url):
         )
 
     return True
+
+
+def ensure_investigation_allowed(url):
+    """Защита официальных ресурсов от ошибочного исследования."""
+
+    if is_legit_domain(url):
+        host = extract_host(url)
+
+        raise ProtectedDomainError(
+            f"Исследование запрещено: "
+            f"{host} является защищённым доменом."
+        )
+
+    return True

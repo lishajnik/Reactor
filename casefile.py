@@ -151,6 +151,45 @@ def record_check(host, result):
     return save(c)
 
 
+
+def attach_investigation(host, investigation_id):
+    """Привязывает локальное исследование к существующему делу."""
+
+    from investigation_evidence import validate_evidence_url
+    from safe_fetch import validate_fixture_url
+
+    # Пока разрешено только для локального тестового стенда.
+    if host != "127.0.0.1":
+        raise ValueError(
+            "Привязка доступна только для локальных тестов"
+        )
+
+    case = load(host)
+
+    if not case or case.get("host") != host:
+        raise ValueError("Карточка дела не найдена")
+
+    url = case.get("url") or ""
+
+    validate_fixture_url(url)
+
+    result = validate_evidence_url(
+        investigation_id, url
+    )
+
+    case["investigation"] = {
+        "investigation_id": investigation_id,
+        "url": result.get("url"),
+        "final_url": result.get("final_url"),
+        "finished_at": result.get("finished_at"),
+        "attached_at": now(),
+        "model_version": result.get("model_version"),
+        "requires_review": True,
+    }
+
+    return save(case)
+
+
 def summary(c):
     v = c.get("vendors", {}).values()
     emails = c.get("emails", {}).values()

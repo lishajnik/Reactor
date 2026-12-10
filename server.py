@@ -29,6 +29,7 @@ import ctwatch
 import escalate
 import gmailslots
 import intake
+import investigation_api
 import notify
 import status
 import reactor as fs
@@ -395,6 +396,58 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(data)
             return
 
+        if route == "/api/investigation-history":
+            return self._send(200, {
+                "investigations":
+                    investigation_api.list_investigations()
+            })
+
+        if route.startswith("/api/investigation-result/"):
+            parts = route.split("/")
+
+            if len(parts) != 4:
+                return self._send(404, {
+                    "error": "Исследование не найдено"
+                })
+
+            result = investigation_api.read_investigation(
+                parts[3]
+            )
+
+            if result is None:
+                return self._send(404, {
+                    "error": "Исследование не найдено"
+                })
+
+            return self._send(200, result)
+
+        if route == "/api/investigation-status":
+            return self._send(
+                200,
+                investigation_api.get_status(),
+            )
+
+        if route.startswith("/api/investigation-image/"):
+            parts = route.split("/")
+
+            if len(parts) != 5:
+                return self._send(
+                    404, {"error": "Файл не найден"}
+                )
+
+            data = investigation_api.read_screenshot(
+                parts[3], parts[4]
+            )
+
+            if data is None:
+                return self._send(
+                    404, {"error": "Файл не найден"}
+                )
+
+            return self._send(
+                200, data, "image/png"
+            )
+
         if route == "/api/bootstrap":
             return self._send(200, {"config": load_config(), "sites": SITES,
                                     "countries": channels.countries(),
@@ -444,6 +497,28 @@ class Handler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length) or b"{}")
         except ValueError:
             return self._send(400, {"error": 'Некорректный JSON'})
+
+        if route == "/api/investigate":
+            if self.headers.get_content_type() != "application/json":
+                return self._send(
+                    415, {"error": "Требуется JSON"}
+                )
+
+            origin = self.headers.get("Origin")
+
+            if origin not in (
+                None,
+                f"http://127.0.0.1:{PORT}",
+            ):
+                return self._send(
+                    403, {"error": "Запрос запрещён"}
+                )
+
+            code, result = investigation_api.start_investigation(
+                payload
+            )
+
+            return self._send(code, result)
 
         if route == "/api/intake":
             known = [c.get("host") for c in casefile.all_cases()]
